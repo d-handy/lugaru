@@ -47,6 +47,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 - `Docs/design.md`: the design concept for all screens of the game, from the
   menus and the loading screen to the text in game and the images in the
   documentation (#83).
+- `Tools/progress_metrics.py` prints code metrics of git refs as a Markdown
+  table, to follow how the code changes from version to version (#86).
 
 ### Changed
 

@@ -82,6 +82,24 @@ ctest --preset coverage
 gcovr
 ```
 
+## Code metrics
+
+[Tools/progress_metrics.py](Tools/progress_metrics.py) prints code metrics
+of one or more git refs as a Markdown table: code lines, extern
+declarations, `new` and `delete`, `malloc` and `free`, and the number of
+tests. Its docstring says what is counted. It reads the files with git and
+does not touch the working tree.
+
+```
+python3 Tools/progress_metrics.py v0.1.0 master
+```
+
+The tests of the scripts in `Tools/` use `unittest`; CI runs them:
+
+```
+python3 -m unittest discover -s Tools
+```
+
 ## Static analysis
 
 CI runs clang-tidy with the checks in [.clang-tidy](.clang-tidy) on the

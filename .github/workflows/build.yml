@@ -96,9 +96,18 @@ jobs:
           git diff -U0 "$BASE" HEAD -- Source Tests \
             | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet -j "$(nproc)"
 
+  tools:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # The scripts in Tools/ use only the Python standard library
+      - name: Test the scripts
+        run: python3 -m unittest discover -s Tools
+
   # The required status check of master: one stable name for all other jobs
   build:
-    needs: [compile, format, tidy]
+    needs: [compile, format, tidy, tools]
     # A job whose dependency failed is skipped, and a skipped job counts as
     # passed for required checks, so this job always runs and checks the results
     if: always()
@@ -109,3 +118,4 @@ jobs:
           test "${{ needs.compile.result }}" = success
           test "${{ needs.format.result }}" = success
           test "${{ needs.tidy.result }}" = success
+          test "${{ needs.tools.result }}" = success
