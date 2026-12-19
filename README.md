@@ -25,9 +25,9 @@ Early stage: builds and runs like upstream; tooling is being set up.
 Dependencies are listed in [COMPILING.md](COMPILING.md). On Linux:
 
 ```bash
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-cmake --build build
-./build/lugaru
+cmake --preset release
+cmake --build --preset release
+./build/release/lugaru
 ```
 
 ## Contributing
