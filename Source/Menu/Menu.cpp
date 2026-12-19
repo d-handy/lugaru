@@ -256,7 +256,7 @@ void Menu::drawItems()
             case MenuItem::BUTTON:
                 glColor4f(it->r, it->g, it->b, 1);
                 glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-                Game::menutext->glPrint(it->x, it->y, it->text.c_str(), 0, 1, gridWidth(), gridHeight); 
+                Game::menutext->glPrint(it->x, it->y, it->text.c_str(), 0, 1, gridWidth(), gridHeight);
                 if (it->type != MenuItem::LABEL) {
                     //mouseover highlight
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
