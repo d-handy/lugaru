@@ -44,8 +44,8 @@ endif()
 ### Version
 
 # Version for the current (stable) or next (development) release
-set(LUGARU_VERSION_MAJOR 1)
-set(LUGARU_VERSION_MINOR 3)
+set(LUGARU_VERSION_MAJOR 0)
+set(LUGARU_VERSION_MINOR 2)
 set(LUGARU_VERSION_PATCH 0)
 
 # MAJOR.MINOR, or MAJOR.MINOR.PATCH if PATCH != 0
