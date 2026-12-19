@@ -49,6 +49,8 @@ by the OSS Lugaru project up to its version 1.2 are in
   documentation (#83).
 - `Tools/progress_metrics.py` prints code metrics of git refs as a Markdown
   table, to follow how the code changes from version to version (#86).
+- The README shows a chart of the code metrics for every merge on master
+  since the fork; a workflow redraws it after every push to master (#90).
 
 ### Changed
 

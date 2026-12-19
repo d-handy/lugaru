@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
-from progress_metrics import Metrics, add_source, count_code_lines, count_tests, strip_comments_and_strings
+import progress_metrics
+from progress_metrics import Metrics, add_source, collect, count_code_lines, count_tests, strip_comments_and_strings
 
 
 def _metrics(code: str) -> Metrics:
@@ -65,6 +67,50 @@ class TestCountTest(unittest.TestCase):
     def test_counts_test_macros(self) -> None:
         code = "TEST(A, b) {}\nTEST_F(Fixture, c) {}\nTEST_P(Param, d) {}\n// TEST(A, e) {}\nMY_TEST(A, f)\n"
         self.assertEqual(count_tests(strip_comments_and_strings(code)), 3)
+
+
+class _FakeGit:
+    """Serves ls-tree and cat-file from dicts and records the blobs read."""
+
+    def __init__(self, trees: dict[str, dict[str, str]], blobs: dict[str, str]) -> None:
+        self.trees = trees
+        self.blobs = blobs
+        self.read: list[str] = []
+
+    def __call__(self, *args: str) -> bytes:
+        if args[:2] == ("ls-tree", "-r"):
+            return "".join(f"100644 blob {blob}\t{path}\n" for path, blob in self.trees[args[2]].items()).encode()
+        if args[:2] == ("cat-file", "blob"):
+            self.read.append(args[2])
+            return self.blobs[args[2]].encode()
+        raise AssertionError(f"unexpected git call {args}")
+
+
+class CollectTest(unittest.TestCase):
+    def setUp(self) -> None:
+        progress_metrics._stripped_blob.cache_clear()
+
+    def test_counts_source_and_tests_but_not_thirdparty(self) -> None:
+        git = _FakeGit(
+            {"r": {"Source/a.cpp": "b1", "Source/Thirdparty/x.h": "b2", "Tests/aTest.cpp": "b3", "Data/a.txt": "b4"}},
+            {"b1": "int* p = new int;\n", "b2": "extern int x;\n", "b3": "TEST(A, b) {}\n", "b4": "new\n"},
+        )
+        with mock.patch.object(progress_metrics, "git", git):
+            metrics = collect("r")
+        self.assertEqual((metrics.code_lines, metrics.new, metrics.extern, metrics.tests), (1, 1, 0, 1))
+
+    def test_reads_a_file_that_did_not_change_once(self) -> None:
+        git = _FakeGit(
+            {
+                "old": {"Source/a.cpp": "same", "Source/b.cpp": "b1"},
+                "new": {"Source/a.cpp": "same", "Source/b.cpp": "b2"},
+            },
+            {"same": "int a;\n", "b1": "int b;\n", "b2": "int b;\nint c;\n"},
+        )
+        with mock.patch.object(progress_metrics, "git", git):
+            self.assertEqual(collect("old").code_lines, 2)
+            self.assertEqual(collect("new").code_lines, 3)
+        self.assertEqual(sorted(git.read), ["b1", "b2", "same"])
 
 
 if __name__ == "__main__":

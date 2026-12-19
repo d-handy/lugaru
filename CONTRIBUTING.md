@@ -94,6 +94,15 @@ does not touch the working tree.
 python3 Tools/progress_metrics.py v0.1.0 master
 ```
 
+[Tools/metrics_chart.py](Tools/metrics_chart.py) draws some of these
+metrics for every commit since the fork as an SVG chart. After every push to
+`master` the workflow `Metrics` draws it and replaces the branch `metrics`
+with it; the README shows the chart from there.
+
+```
+python3 Tools/metrics_chart.py progress.svg
+```
+
 The tests of the scripts in `Tools/` use `unittest`; CI runs them:
 
 ```
