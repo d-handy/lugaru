@@ -88,6 +88,9 @@ by the OSS Lugaru project up to its version 1.2 are in
   zero (#74).
 - Without an active player account, the start no longer reports "Tried to
   set active account to -1" (#75).
+- The menu cursor moves like the desktop pointer, with its speed and
+  acceleration, instead of slower; the mouse speed setting now applies to
+  the camera only (#81).
 
 ## [0.1.0] - 2026-11-23
 
