@@ -689,18 +689,6 @@ void Menu::Tick()
                         if (newdetail < 0) {
                             newdetail = detail;
                         }
-                        if (newscreenwidth > 3000) {
-                            newscreenwidth = screenwidth;
-                        }
-                        if (newscreenwidth < 0) {
-                            newscreenwidth = screenwidth;
-                        }
-                        if (newscreenheight > 3000) {
-                            newscreenheight = screenheight;
-                        }
-                        if (newscreenheight < 0) {
-                            newscreenheight = screenheight;
-                        }
                         break;
                     case 3:
                         fireSound();

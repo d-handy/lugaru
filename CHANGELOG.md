@@ -42,8 +42,12 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ### Changed
 
-- Screen sizes up to 8000 px are accepted, so 4K displays no longer fall
-  back to 1024x768 (#16).
+- The screen size from the config may be as large as the largest display
+  mode of all connected displays, instead of a fixed 8000 px; 4K displays no
+  longer fall back to 1024x768 (#16, #19).
+- A screen size outside the limits is replaced as a whole by the desktop
+  resolution and reported on stderr; before, each invalid dimension was set
+  to 640 or 480 on its own (#19).
 - The code is built as C++26 (#21, #51).
 - CMake 3.30 or newer is required (#51).
 - CI builds with GCC and Clang through the presets `ci-gcc` and `ci-clang`

@@ -46,8 +46,6 @@ int difficulty = 0;
 float multiplier = 0;
 float realmultiplier = 0;
 float screenwidth = 0, screenheight = 0;
-float minscreenwidth = 640, minscreenheight = 480;
-float maxscreenwidth = 8000, maxscreenheight = 8000;
 bool fullscreen = 0;
 float viewdistance = 0;
 XYZ viewer;

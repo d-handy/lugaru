@@ -51,8 +51,6 @@ extern int kContextWidth;
 extern int kContextHeight;
 extern float screenwidth, screenheight;
 extern bool fullscreen;
-extern float minscreenwidth, minscreenheight;
-extern float maxscreenwidth, maxscreenheight;
 
 void DefaultSettings();
 void SaveSettings();
