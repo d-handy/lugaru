@@ -20,6 +20,10 @@ As it is mainly a practice project, I do not have a clear vision or deadline. Th
 
 Early stage: builds and runs like upstream; tooling is being set up.
 
+How the code has changed since the fork, one step per merged pull request:
+
+![Tests, extern declarations, manual memory management and code lines for every merge on master since the fork](https://github.com/d-handy/lugaru/raw/metrics/progress.svg)
+
 ## Building
 
 Dependencies are listed in [COMPILING.md](COMPILING.md). On Linux:

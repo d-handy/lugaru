@@ -3,10 +3,11 @@
 
 Usage: python3 Tools/progress_metrics.py REF [REF ...]
 
-Files are read with git, so the working tree is not touched. Counted are
-C and C++ files (.c, .cpp, .h, .hpp) in Source/ without Source/Thirdparty/.
-Comments and string and character literals are removed before counting;
-a code line is a line with anything left on it.
+Files are read with git, so the working tree is not touched; a file that is
+the same in several refs is read once. Counted are C and C++ files (.c, .cpp,
+.h, .hpp) in Source/ without Source/Thirdparty/. Comments and string and
+character literals are removed before counting; a code line is a line with
+anything left on it.
 
 - extern: lines that start with extern, without extern "C"
 - new: every new expression, also those wrapped in a smart pointer
@@ -18,6 +19,7 @@ a code line is a line with anything left on it.
 
 from __future__ import annotations
 
+import functools
 import re
 import subprocess
 import sys
@@ -104,28 +106,34 @@ def count_tests(stripped: str) -> int:
     return len(_TEST.findall(stripped))
 
 
-def _git(*args: str) -> bytes:
+def git(*args: str) -> bytes:
+    """Runs git in the repository and returns its output."""
     return subprocess.run(["git", *args], cwd=_REPO, check=True, capture_output=True).stdout
 
 
-def _read(ref: str, path: str) -> str:
+@functools.cache
+def _stripped_blob(blob: str) -> str:
+    # git stores a file by the hash of its content, so a file that did not
+    # change between two refs has the same hash and is read only once.
     # Some original sources are not UTF-8; the counted tokens are ASCII.
-    return _git("show", f"{ref}:{path}").decode("utf-8", errors="replace")
+    return strip_comments_and_strings(git("cat-file", "blob", blob).decode("utf-8", errors="replace"))
 
 
 def collect(ref: str) -> Metrics:
     metrics = Metrics()
-    for path in _git("ls-tree", "-r", "--name-only", ref).decode().splitlines():
+    for entry in git("ls-tree", "-r", ref).decode().splitlines():
+        info, path = entry.split("\t", 1)
+        _mode, kind, blob = info.split()
         p = PurePosixPath(path)
-        if p.suffix not in _SOURCE_SUFFIXES:
+        if kind != "blob" or p.suffix not in _SOURCE_SUFFIXES:
             continue
         if p.parts[0] == "Source" and p.parts[1] != "Thirdparty":
-            stripped = strip_comments_and_strings(_read(ref, path))
+            stripped = _stripped_blob(blob)
             add_source(metrics, stripped)
             if p.name in metrics.tracked_lines:
                 metrics.tracked_lines[p.name] = count_code_lines(stripped)
         elif p.parts[0] == "Tests":
-            metrics.tests += count_tests(strip_comments_and_strings(_read(ref, path)))
+            metrics.tests += count_tests(_stripped_blob(blob))
     return metrics
 
 
