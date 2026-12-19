@@ -77,6 +77,9 @@ by the OSS Lugaru project up to its version 1.2 are in
   indeterminate memory, and the game reports it on stderr (#40).
 - After a libpng error, loading or saving a PNG no longer uses values
   that `longjmp` may have left undefined (#40).
+- Animations without weapon targets, 60 of the original files, no longer
+  print 424 short-read messages at every start; their weapon targets are
+  zero (#74).
 
 ## [0.1.0] - 2026-11-23
 

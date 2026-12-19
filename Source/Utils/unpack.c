@@ -120,3 +120,13 @@ void vfunpackf(FILE* file, const char* format, va_list args)
 
     free(buffer);
 }
+
+int fatend(FILE* file)
+{
+    int c = getc(file);
+    if (c == EOF) {
+        return feof(file) != 0;
+    }
+    ungetc(c, file);
+    return 0;
+}
