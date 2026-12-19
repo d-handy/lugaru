@@ -1,4 +1,13 @@
-*.cpp eol=lf
-*.h eol=lf
-*.md eol=lf
-*.txt eol=lf
+# Text is stored with LF and checked out with LF on every platform
+* text=auto eol=lf
+
+# Binary content: never convert line endings, never diff as text
+*.png binary
+*.jpg binary
+*.ogg binary
+*.solid binary
+*.psd binary
+*.ico binary
+*.icns binary
+Data/Animations/** binary
+Data/Skeleton/** binary

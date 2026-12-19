@@ -254,7 +254,7 @@ if(WIN32)
         # An alternative would be to use _WIN32 consistently instead of WIN32
         target_compile_definitions(lugaru PRIVATE WIN32)
     endif()
-else()  
+else()
     target_compile_definitions(lugaru PRIVATE PLATFORM_LINUX=1 PLATFORM_UNIX=1 BinIO_STDINT_HEADER=<stdint.h>)
 endif()
 
