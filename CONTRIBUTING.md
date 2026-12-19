@@ -29,6 +29,11 @@ See the [README](README.md) and [COMPILING.md](COMPILING.md).
 Before opening a pull request, build from a fresh build directory and
 make sure no new compiler warnings appear.
 
+## Design
+
+Changes to menus, text in game or images in the documentation follow the
+[design concept](Docs/design.md).
+
 ## Formatting
 
 C and C++ sources follow [.clang-format](.clang-format), and CI checks them
