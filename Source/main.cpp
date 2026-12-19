@@ -26,7 +26,6 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Platform/Platform.hpp"
 #include "User/ScreenSize.hpp"
 #include "User/Settings.hpp"
-#include "Utils/Input.hpp"
 #include "Version.hpp"
 
 #include <fstream>
@@ -230,7 +229,12 @@ bool SetUp()
     if (fullscreen) {
         sdlflags |= SDL_WINDOW_FULLSCREEN;
     }
-    if (!commandLineOptions[NOMOUSEGRAB].last()->type()) {
+    // The setters run later, when the window exists
+    mouseMode.emplace(
+        !commandLineOptions[NOMOUSEGRAB].last()->type(),
+        [](bool grab) { SDL_SetWindowGrab(sdlwindow, grab ? SDL_TRUE : SDL_FALSE); },
+        [](bool relative) { SDL_SetRelativeMouseMode(relative ? SDL_TRUE : SDL_FALSE); });
+    if (mouseMode->grabbed()) {
         sdlflags |= SDL_WINDOW_INPUT_GRABBED;
     }
 
@@ -328,8 +332,9 @@ static void UpdateMouseMode()
     const bool fromGame = wasInMenu.has_value();
     wasInMenu = inMenu;
 
-    const bool mouseGrab = !commandLineOptions[NOMOUSEGRAB].last()->type();
-    SDL_SetRelativeMouseMode(Input::relativeMouseMode(inMenu, mouseGrab) ? SDL_TRUE : SDL_FALSE);
+    if (mouseMode) {
+        mouseMode->setInMenu(inMenu);
+    }
     if (inMenu && fromGame) {
         // Puts the system pointer where the drawn cursor was, so the cursor does not jump
         SDL_WarpMouseInWindow(sdlwindow, mousecoordh, mousecoordv);
