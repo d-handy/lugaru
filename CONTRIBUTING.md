@@ -29,6 +29,22 @@ See the [README](README.md) and [COMPILING.md](COMPILING.md).
 Before opening a pull request, build from a fresh build directory and
 make sure no new compiler warnings appear.
 
+## Formatting
+
+C and C++ sources follow [.clang-format](.clang-format), and CI checks them
+with clang-format 21. Format your staged changes before committing:
+
+```
+git clang-format
+```
+
+To check all sources as CI does:
+
+```
+git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
+  ':!:Source/Thirdparty/**' | xargs -0 clang-format --dry-run --Werror
+```
+
 ## Pull requests
 
 - Reference the issue in the description (`Closes #<nr>`).

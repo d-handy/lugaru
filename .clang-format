@@ -1,19 +1,17 @@
----
-BasedOnStyle:  Mozilla
----
-Language:                               Cpp
+# One document without Language, so that C and C++ use the same style
+BasedOnStyle:                           Mozilla
 AccessModifierOffset:                   -4
 AllowShortIfStatementsOnASingleLine:    false
 AlwaysBreakAfterDefinitionReturnType:   None
 AlwaysBreakAfterReturnType:             None
 AlignAfterOpenBracket:                  true
 AlignOperands:                          true
-ColumnLimit:                            0
+ColumnLimit:                            120
 ConstructorInitializerIndentWidth:      4
 ContinuationIndentWidth:                4
 IndentWidth:                            4
 SpacesInCStyleCastParentheses:          false
-Standard:                               Cpp11
+Standard:                               Latest
 BreakBeforeBraces:                      Custom
 BraceWrapping:
   AfterClass:      true
@@ -27,4 +25,3 @@ BraceWrapping:
   BeforeCatch:     false
   BeforeElse:      false
   IndentBraces:    false
-...

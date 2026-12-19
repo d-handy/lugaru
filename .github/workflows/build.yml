@@ -31,13 +31,31 @@ jobs:
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
 
-  # The required status check of master: one stable name for all matrix jobs
+  format:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install clang-format
+        # Pinned to the major version used locally; other versions format differently
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format-21
+
+      - name: Check formatting
+        run: |
+          git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
+            ':!:Source/Thirdparty/**' | xargs -0 clang-format-21 --dry-run --Werror
+
+  # The required status check of master: one stable name for all other jobs
   build:
-    needs: compile
+    needs: [compile, format]
     # A job whose dependency failed is skipped, and a skipped job counts as
-    # passed for required checks, so this job always runs and checks the result
+    # passed for required checks, so this job always runs and checks the results
     if: always()
     runs-on: ubuntu-26.04
     steps:
-      - name: Check the result of all compile jobs
-        run: test "${{ needs.compile.result }}" = success
+      - name: Check the results of all jobs
+        run: |
+          test "${{ needs.compile.result }}" = success
+          test "${{ needs.format.result }}" = success
