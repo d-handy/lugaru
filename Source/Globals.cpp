@@ -23,7 +23,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Objects/Weapons.hpp"
 
 #include <SDL.h>
+#include <set>
 #include <string>
+#include <utility>
 
 bool visibleloading = false;
 
@@ -46,6 +48,9 @@ int difficulty = 0;
 float multiplier = 0;
 float realmultiplier = 0;
 float screenwidth = 0, screenheight = 0;
+int kContextWidth;
+int kContextHeight;
+std::set<std::pair<int, int>> resolutions;
 bool fullscreen = 0;
 float viewdistance = 0;
 XYZ viewer;

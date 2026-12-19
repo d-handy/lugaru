@@ -23,6 +23,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Game.hpp"
 
+#include <set>
+#include <utility>
+
 extern float usermousesensitivity;
 extern bool ismotionblur;
 extern bool floatjump;
@@ -49,6 +52,8 @@ extern float volume;
 extern int detail;
 extern int kContextWidth;
 extern int kContextHeight;
+// Display modes of all displays, and the start size if it is no mode
+extern std::set<std::pair<int, int>> resolutions;
 extern float screenwidth, screenheight;
 extern bool fullscreen;
 

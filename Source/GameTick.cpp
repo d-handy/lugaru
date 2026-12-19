@@ -134,8 +134,6 @@ extern bool winfreeze;
 
 extern bool campaign;
 
-extern void toggleFullscreen();
-
 bool won = false;
 int whichchoice = 0;
 bool winhotspot = false;

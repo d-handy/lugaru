@@ -225,6 +225,7 @@ enum editortypes
 extern const char* editortypenames[8];
 
 SDL_bool sdlEventProc(const SDL_Event& e);
+void toggleFullscreen();
 
 enum optionIndex
 {
