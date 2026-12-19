@@ -52,4 +52,45 @@ TEST(ValidResolution, ReplacesEverythingWithoutModes)
     EXPECT_EQ(validResolution({ 1024, 768 }, {}, kFallback), kFallback);
 }
 
+TEST(ChooseDisplay, ChoosesMostPixels)
+{
+    // 2880x1800 has more pixels than 3840x1080, though its width plus height is smaller
+    EXPECT_EQ(chooseDisplay({ { 1920, 1080 }, { 3840, 1080 }, { 2880, 1800 } }, std::nullopt), 2);
+}
+
+TEST(ChooseDisplay, ChoosesLowestIndexAmongEquals)
+{
+    EXPECT_EQ(chooseDisplay({ { 1280, 800 }, { 1920, 1080 }, { 1920, 1080 } }, std::nullopt), 1);
+}
+
+TEST(ChooseDisplay, KeepsRequestedEvenIfSmaller)
+{
+    EXPECT_EQ(chooseDisplay({ { 1280, 800 }, { 2560, 1440 } }, 0), 0);
+}
+
+TEST(ChooseDisplay, ChoosesLargestIfRequestedIsMissing)
+{
+    EXPECT_EQ(chooseDisplay({ { 2560, 1440 }, { 1280, 800 } }, 2), 0);
+    EXPECT_EQ(chooseDisplay({ { 1280, 800 }, { 2560, 1440 } }, -1), 1);
+}
+
+TEST(ChooseDisplay, ReturnsZeroWithoutDisplays)
+{
+    EXPECT_EQ(chooseDisplay({}, std::nullopt), 0);
+    EXPECT_EQ(chooseDisplay({}, 1), 0);
+}
+
+TEST(DisplayIndexFromNumber, CountsFromOne)
+{
+    EXPECT_EQ(displayIndexFromNumber("1"), 0);
+    EXPECT_EQ(displayIndexFromNumber("3"), 2);
+}
+
+TEST(DisplayIndexFromNumber, RejectsNonPositiveAndNonNumbers)
+{
+    for (const char* number : { "0", "-1", "", "2x", " 2", "abc", "99999999999" }) {
+        EXPECT_EQ(displayIndexFromNumber(number), std::nullopt) << number;
+    }
+}
+
 } // namespace

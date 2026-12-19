@@ -20,6 +20,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "User/ScreenSize.hpp"
 
 #include <algorithm>
+#include <charconv>
+#include <cstddef>
+#include <memory>
 
 Resolution validResolution(Resolution requested, const std::set<Resolution>& available, Resolution fallback)
 {
@@ -36,4 +39,36 @@ Resolution validResolution(Resolution requested, const std::set<Resolution>& ava
         return fallback;
     }
     return requested;
+}
+
+int chooseDisplay(const std::vector<Resolution>& desktopSizes, std::optional<int> requested)
+{
+    const int count = static_cast<int>(desktopSizes.size());
+    if (requested && *requested >= 0 && *requested < count) {
+        return *requested;
+    }
+
+    int largest = 0;
+    long long largestPixels = -1;
+    for (int i = 0; i < count; ++i) {
+        const auto [width, height] = desktopSizes[static_cast<std::size_t>(i)];
+        const long long pixels = static_cast<long long>(width) * height;
+        if (pixels > largestPixels) {
+            largest = i;
+            largestPixels = pixels;
+        }
+    }
+    return largest;
+}
+
+std::optional<int> displayIndexFromNumber(std::string_view number)
+{
+    int value = 0;
+    const char* begin = std::to_address(number.begin());
+    const char* end = std::to_address(number.end());
+    const auto [ptr, error] = std::from_chars(begin, end, value);
+    if (error != std::errc{} || ptr != end || value < 1) {
+        return std::nullopt;
+    }
+    return value - 1;
 }
