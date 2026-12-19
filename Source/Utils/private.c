@@ -158,6 +158,7 @@ int BinIONextChar(void                     *context,
 
 extern void BinIOCountBytes(void *context, int type, int byte_order, int count)
 {
+    (void)byte_order; /* part of the BinIOProcessFunction signature */
     size_t type_size = 0;
 
     if (count == -1) {

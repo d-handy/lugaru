@@ -33,6 +33,15 @@ The resulting `lugaru` binary will expect to find the `Data/` folder next to
 it, so either copy `build/lugaru` in the main directory, or create a symbolic
 link to run the game.
 
+### Warnings
+
+The build must not produce compiler warnings. Set `LUGARU_WARNINGS_AS_ERRORS`
+to make them fail the build:
+
+```
+cmake -B build -DLUGARU_WARNINGS_AS_ERRORS=ON
+```
+
 ### Packaging
 
 If you want to package Lugaru for a GNU/Linux distribution, or if you want to

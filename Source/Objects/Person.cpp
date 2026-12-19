@@ -7513,7 +7513,7 @@ void Person::doAI()
                                 if (distsq(&coords, &Person::players[j]->coords) < 400) {
                                     if (normaldotproduct(facing, Person::players[j]->coords - coords) > 0) {
                                         if (Person::players[j]->coords.y < coords.y + 5 || Person::players[j]->onterrain) {
-                                            if (!Person::players[j]->isWallJump() && -1 == Object::checkcollide(DoRotation(jointPos(head), 0, yaw, 0) * scale + coords, DoRotation(Person::players[j]->jointPos(head), 0, Person::players[j]->yaw, 0) * Person::players[j]->scale + Person::players[j]->coords) ||
+                                            if ((!Person::players[j]->isWallJump() && -1 == Object::checkcollide(DoRotation(jointPos(head), 0, yaw, 0) * scale + coords, DoRotation(Person::players[j]->jointPos(head), 0, Person::players[j]->yaw, 0) * Person::players[j]->scale + Person::players[j]->coords)) ||
                                                 (Person::players[j]->animTarget == hanganim &&
                                                  normaldotproduct(Person::players[j]->facing, coords - Person::players[j]->coords) < 0)) {
                                                 aitype = searchtype;
@@ -8261,17 +8261,17 @@ void Person::doAI()
                     for (unsigned j = 0; j < Person::players.size(); j++) {
                         if (j != id && !Person::players[j]->skeleton.free &&
                             Person::players[j]->hasvictim &&
-                            (Tutorial::active && reversaltrain ||
-                             Random() % 2 == 0 && difficulty == 2 ||
-                             Random() % 4 == 0 && difficulty == 1 ||
-                             Random() % 8 == 0 && difficulty == 0 ||
-                             Person::players[j]->lastattack2 == Person::players[j]->animTarget &&
+                            ((Tutorial::active && reversaltrain) ||
+                             (Random() % 2 == 0 && difficulty == 2) ||
+                             (Random() % 4 == 0 && difficulty == 1) ||
+                             (Random() % 8 == 0 && difficulty == 0) ||
+                             (Person::players[j]->lastattack2 == Person::players[j]->animTarget &&
                                  Person::players[j]->lastattack3 == Person::players[j]->animTarget &&
-                                 (Random() % 2 == 0 || difficulty == 2) ||
-                             (isIdle() || isRun()) &&
-                                 Person::players[j]->hasWeapon() ||
-                             Person::players[j]->animTarget == swordslashanim &&
-                                 hasWeapon() ||
+                                 (Random() % 2 == 0 || difficulty == 2)) ||
+                             ((isIdle() || isRun()) &&
+                                 Person::players[j]->hasWeapon()) ||
+                             (Person::players[j]->animTarget == swordslashanim &&
+                                 hasWeapon()) ||
                              Person::players[j]->animTarget == staffhitanim ||
                              Person::players[j]->animTarget == staffspinhitanim)) {
                             if (distsq(&Person::players[j]->coords, &Person::players[j]->victim->coords) < 4 &&
@@ -8284,9 +8284,9 @@ void Person::doAI()
                                  Person::players[j]->animTarget == upunchanim ||
                                  Person::players[j]->animTarget == wolfslapanim ||
                                  Person::players[j]->animTarget == knifeslashstartanim ||
-                                 Person::players[j]->animTarget == swordslashanim &&
+                                 (Person::players[j]->animTarget == swordslashanim &&
                                      (distsq(&Person::players[j]->coords, &coords) < 2 ||
-                                      hasWeapon()))) {
+                                      hasWeapon())))) {
                                 if (target >= 0) {
                                     target = -1;
                                 } else {
@@ -8303,10 +8303,10 @@ void Person::doAI()
                 if (collided < 1) {
                     jumpkeydown = 0;
                 }
-                if (collided > .8 && jumppower >= 5 ||
-                    distsq(&coords, &Person::players[0]->coords) > 400 &&
+                if ((collided > .8 && jumppower >= 5) ||
+                    (distsq(&coords, &Person::players[0]->coords) > 400 &&
                         onterrain &&
-                        creature == rabbittype) {
+                        creature == rabbittype)) {
                     jumpkeydown = 1;
                 }
                 //TODO: why are we controlling the human?
@@ -8362,9 +8362,9 @@ void Person::doAI()
             }
         }
         //stunned
-        if (aitype == passivetype && !(numwaypoints > 1) ||
+        if ((aitype == passivetype && !(numwaypoints > 1)) ||
             stunned > 0 ||
-            pause && damage > superpermanentdamage) {
+            (pause && damage > superpermanentdamage)) {
             if (pause) {
                 lastseentime = 1;
             }

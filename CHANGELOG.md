@@ -21,6 +21,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 - The main menu uses the full-resolution artwork at the positions of the
   menu redesign, and menus use the Fira Sans font (#34).
 - A banner with the new menu artwork at the top of the README (#32).
+- The CMake option `LUGARU_WARNINGS_AS_ERRORS` turns compiler warnings into
+  errors (#40).
 
 ### Changed
 
@@ -30,12 +32,18 @@ by the OSS Lugaru project up to its version 1.2 are in
 - The version follows the numbering of this fork and always includes the
   patch number: the main menu and `--version` show `0.2.0-dev` instead of
   `1.3-dev`, the macOS bundle `0.2.0` instead of `1.2` (#38).
+- Compiler warnings are set on the `lugaru` target instead of globally, also
+  apply to the C sources, and include `-Wparentheses` again (#40).
 
 ### Fixed
 
 - Aerial acrobatics compared the yaw angle with animation values, so their
   condition was always true while running (#22).
 - Menus are no longer stretched horizontally on wide screens (#30).
+- A data file that ends too early is read as zeros instead of
+  indeterminate memory, and the game reports it on stderr (#40).
+- After a libpng error, loading or saving a PNG no longer uses values
+  that `longjmp` may have left undefined (#40).
 
 ## [0.1.0] - 2026-11-23
 
