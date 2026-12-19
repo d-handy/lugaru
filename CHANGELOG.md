@@ -29,6 +29,7 @@ by the OSS Lugaru project up to its version 1.2 are in
   `address,undefined` (#42).
 - `.editorconfig` with the whitespace and indentation rules of the project,
   and a pull request template with a checklist (#44).
+- `.git-blame-ignore-revs` lets `git blame` skip the formatting commit (#45).
 
 ### Changed
 

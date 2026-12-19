@@ -45,6 +45,14 @@ git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
   ':!:Source/Thirdparty/**' | xargs -0 clang-format --dry-run --Werror
 ```
 
+Commits that only reformat are listed in
+[.git-blame-ignore-revs](.git-blame-ignore-revs), so that `git blame` shows
+the change before them. GitHub uses the file directly; locally, enable it once:
+
+```
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 ## Pull requests
 
 - Reference the issue in the description (`Closes #<nr>`).
