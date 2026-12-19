@@ -1,0 +1,8 @@
+add_executable(lugaru_tests
+    Math/XYZTest.cpp
+)
+target_link_libraries(lugaru_tests PRIVATE lugaru_core GTest::gtest_main)
+
+include(GoogleTest)
+# Registers every test of the executable as a separate CTest test
+gtest_discover_tests(lugaru_tests)
