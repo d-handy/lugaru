@@ -47,9 +47,36 @@ jobs:
           git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
             ':!:Source/Thirdparty/**' | xargs -0 clang-format-21 --dry-run --Werror
 
+  tidy:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The diff needs the base commit
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build clang clang-tidy-21 \
+            libgl-dev libglu1-mesa-dev libsdl2-dev libopenal-dev \
+            libpng-dev libjpeg-dev libvorbis-dev libogg-dev libjsoncpp-dev
+
+      # Writes compile_commands.json and the generated headers; no build needed
+      - name: Configure
+        run: cmake --preset ci-clang
+
+      - name: Check changed lines
+        env:
+          # Pull request: its base on master; push: the commit before the push
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git diff -U0 "$BASE" HEAD -- Source \
+            | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet -j "$(nproc)"
+
   # The required status check of master: one stable name for all other jobs
   build:
-    needs: [compile, format]
+    needs: [compile, format, tidy]
     # A job whose dependency failed is skipped, and a skipped job counts as
     # passed for required checks, so this job always runs and checks the results
     if: always()
@@ -59,3 +86,4 @@ jobs:
         run: |
           test "${{ needs.compile.result }}" = success
           test "${{ needs.format.result }}" = success
+          test "${{ needs.tidy.result }}" = success

@@ -1,0 +1,20 @@
+# CI runs clang-tidy on changed lines only (see CONTRIBUTING.md), so every
+# enabled check must be fixable in the line that is changed.
+Checks: >
+  -*,
+  bugprone-*,
+  modernize-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -modernize-avoid-c-arrays,
+  -modernize-use-trailing-return-type
+# Disabled above:
+# - easily-swappable-parameters: concerns function signatures, not a single line
+# - narrowing-conversions: float/int mixing is everywhere in the game code;
+#   revisit together with -Wconversion
+# - avoid-c-arrays: replacing C arrays is a refactoring of its own
+# - use-trailing-return-type: a style the code does not use
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/Source/.*'
+ExcludeHeaderFilterRegex: '.*/Source/Thirdparty/.*'
