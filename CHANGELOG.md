@@ -67,6 +67,9 @@ by the OSS Lugaru project up to its version 1.2 are in
 - `Version.hpp` is generated in the build directory instead of `Source/`.
   Delete a `Source/Version.hpp` left from an earlier build: `main.cpp`
   would include it before the generated one (#41).
+- The screen size, the display modes, the command line options and the
+  window event handling are defined in the core library instead of
+  `main.cpp`, so tests can link any part of the game (#77).
 
 ### Fixed
 

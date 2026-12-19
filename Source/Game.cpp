@@ -22,6 +22,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Audio/openal_wrapper.hpp"
 #include "Level/Dialog.hpp"
+#include "User/Settings.hpp"
 
 #include <SDL_thread.h>
 
@@ -191,4 +192,56 @@ void Game::inputText(string& str, unsigned* charselected)
     if (!waiting) {
         SDL_StopTextInput();
     }
+}
+
+option::Option commandLineOptions[commandLineOptionsNumber];
+
+extern SDL_Window* sdlwindow;
+
+void toggleFullscreen()
+{
+    fullscreen = !fullscreen;
+    Uint32 flags = SDL_GetWindowFlags(sdlwindow);
+    if (flags & SDL_WINDOW_FULLSCREEN) {
+        flags &= ~SDL_WINDOW_FULLSCREEN;
+    } else {
+        flags |= SDL_WINDOW_FULLSCREEN;
+    }
+    SDL_SetWindowFullscreen(sdlwindow, flags);
+}
+
+SDL_bool sdlEventProc(const SDL_Event& e)
+{
+    switch (e.type) {
+        case SDL_QUIT:
+            return SDL_FALSE;
+
+        case SDL_WINDOWEVENT:
+            if (e.window.event == SDL_WINDOWEVENT_CLOSE) {
+                return SDL_FALSE;
+            }
+            break;
+
+        case SDL_MOUSEMOTION:
+            Game::deltah += e.motion.xrel;
+            Game::deltav += e.motion.yrel;
+            break;
+
+        case SDL_KEYDOWN:
+            if ((e.key.keysym.scancode == SDL_SCANCODE_G) && (e.key.keysym.mod & KMOD_CTRL)) {
+                SDL_bool mode = SDL_TRUE;
+                if ((SDL_GetWindowFlags(sdlwindow) & SDL_WINDOW_FULLSCREEN) == 0) {
+                    mode = (SDL_GetWindowGrab(sdlwindow) ? SDL_FALSE : SDL_TRUE);
+                }
+                SDL_SetWindowGrab(sdlwindow, mode);
+                SDL_SetRelativeMouseMode(mode);
+            } else if ((e.key.keysym.scancode == SDL_SCANCODE_RETURN) && (e.key.keysym.mod & KMOD_ALT)) {
+                toggleFullscreen();
+            }
+            break;
+
+        default:
+            break;
+    }
+    return SDL_TRUE;
 }
