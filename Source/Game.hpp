@@ -38,10 +38,12 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Thirdparty/optionparser.h"
 #include "User/Account.hpp"
 #include "Utils/ImageIO.hpp"
+#include "Utils/MouseMode.hpp"
 #include "Utils/binio.h"
 
 #include <SDL.h>
 #include <fstream>
+#include <optional>
 
 #define NB_CAMPAIGN_MENU_ITEM 7
 
@@ -67,6 +69,8 @@ extern int newscreenheight;
 
 extern bool gameon;
 extern float deltah, deltav;
+// Set up with the window in main.cpp; menus and Ctrl+G change it
+extern std::optional<MouseMode> mouseMode;
 extern int mousecoordh, mousecoordv;
 extern int oldmousecoordh, oldmousecoordv;
 extern float yaw, pitch;

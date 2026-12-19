@@ -98,6 +98,9 @@ by the OSS Lugaru project up to its version 1.2 are in
 - The menu cursor moves like the desktop pointer, with its speed and
   acceleration, instead of slower; the mouse speed setting now applies to
   the camera only (#81).
+- Ctrl+G no longer turns on relative mouse mode in menus, where it hid the
+  cursor on Wayland; a mouse released with Ctrl+G stays released when a menu
+  opens or closes (#85).
 
 ## [0.1.0] - 2026-11-23
 

@@ -54,6 +54,7 @@ int newscreenheight = 0;
 bool gameon = 0;
 float deltah = 0;
 float deltav = 0;
+std::optional<MouseMode> mouseMode;
 int mousecoordh = 0;
 int mousecoordv = 0;
 int oldmousecoordh = 0;
@@ -229,12 +230,9 @@ SDL_bool sdlEventProc(const SDL_Event& e)
 
         case SDL_KEYDOWN:
             if ((e.key.keysym.scancode == SDL_SCANCODE_G) && (e.key.keysym.mod & KMOD_CTRL)) {
-                SDL_bool mode = SDL_TRUE;
-                if ((SDL_GetWindowFlags(sdlwindow) & SDL_WINDOW_FULLSCREEN) == 0) {
-                    mode = (SDL_GetWindowGrab(sdlwindow) ? SDL_FALSE : SDL_TRUE);
+                if (Game::mouseMode) {
+                    Game::mouseMode->toggleGrab((SDL_GetWindowFlags(sdlwindow) & SDL_WINDOW_FULLSCREEN) != 0);
                 }
-                SDL_SetWindowGrab(sdlwindow, mode);
-                SDL_SetRelativeMouseMode(mode);
             } else if ((e.key.keysym.scancode == SDL_SCANCODE_RETURN) && (e.key.keysym.mod & KMOD_ALT)) {
                 toggleFullscreen();
             }
