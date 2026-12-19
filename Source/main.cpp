@@ -24,12 +24,14 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Graphic/gamegl.hpp"
 #include "Menu/Menu.hpp"
 #include "Platform/Platform.hpp"
+#include "User/ScreenSize.hpp"
 #include "User/Settings.hpp"
 #include "Version.hpp"
 
 #include <fstream>
 #include <iostream>
 #include <math.h>
+#include <print>
 #include <set>
 #include <stdio.h>
 #include <string.h>
@@ -212,8 +214,8 @@ bool SetUp()
             if (SDL_GetDisplayMode(displayIdx, i, &mode) == -1) {
                 continue;
             }
-            if ((mode.w < 640) || (mode.h < 480)) {
-                continue; // sane lower limit.
+            if ((mode.w < kMinimumResolution.first) || (mode.h < kMinimumResolution.second)) {
+                continue;
             }
             pair<int, int> resolution(mode.w, mode.h);
             resolutions.insert(resolution);
@@ -234,6 +236,25 @@ bool SetUp()
             printf("  %d x %d\n", (int)resolution->first, (int)resolution->second);
         }
     }
+
+    // The config may have been written on another machine or for a display that is no longer connected
+    Resolution fallback = kMinimumResolution;
+    SDL_DisplayMode desktop;
+    if (SDL_GetDesktopDisplayMode(0, &desktop) == 0) {
+        fallback = { desktop.w, desktop.h };
+    }
+    const Resolution configured{ kContextWidth, kContextHeight };
+    const Resolution valid = validResolution(configured, resolutions, fallback);
+    if (valid != configured) {
+        std::println(stderr,
+                     "Screen size {}x{} does not fit the connected displays, using {}x{}",
+                     configured.first,
+                     configured.second,
+                     valid.first,
+                     valid.second);
+    }
+    kContextWidth = valid.first;
+    kContextHeight = valid.second;
 
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 1);

@@ -114,6 +114,7 @@ set(LUGARU_SRCS
     ${SRCDIR}/Platform/PlatformUnix.cpp
     ${SRCDIR}/Platform/PlatformWindows.cpp
     ${SRCDIR}/User/Account.cpp
+    ${SRCDIR}/User/ScreenSize.cpp
     ${SRCDIR}/User/Settings.cpp
     ${SRCDIR}/Utils/Folders.cpp
     ${SRCDIR}/Utils/ImageIO.cpp
@@ -162,6 +163,7 @@ set(LUGARU_H
     ${SRCDIR}/Platform/Platform.hpp
     ${SRCDIR}/Thirdparty/optionparser.h
     ${SRCDIR}/User/Account.hpp
+    ${SRCDIR}/User/ScreenSize.hpp
     ${SRCDIR}/User/Settings.hpp
     ${SRCDIR}/Utils/binio.h
     ${SRCDIR}/Utils/Folders.hpp

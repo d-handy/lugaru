@@ -1,5 +1,6 @@
 add_executable(lugaru_tests
     Math/XYZTest.cpp
+    User/ScreenSizeTest.cpp
 )
 target_link_libraries(lugaru_tests PRIVATE lugaru_core GTest::gtest_main)
 
