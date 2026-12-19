@@ -108,8 +108,11 @@ void vsunpackf(const void *buffer, const char *format, va_list args)
 void vfunpackf(FILE *file, const char *format, va_list args)
 {
     size_t n_bytes = BinIOFormatByteCount(format);
-    void* buffer = malloc(n_bytes);
-    fread(buffer, n_bytes, 1, file);
+    /* Zeroed, so that a short read unpacks zeros instead of indeterminate bytes */
+    void* buffer = calloc(1, n_bytes);
+    if (n_bytes > 0 && fread(buffer, n_bytes, 1, file) != 1) {
+        fprintf(stderr, "funpackf: could not read %lu bytes for format \"%s\"\n", (unsigned long)n_bytes, format);
+    }
 
     vsunpackf(buffer, format, args);
 

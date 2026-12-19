@@ -1056,8 +1056,8 @@ bool Game::LoadJsonLevel(const std::string& name, bool tutorial)
     }
 
     XYZ playerCoords;
-    float playerYaw;
-    float playerTargetYaw;
+    float playerYaw = 0;
+    float playerTargetYaw = 0;
     if (stealthloading) {
         playerCoords    = Person::players[0]->coords;
         playerYaw       = Person::players[0]->yaw;
@@ -2054,7 +2054,7 @@ void doAerialAcrobatics()
             for (unsigned int l = 0; l < terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz].size(); l++) {
                 unsigned int i = terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz][l];
                 if (Object::objects[i]->type != rocktype ||
-                    Object::objects[i]->scale > .5 && Person::players[k]->isPlayerControlled() ||
+                    (Object::objects[i]->scale > .5 && Person::players[k]->isPlayerControlled()) ||
                     Object::objects[i]->position.y > Person::players[k]->coords.y) {
                     lowpoint = Person::players[k]->coords;
                     if (Person::players[k]->animTarget != jumpupanim &&
@@ -2233,9 +2233,9 @@ void doAerialAcrobatics()
                             Person::players[k]->collide = 1;
 
                             if ((Person::players[k]->grabdelay <= 0 || !Person::players[k]->isPlayerControlled()) &&
-                                (Person::players[k]->animCurrent != climbanim &&
+                                ((Person::players[k]->animCurrent != climbanim &&
                                      Person::players[k]->animCurrent != hanganim &&
-                                     !Person::players[k]->isWallJump() ||
+                                     !Person::players[k]->isWallJump()) ||
                                  Person::players[k]->animTarget == jumpupanim ||
                                  Person::players[k]->animTarget == jumpdownanim)) {
                                 lowpoint = Person::players[k]->coords;
@@ -2297,7 +2297,7 @@ void doAerialAcrobatics()
                                                             lowpointtarget = lowpoint + facing * 1.4;
                                                             if (Object::objects[i]->model.LineCheckPossible(&lowpoint, &lowpointtarget,
                                                                                                             &colpoint2, &Object::objects[i]->position, &Object::objects[i]->yaw) == -1) {
-                                                                if (j <= 6 || j <= 25 && Person::players[k]->animTarget == jumpdownanim) {
+                                                                if (j <= 6 || (j <= 25 && Person::players[k]->animTarget == jumpdownanim)) {
                                                                     break;
                                                                 }
                                                                 if (Person::players[k]->animTarget == jumpupanim || Person::players[k]->animTarget == jumpdownanim) {
@@ -2682,7 +2682,7 @@ void doAttacks()
                                         Person::players[i]->animTarget != getupfromfrontanim &&
                                         (Person::players[i]->surprised > 0 ||
                                          Person::players[i]->aitype == passivetype ||
-                                         attackweapon && Person::players[i]->stunned > 0) &&
+                                         (attackweapon && Person::players[i]->stunned > 0)) &&
                                         normaldotproduct(Person::players[i]->facing, Person::players[i]->coords - Person::players[k]->coords) > 0) {
                                         //sneakattack
                                         if (!attackweapon) {
@@ -2829,12 +2829,12 @@ void doAttacks()
                                             }
                                             if (!Person::players[i]->dead || musictype != 2) {
                                                 if (distance < 3.5 &&
-                                                    (Person::players[k]->isRun() || Person::players[k]->isIdle() && Person::players[k]->attackkeydown) &&
+                                                    (Person::players[k]->isRun() || (Person::players[k]->isIdle() && Person::players[k]->attackkeydown)) &&
                                                     Person::players[k]->staggerdelay <= 0 &&
                                                     (Person::players[i]->dead ||
-                                                     Person::players[i]->skeleton.longdead < 300 &&
+                                                     (Person::players[i]->skeleton.longdead < 300 &&
                                                          Person::players[k]->lastattack != spinkickanim &&
-                                                         Person::players[i]->skeleton.free) &&
+                                                         Person::players[i]->skeleton.free)) &&
                                                     (!Person::players[i]->dead || musictype != stream_fighttheme)) {
                                                     Person::players[k]->animTarget = dropkickanim;
                                                     terrain.deleteDeadDecals();
@@ -3048,22 +3048,22 @@ void doPlayerCollisions()
                                                                     (Person::players[k]->skeleton.oldfree == 1 && findLengthfast(&Person::players[k]->velocity) > 1) ||
                                                                     (Person::players[i]->skeleton.oldfree == 0 && Person::players[k]->skeleton.oldfree == 0)) {
                                                                     rotatetarget = Person::players[k]->velocity - Person::players[i]->velocity;
-                                                                    if ((Person::players[i]->animTarget != getupfrombackanim && Person::players[i]->animTarget != getupfromfrontanim ||
+                                                                    if (((Person::players[i]->animTarget != getupfrombackanim && Person::players[i]->animTarget != getupfromfrontanim) ||
                                                                          Person::players[i]->skeleton.free) &&
-                                                                        (Person::players[k]->animTarget != getupfrombackanim && Person::players[k]->animTarget != getupfromfrontanim ||
+                                                                        ((Person::players[k]->animTarget != getupfrombackanim && Person::players[k]->animTarget != getupfromfrontanim) ||
                                                                          Person::players[k]->skeleton.free)) {
-                                                                        if ((((k != 0 && findLengthfast(&rotatetarget) > 150 ||
-                                                                               k == 0 && findLengthfast(&rotatetarget) > 50 && Person::players[0]->rabbitkickragdoll) &&
+                                                                        if (((((k != 0 && findLengthfast(&rotatetarget) > 150) ||
+                                                                               (k == 0 && findLengthfast(&rotatetarget) > 50 && Person::players[0]->rabbitkickragdoll)) &&
                                                                               normaldotproduct(rotatetarget, Person::players[k]->coords - Person::players[i]->coords) > 0) &&
                                                                              (k == 0 ||
-                                                                              k != 0 && Person::players[i]->skeleton.oldfree == 1 && Animation::animations[Person::players[k]->animCurrent].attack == neutral ||
-                                                                              /*i!=0&&*/ Person::players[k]->skeleton.oldfree == 1 && Animation::animations[Person::players[i]->animCurrent].attack == neutral)) ||
-                                                                            (Person::players[i]->animTarget == jumpupanim || Person::players[i]->animTarget == jumpdownanim || Person::players[i]->isFlip()) &&
+                                                                              (k != 0 && Person::players[i]->skeleton.oldfree == 1 && Animation::animations[Person::players[k]->animCurrent].attack == neutral) ||
+                                                                              /*i!=0&&*/ (Person::players[k]->skeleton.oldfree == 1 && Animation::animations[Person::players[i]->animCurrent].attack == neutral))) ||
+                                                                            ((Person::players[i]->animTarget == jumpupanim || Person::players[i]->animTarget == jumpdownanim || Person::players[i]->isFlip()) &&
                                                                                 (Person::players[k]->animTarget == jumpupanim || Person::players[k]->animTarget == jumpdownanim || Person::players[k]->isFlip()) &&
-                                                                                k == 0 && !Person::players[i]->skeleton.oldfree && !Person::players[k]->skeleton.oldfree) {
+                                                                                k == 0 && !Person::players[i]->skeleton.oldfree && !Person::players[k]->skeleton.oldfree)) {
                                                                             //If hit by body
-                                                                            if ((i != 0 || Person::players[i]->skeleton.free) &&
-                                                                                    (k != 0 || Person::players[k]->skeleton.free) ||
+                                                                            if (((i != 0 || Person::players[i]->skeleton.free) &&
+                                                                                    (k != 0 || Person::players[k]->skeleton.free)) ||
                                                                                 (Animation::animations[Person::players[i]->animTarget].height == highheight &&
                                                                                  Animation::animations[Person::players[k]->animTarget].height == highheight)) {
                                                                                 if (!Tutorial::active) {
@@ -3660,10 +3660,10 @@ void Game::Tick()
             //respawn
             static bool respawnkeydown;
             if (!editorenabled &&
-                (whichlevel != -2 &&
+                ((whichlevel != -2 &&
                      (Input::isKeyDown(SDL_SCANCODE_K) &&
                       Input::isKeyDown(SDL_SCANCODE_LALT) &&
-                      devtools) ||
+                      devtools)) ||
                  (Input::isKeyDown(jumpkey) &&
                   !respawnkeydown &&
                   !oldattackkey &&
@@ -3862,7 +3862,7 @@ void Game::Tick()
                              Person::players[i]->isFlip() ||
                              !Person::players[i]->isPlayerControlled())) {
                             for (unsigned j = 0; j < weapons.size(); j++) {
-                                if ((weapons[j].velocity.x == 0 && weapons[j].velocity.y == 0 && weapons[j].velocity.z == 0 ||
+                                if (((weapons[j].velocity.x == 0 && weapons[j].velocity.y == 0 && weapons[j].velocity.z == 0) ||
                                      Person::players[i]->isPlayerControlled()) &&
                                     weapons[j].owner == -1 &&
                                     !Person::players[i]->hasWeapon()) {
@@ -3882,11 +3882,11 @@ void Game::Tick()
                                                 Person::players[i]->throwtogglekeydown = 1;
                                                 Person::players[i]->hasvictim = 0;
 
-                                                if ((weapons[j].velocity.x == 0 && weapons[j].velocity.y == 0 && weapons[j].velocity.z == 0 ||
+                                                if ((((weapons[j].velocity.x == 0 && weapons[j].velocity.y == 0 && weapons[j].velocity.z == 0) ||
                                                      Person::players[i]->isPlayerControlled()) &&
-                                                        weapons[j].owner == -1 ||
-                                                    Person::players[i]->victim &&
-                                                        weapons[j].owner == int(Person::players[i]->victim->id)) {
+                                                        weapons[j].owner == -1) ||
+                                                    (Person::players[i]->victim &&
+                                                        weapons[j].owner == int(Person::players[i]->victim->id))) {
                                                     if (distsqflat(&Person::players[i]->coords, &weapons[j].position) < 2 && !Person::players[i]->hasWeapon()) {
                                                         if (distsq(&Person::players[i]->coords, &weapons[j].position) < 1 || Person::players[i]->victim) {
                                                             if (weapons[j].getType() != staff) {
@@ -3914,11 +3914,11 @@ void Game::Tick()
 
                                                 for (unsigned k = 0; k < weapons.size(); k++) {
                                                     if (!Person::players[i]->hasWeapon()) {
-                                                        if ((weapons[k].velocity.x == 0 && weapons[k].velocity.y == 0 && weapons[k].velocity.z == 0 ||
+                                                        if ((((weapons[k].velocity.x == 0 && weapons[k].velocity.y == 0 && weapons[k].velocity.z == 0) ||
                                                              Person::players[i]->isPlayerControlled()) &&
-                                                                weapons[k].owner == -1 ||
-                                                            Person::players[i]->victim &&
-                                                                weapons[k].owner == int(Person::players[i]->victim->id)) {
+                                                                weapons[k].owner == -1) ||
+                                                            (Person::players[i]->victim &&
+                                                                weapons[k].owner == int(Person::players[i]->victim->id))) {
                                                             if (distsqflat(&Person::players[i]->coords, &weapons[k].position) < 3 &&
                                                                 !Person::players[i]->hasWeapon()) {
                                                                 if (weapons[k].getType() != staff) {
@@ -4120,13 +4120,13 @@ void Game::Tick()
 
                     //draw weapon
                     if (i == 0 || !Person::players[0]->dead || (Person::players[i]->hasWeapon())) {
-                        if (Person::players[i]->drawkeydown && !Person::players[i]->drawtogglekeydown ||
-                            (Person::players[i]->num_weapons == 2) &&
+                        if ((Person::players[i]->drawkeydown && !Person::players[i]->drawtogglekeydown) ||
+                            ((Person::players[i]->num_weapons == 2) &&
                                 (!Person::players[i]->hasWeapon()) &&
-                                Person::players[i]->isIdle() ||
-                            Person::players[0]->dead &&
+                                Person::players[i]->isIdle()) ||
+                            (Person::players[0]->dead &&
                                 (Person::players[i]->hasWeapon()) &&
-                                i != 0) {
+                                i != 0)) {
                             bool isgood = true;
                             if (Person::players[i]->hasWeapon()) {
                                 if (weapons[Person::players[i]->weaponids[Person::players[i]->weaponactive]].getType() == staff) {

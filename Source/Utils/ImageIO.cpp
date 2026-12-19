@@ -155,7 +155,8 @@ static bool load_png(const char* file_name, ImageRec& tex)
     png_infop info_ptr = NULL;
     png_uint_32 width, height;
     int bit_depth, color_type, interlace_type;
-    bool retval = false;
+    // volatile: keeps the value defined after a longjmp from libpng
+    volatile bool retval = false;
     png_byte** row_pointers = NULL;
     errno = 0;
     FILE* fp = fopen(file_name, "rb");
@@ -245,10 +246,11 @@ png_done:
 
 static bool save_screenshot_png(const char* file_name)
 {
-    FILE* fp = NULL;
+    // volatile: keeps the value defined after a longjmp from libpng
+    FILE* volatile fp = NULL;
     png_structp png_ptr = NULL;
     png_infop info_ptr = NULL;
-    bool retval = false;
+    volatile bool retval = false;
 
     errno = 0;
     fp = fopen(file_name, "wb");
