@@ -77,7 +77,7 @@ if(NOT LUGARU_VERSION_RELEASE STREQUAL "")
 endif()
 
 message(STATUS "Version string: ${LUGARU_VERSION_STRING}")
-configure_file(${SRCDIR}/Version.hpp.in ${SRCDIR}/Version.hpp ESCAPE_QUOTES @ONLY)
+configure_file(${SRCDIR}/Version.hpp.in ${CMAKE_CURRENT_BINARY_DIR}/generated/Version.hpp ESCAPE_QUOTES @ONLY)
 
 
 ### Sources
@@ -258,6 +258,7 @@ target_include_directories(lugaru PRIVATE
     ${VORBISFILE_INCLUDE_DIR}
     ${JSONCPP_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/Source
+    ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
 
