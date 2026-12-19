@@ -10,6 +10,11 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+Tests, CI checks and code metrics, a new main menu, the choice of the
+display, and fixes for the mouse and for loading data.
+
 ### Added
 
 - The game starts at the desktop resolution when there is no config file,
@@ -99,7 +104,8 @@ by the OSS Lugaru project up to its version 1.2 are in
   set active account to -1" (#75).
 - The menu cursor moves like the desktop pointer, with its speed and
   acceleration, instead of slower; the mouse speed setting now applies to
-  the camera only (#81).
+  the camera only. In fullscreen menus on GNOME Wayland the cursor is
+  visible again (#18, #81).
 - Ctrl+G no longer turns on relative mouse mode in menus, where it hid the
   cursor on Wayland; a mouse released with Ctrl+G stays released when a menu
   opens or closes (#85).
@@ -131,5 +137,6 @@ First release of this fork, based on OSS Lugaru 1.2 and its later changes.
 - `.gitignore` no longer ignores every file whose name starts with `build`
   (#2).
 
-[Unreleased]: https://github.com/d-handy/lugaru/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/d-handy/lugaru/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/d-handy/lugaru/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/d-handy/lugaru/releases/tag/v0.1.0
