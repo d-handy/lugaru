@@ -83,6 +83,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 - Animations without weapon targets, 60 of the original files, no longer
   print 424 short-read messages at every start; their weapon targets are
   zero (#74).
+- Without an active player account, the start no longer reports "Tried to
+  set active account to -1" (#75).
 
 ## [0.1.0] - 2026-11-23
 

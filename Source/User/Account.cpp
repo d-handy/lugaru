@@ -26,6 +26,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include <fstream>
 #include <iostream>
 #include <string.h>
+#include <utility>
 
 using namespace std;
 
@@ -188,7 +189,8 @@ Account& Account::active()
 
 void Account::setActive(int i)
 {
-    if ((i >= 0) && (i < int(accounts.size()))) {
+    // -1 means no active account, as in the accounts file and i_active
+    if (i >= -1 && std::cmp_less(i, accounts.size())) {
         i_active = i;
     } else {
         cerr << "Tried to set active account to " << i << " but there is not such account" << endl;

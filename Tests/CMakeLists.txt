@@ -1,5 +1,6 @@
 add_executable(lugaru_tests
     Math/XYZTest.cpp
+    User/AccountTest.cpp
     User/ScreenSizeTest.cpp
     Utils/BinIOTest.cpp
 )
