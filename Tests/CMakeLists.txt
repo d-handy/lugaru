@@ -2,6 +2,7 @@ add_executable(lugaru_tests
     Math/XYZTest.cpp
     User/AccountTest.cpp
     User/ScreenSizeTest.cpp
+    User/SettingsTest.cpp
     Utils/BinIOTest.cpp
 )
 target_link_libraries(lugaru_tests PRIVATE lugaru_core GTest::gtest_main)

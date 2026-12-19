@@ -52,6 +52,8 @@ int kContextWidth;
 int kContextHeight;
 std::set<std::pair<int, int>> resolutions;
 bool fullscreen = 0;
+int displaynumber = 0;
+int newdisplaynumber = 0;
 float viewdistance = 0;
 XYZ viewer;
 XYZ viewerfacing;

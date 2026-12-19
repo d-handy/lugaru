@@ -19,6 +19,8 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "User/ScreenSize.hpp"
 
+#include <SDL.h>
+
 #include <algorithm>
 #include <charconv>
 #include <cstddef>
@@ -71,4 +73,37 @@ std::optional<int> displayIndexFromNumber(std::string_view number)
         return std::nullopt;
     }
     return value - 1;
+}
+
+std::optional<int> requestedDisplay(std::optional<int> commandLineIndex, int displayNumber)
+{
+    if (commandLineIndex) {
+        return commandLineIndex;
+    }
+    if (displayNumber > 0) {
+        return displayNumber - 1;
+    }
+    return std::nullopt;
+}
+
+int nextDisplayNumber(int displayNumber, int displayCount)
+{
+    if (displayNumber < 0 || displayNumber >= displayCount) {
+        return 0;
+    }
+    return displayNumber + 1;
+}
+
+std::vector<Resolution> connectedDesktopSizes()
+{
+    std::vector<Resolution> sizes;
+    for (int displayIdx = 0; displayIdx < SDL_GetNumVideoDisplays(); ++displayIdx) {
+        SDL_DisplayMode mode;
+        Resolution size{ 0, 0 };
+        if (SDL_GetDesktopDisplayMode(displayIdx, &mode) == 0) {
+            size = { mode.w, mode.h };
+        }
+        sizes.push_back(size);
+    }
+    return sizes;
 }

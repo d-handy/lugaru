@@ -93,4 +93,42 @@ TEST(DisplayIndexFromNumber, RejectsNonPositiveAndNonNumbers)
     }
 }
 
+TEST(RequestedDisplay, CommandLineBeforeConfig)
+{
+    EXPECT_EQ(requestedDisplay(0, 3), 0);
+}
+
+TEST(RequestedDisplay, ConfigCountsFromOne)
+{
+    EXPECT_EQ(requestedDisplay(std::nullopt, 1), 0);
+    EXPECT_EQ(requestedDisplay(std::nullopt, 3), 2);
+}
+
+TEST(RequestedDisplay, AutomaticWithoutRequest)
+{
+    EXPECT_EQ(requestedDisplay(std::nullopt, 0), std::nullopt);
+    EXPECT_EQ(requestedDisplay(std::nullopt, -1), std::nullopt);
+}
+
+TEST(NextDisplayNumber, CyclesThroughAutomaticAndDisplays)
+{
+    EXPECT_EQ(nextDisplayNumber(0, 2), 1);
+    EXPECT_EQ(nextDisplayNumber(1, 2), 2);
+    EXPECT_EQ(nextDisplayNumber(2, 2), 0);
+}
+
+TEST(NextDisplayNumber, StaysAutomaticWithOneOrNoDisplay)
+{
+    EXPECT_EQ(nextDisplayNumber(0, 1), 1);
+    EXPECT_EQ(nextDisplayNumber(1, 1), 0);
+    EXPECT_EQ(nextDisplayNumber(0, 0), 0);
+}
+
+// A config may name a display that is no longer connected
+TEST(NextDisplayNumber, ReturnsToAutomaticFromMissingDisplay)
+{
+    EXPECT_EQ(nextDisplayNumber(5, 2), 0);
+    EXPECT_EQ(nextDisplayNumber(-3, 2), 0);
+}
+
 } // namespace

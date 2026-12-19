@@ -45,4 +45,16 @@ int chooseDisplay(const std::vector<Resolution>& desktopSizes, std::optional<int
 // positive integer.
 std::optional<int> displayIndexFromNumber(std::string_view number);
 
+// Returns the SDL index of the display the player asked for: the command line index before the displayNumber of the
+// config, which counts from 1 and is 0 for automatic. Returns std::nullopt if neither asks for a display.
+std::optional<int> requestedDisplay(std::optional<int> commandLineIndex, int displayNumber);
+
+// Returns the display setting that follows displayNumber in the options menu: automatic (0), 1 to displayCount, then
+// automatic again. A number without a connected display is followed by automatic.
+int nextDisplayNumber(int displayNumber, int displayCount);
+
+// Asks SDL for the desktop size of every display, by SDL index; 0x0 for a display without a known desktop mode, so it
+// is not chosen as the largest.
+std::vector<Resolution> connectedDesktopSizes();
+
 #endif

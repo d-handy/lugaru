@@ -56,6 +56,10 @@ extern int kContextHeight;
 extern std::set<std::pair<int, int>> resolutions;
 extern float screenwidth, screenheight;
 extern bool fullscreen;
+// Display from the config, counted from 1; 0 is automatic. newdisplaynumber is the one chosen in the menu, used at
+// the next start
+extern int displaynumber;
+extern int newdisplaynumber;
 
 void DefaultSettings();
 void SaveSettings();

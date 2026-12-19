@@ -34,6 +34,7 @@ void DefaultSettings()
     newscreenwidth = kContextWidth = 1024;
     newscreenheight = kContextHeight = 768;
     fullscreen = 0;
+    displaynumber = newdisplaynumber = 0;
     floatjump = 0;
     autoslomo = 1;
     decalstoggle = true;
@@ -88,6 +89,8 @@ void SaveSettings()
     opstream << newscreenheight;
     opstream << "\nFullscreen:\n";
     opstream << fullscreen;
+    opstream << "\nDisplay (0 = automatic, N = display N):\n";
+    opstream << newdisplaynumber;
     opstream << "\nMouse sensitivity:\n";
     opstream << usermousesensitivity;
     opstream << "\nBlur(0,1):\n";
@@ -199,6 +202,9 @@ bool LoadSettings()
             ipstream >> kContextHeight;
         } else if (!strncmp(setting, "Fullscreen", 10)) {
             ipstream >> fullscreen;
+        } else if (!strncmp(setting, "Display", 7)) {
+            ipstream >> displaynumber;
+            newdisplaynumber = displaynumber;
         } else if (!strncmp(setting, "Mouse sensitivity", 17)) {
             ipstream >> usermousesensitivity;
         } else if (!strncmp(setting, "Blur", 4)) {
