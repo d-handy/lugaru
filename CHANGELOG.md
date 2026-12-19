@@ -34,6 +34,8 @@ by the OSS Lugaru project up to its version 1.2 are in
   back to 1024x768 (#16).
 - The code is built as C++26 (#21, #51).
 - CMake 3.30 or newer is required (#51).
+- CI builds with GCC and Clang through the presets `ci-gcc` and `ci-clang`
+  on Ubuntu 26.04, and warnings fail the build (#43).
 - The version follows the numbering of this fork and always includes the
   patch number: the main menu and `--version` show `0.2.0-dev` instead of
   `1.3-dev`, the macOS bundle `0.2.0` instead of `1.2` (#38).

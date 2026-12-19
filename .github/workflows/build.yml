@@ -6,20 +6,38 @@ on:
   pull_request:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  compile:
+    name: compile (${{ matrix.preset }})
+    # A fixed image, so that a new Ubuntu release cannot change the compilers unnoticed
+    runs-on: ubuntu-26.04
+    strategy:
+      # Report both compilers even if one of them fails
+      fail-fast: false
+      matrix:
+        preset: [ci-gcc, ci-clang]
     steps:
       - uses: actions/checkout@v4
 
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build \
-            libsdl2-dev libopenal-dev libpng-dev libjpeg-dev \
-            libvorbis-dev libogg-dev libjsoncpp-dev libglu1-mesa-dev
+          sudo apt-get install -y ninja-build clang \
+            libgl-dev libglu1-mesa-dev libsdl2-dev libopenal-dev \
+            libpng-dev libjpeg-dev libvorbis-dev libogg-dev libjsoncpp-dev
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+        run: cmake --preset ${{ matrix.preset }}
 
       - name: Build
-        run: cmake --build build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+  # The required status check of master: one stable name for all matrix jobs
+  build:
+    needs: compile
+    # A job whose dependency failed is skipped, and a skipped job counts as
+    # passed for required checks, so this job always runs and checks the result
+    if: always()
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Check the result of all compile jobs
+        run: test "${{ needs.compile.result }}" = success
