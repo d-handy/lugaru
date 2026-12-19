@@ -1,0 +1,65 @@
+# Changelog
+
+All notable changes to this fork of Lugaru are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Version numbers count from 0.1.0, the first release of this fork. Changes made
+by the OSS Lugaru project up to its version 1.2 are in
+[RELEASE-NOTES.md](RELEASE-NOTES.md).
+
+## [Unreleased]
+
+### Added
+
+- The game starts at the desktop resolution when there is no config file,
+  instead of a 1024x768 window (#16).
+- Edges of characters and objects are smoothed by 8x multisample
+  anti-aliasing; alpha-tested foliage is not (#25).
+- New main menu artwork: logo, buttons, background and cursor in a dark
+  design (#28).
+- The main menu uses the full-resolution artwork at the positions of the
+  menu redesign, and menus use the Fira Sans font (#34).
+- A banner with the new menu artwork at the top of the README (#32).
+
+### Changed
+
+- Screen sizes up to 8000 px are accepted, so 4K displays no longer fall
+  back to 1024x768 (#16).
+- The code is built as C++20 (#21).
+
+### Fixed
+
+- Aerial acrobatics compared the yaw angle with animation values, so their
+  condition was always true while running (#22).
+- Menus are no longer stretched horizontally on wide screens (#30).
+
+## [0.1.0] - 2026-11-23
+
+First release of this fork, based on OSS Lugaru 1.2 and its later changes.
+
+### Added
+
+- A README for this fork; the upstream README is in
+  `Docs/README-upstream.md` (#8).
+- A GitHub Actions workflow builds the game for every push and pull request
+  to `master` (#10).
+- Issue templates (#1) and contributing guidelines (#14).
+
+### Changed
+
+- CMake settings are scoped to the `lugaru` target (#12).
+
+### Removed
+
+- The upstream CI configurations for AppVeyor, GitLab CI and Doozer (#10).
+
+### Fixed
+
+- A freshly built game loads its textures when started from the build
+  directory: the `Data` directory is linked into the build tree (#5).
+- `.gitignore` no longer ignores every file whose name starts with `build`
+  (#2).
+
+[Unreleased]: https://github.com/d-handy/lugaru/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/d-handy/lugaru/releases/tag/v0.1.0

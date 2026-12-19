@@ -20,6 +20,8 @@
    - The body explains why the change is needed
    - `Closes #<nr>` only in the commit that resolves the issue, otherwise `Refs #<nr>`
 4. Keep one logical change per commit.
+5. Record changes that players or contributors notice in
+   [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`, with the issue number.
 
 ## Building
 
