@@ -82,8 +82,8 @@ configure_file(${SRCDIR}/Version.hpp.in ${CMAKE_CURRENT_BINARY_DIR}/generated/Ve
 
 ### Sources
 
+# Everything except main.cpp, so that the tests can link it
 set(LUGARU_SRCS
-    ${SRCDIR}/main.cpp
     ${SRCDIR}/Animation/Animation.cpp
     ${SRCDIR}/Animation/Joint.cpp
     ${SRCDIR}/Animation/Muscle.cpp
@@ -222,43 +222,50 @@ set(LUGARU_LIBS ${OPENAL_LIBRARY} ${PNG_LIBRARY} ${JPEG_LIBRARY} ${SDL2_LIBRARIE
 
 ### Definitions
 
-add_executable(lugaru ${LUGARU_SRCS} ${LUGARU_H} ${LUGARU_OBJS})
-target_link_libraries(lugaru ${LUGARU_LIBS})
-target_compile_features(lugaru PRIVATE cxx_std_26)
-set_target_properties(lugaru PROPERTIES CXX_EXTENSIONS OFF)
+# For all targets of the project, including the tests and GoogleTest
+set(CMAKE_CXX_EXTENSIONS OFF)
 # No C++ modules yet: skip the dependency scan that CMP0155 adds for C++20 and later
-set_target_properties(lugaru PROPERTIES CXX_SCAN_FOR_MODULES OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+
+# Build settings shared by the game, its library and the tests
+add_library(lugaru_options INTERFACE)
+target_compile_features(lugaru_options INTERFACE cxx_std_26)
 
 option(LUGARU_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
-target_compile_options(lugaru PRIVATE -Wall -Wextra -pedantic)
+target_compile_options(lugaru_options INTERFACE -Wall -Wextra -pedantic)
 if(LUGARU_WARNINGS_AS_ERRORS)
-    target_compile_options(lugaru PRIVATE -Werror)
+    target_compile_options(lugaru_options INTERFACE -Werror)
 endif()
 
 set(LUGARU_SANITIZE "" CACHE STRING "Sanitizers to build with, e.g. address,undefined")
 if(LUGARU_SANITIZE)
     # Frame pointers give the sanitizer reports complete stack traces
-    target_compile_options(lugaru PRIVATE -fsanitize=${LUGARU_SANITIZE} -fno-omit-frame-pointer)
-    target_link_options(lugaru PRIVATE -fsanitize=${LUGARU_SANITIZE})
+    target_compile_options(lugaru_options INTERFACE -fsanitize=${LUGARU_SANITIZE} -fno-omit-frame-pointer)
+    target_link_options(lugaru_options INTERFACE -fsanitize=${LUGARU_SANITIZE})
 endif()
 
 if(WIN32 AND MINGW)
     # Recent mingw requires this, see https://sourceforge.net/p/mingw-w64/bugs/818/
-    target_compile_options(lugaru PRIVATE -fstack-protector)
-    target_link_options(lugaru PRIVATE -fstack-protector)
+    target_compile_options(lugaru_options INTERFACE -fstack-protector)
+    target_link_options(lugaru_options INTERFACE -fstack-protector)
 endif()
+
+# The game without main(); definitions and include paths are PUBLIC because
+# the headers depend on them
+add_library(lugaru_core STATIC ${LUGARU_SRCS} ${LUGARU_H})
+target_link_libraries(lugaru_core PUBLIC lugaru_options ${LUGARU_LIBS})
 
 if(WIN32)
-    target_compile_definitions(lugaru PRIVATE BinIO_STDINT_HEADER=<stdint.h>)
+    target_compile_definitions(lugaru_core PUBLIC BinIO_STDINT_HEADER=<stdint.h>)
     if(MINGW)
         # An alternative would be to use _WIN32 consistently instead of WIN32
-        target_compile_definitions(lugaru PRIVATE WIN32)
+        target_compile_definitions(lugaru_core PUBLIC WIN32)
     endif()
 else()
-    target_compile_definitions(lugaru PRIVATE PLATFORM_LINUX=1 PLATFORM_UNIX=1 BinIO_STDINT_HEADER=<stdint.h>)
+    target_compile_definitions(lugaru_core PUBLIC PLATFORM_LINUX=1 PLATFORM_UNIX=1 BinIO_STDINT_HEADER=<stdint.h>)
 endif()
 
-target_include_directories(lugaru PRIVATE
+target_include_directories(lugaru_core PUBLIC
     ${OPENAL_INCLUDE_DIR}
     ${JPEG_INCLUDE_DIR}
     ${PNG_INCLUDE_DIR}
@@ -269,6 +276,30 @@ target_include_directories(lugaru PRIVATE
     ${CMAKE_SOURCE_DIR}/Source
     ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
+
+add_executable(lugaru ${SRCDIR}/main.cpp ${LUGARU_OBJS})
+target_link_libraries(lugaru PRIVATE lugaru_core)
+
+
+### Tests
+
+# Off by default: packagers often build without network access
+option(LUGARU_BUILD_TESTS "Build the unit tests (downloads GoogleTest)" OFF)
+if(LUGARU_BUILD_TESTS)
+    include(FetchContent)
+    FetchContent_Declare(googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz
+        URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
+        # Its headers are system headers: no warnings from them under -Werror
+        SYSTEM)
+    # GoogleMock is not used, and GoogleTest must not be part of `cmake --install`
+    set(BUILD_GMOCK OFF)
+    set(INSTALL_GTEST OFF)
+    FetchContent_MakeAvailable(googletest)
+
+    enable_testing()
+    add_subdirectory(Tests)
+endif()
 
 
 ### Data files
@@ -331,7 +362,7 @@ endif()
 
 if(LINUX)
     if(SYSTEM_INSTALL)
-        target_compile_definitions(lugaru PRIVATE DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/${PROJECT_NAME}")
+        target_compile_definitions(lugaru_core PUBLIC DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/${PROJECT_NAME}")
         set(LUGARU_DOCDIR ${CMAKE_INSTALL_DOCDIR})
         install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/lugaru DESTINATION ${CMAKE_INSTALL_BINDIR})
         # Trailing '/' is significant, it installs and _renames_ Data/ as the destination folder

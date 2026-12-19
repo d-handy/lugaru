@@ -60,6 +60,16 @@ cmake --preset debug -DLUGARU_WARNINGS_AS_ERRORS=ON
 preset sets it to `address,undefined`; reports appear on stderr while the
 game runs.
 
+### Tests
+
+The unit tests in `Tests/` use GoogleTest, which CMake downloads when
+`LUGARU_BUILD_TESTS` is on. The presets turn it on; a build without a preset
+leaves it off, so that it needs no network access. Run the tests with:
+
+```
+ctest --preset debug
+```
+
 ### Packaging
 
 If you want to package Lugaru for a GNU/Linux distribution, or if you want to

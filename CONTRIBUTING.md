@@ -41,7 +41,7 @@ git clang-format
 To check all sources as CI does:
 
 ```
-git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
+git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' 'Tests/*.cpp' \
   ':!:Source/Thirdparty/**' | xargs -0 clang-format --dry-run --Werror
 ```
 
@@ -53,6 +53,18 @@ the change before them. GitHub uses the file directly; locally, enable it once:
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
 
+## Tests
+
+Unit tests live in `Tests/`, mirror the layout of `Source/` (tests for
+`Source/Math/XYZ.hpp` are in `Tests/Math/XYZTest.cpp`) and use GoogleTest.
+CI runs them with GCC, Clang and the sanitizers. New behaviour needs a test,
+and every bug fix needs a test that fails without the fix.
+
+- Compare floating point results with `EXPECT_NEAR` and an explicit
+  tolerance, never with `==`.
+- Check that a new test can fail: break the code it tests and run it once.
+  A test that passes for wrong code tests nothing.
+
 ## Static analysis
 
 CI runs clang-tidy with the checks in [.clang-tidy](.clang-tidy) on the
@@ -62,7 +74,7 @@ Check your branch before opening a pull request:
 
 ```
 cmake --preset ci-clang
-git diff -U0 master -- Source | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet
+git diff -U0 master -- Source Tests | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet
 ```
 
 ## Pull requests

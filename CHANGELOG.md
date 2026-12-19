@@ -32,6 +32,10 @@ by the OSS Lugaru project up to its version 1.2 are in
 - `.git-blame-ignore-revs` lets `git blame` skip the formatting commit (#45).
 - `.clang-tidy` with the bugprone, modernize and performance checks; CI
   checks the lines a pull request changes (#46).
+- Unit tests with GoogleTest in `Tests/`, starting with the vector
+  functions in `Math/XYZ.hpp`; CI runs them with GCC, Clang and the
+  sanitizers. The CMake option `LUGARU_BUILD_TESTS` builds them; the presets
+  turn it on (#47).
 
 ### Changed
 

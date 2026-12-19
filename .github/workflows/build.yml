@@ -7,14 +7,15 @@ on:
 
 jobs:
   compile:
-    name: compile (${{ matrix.preset }})
+    name: compile and test (${{ matrix.preset }})
     # A fixed image, so that a new Ubuntu release cannot change the compilers unnoticed
     runs-on: ubuntu-26.04
     strategy:
       # Report both compilers even if one of them fails
       fail-fast: false
       matrix:
-        preset: [ci-gcc, ci-clang]
+        # asan runs the tests with AddressSanitizer and UndefinedBehaviorSanitizer
+        preset: [ci-gcc, ci-clang, asan]
     steps:
       - uses: actions/checkout@v7
 
@@ -31,6 +32,9 @@ jobs:
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
 
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
   format:
     runs-on: ubuntu-26.04
     steps:
@@ -44,7 +48,7 @@ jobs:
 
       - name: Check formatting
         run: |
-          git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' \
+          git ls-files -z -- 'Source/*.cpp' 'Source/*.hpp' 'Source/*.c' 'Source/*.h' 'Tests/*.cpp' \
             ':!:Source/Thirdparty/**' | xargs -0 clang-format-21 --dry-run --Werror
 
   tidy:
@@ -71,7 +75,7 @@ jobs:
           # Pull request: its base on master; push: the commit before the push
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          git diff -U0 "$BASE" HEAD -- Source \
+          git diff -U0 "$BASE" HEAD -- Source Tests \
             | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet -j "$(nproc)"
 
   # The required status check of master: one stable name for all other jobs
