@@ -1277,29 +1277,7 @@ void Terrain::drawdecals()
             glEnd();
             glPopMatrix();
         }
-        for (int i = decals.size() - 1; i >= 0; i--) {
-            decals[i].alivetime += multiplier;
-            if (decals[i].type == blooddecalslow) {
-                decals[i].alivetime -= multiplier * 2 / 3;
-            }
-            if (decals[i].type == blooddecalfast) {
-                decals[i].alivetime += multiplier * 4;
-            }
-            if (decals[i].type == shadowdecal) {
-                DeleteDecal(i);
-            }
-            if (decals[i].type == footprintdecal && decals[i].alivetime >= 5) {
-                DeleteDecal(i);
-            }
-            if (decals[i].type == bodyprintdecal && decals[i].alivetime >= 5) {
-                DeleteDecal(i);
-            }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
-                 decals[i].type == blooddecalslow) &&
-                decals[i].alivetime >= 60) {
-                DeleteDecal(i);
-            }
-        }
+        ageTerrainDecals(decals, multiplier);
         glAlphaFunc(GL_GREATER, 0.0001);
     }
 }

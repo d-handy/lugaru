@@ -1082,23 +1082,7 @@ void Model::drawdecals(Texture shadowtexture, Texture bloodtexture, Texture bloo
             glEnd();
             glPopMatrix();
         }
-        for (int i = decals.size() - 1; i >= 0; i--) {
-            decals[i].alivetime += multiplier;
-            if (decals[i].type == blooddecalslow) {
-                decals[i].alivetime -= multiplier * 2 / 3;
-            }
-            if (decals[i].type == blooddecalfast) {
-                decals[i].alivetime += multiplier * 4;
-            }
-            if (decals[i].type == shadowdecal) {
-                DeleteDecal(i);
-            }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
-                 decals[i].type == blooddecalslow) &&
-                decals[i].alivetime >= 60) {
-                DeleteDecal(i);
-            }
-        }
+        ageModelDecals(decals, multiplier);
         glAlphaFunc(GL_GREATER, 0.0001);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     }

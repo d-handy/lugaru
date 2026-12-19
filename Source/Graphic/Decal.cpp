@@ -23,6 +23,8 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Environment/Terrain.hpp"
 #include "Graphic/Models.hpp"
 
+#include <vector>
+
 Decal::Decal()
     : position()
     , type(shadowdecal)
@@ -210,4 +212,46 @@ Decal::Decal(XYZ _position,
         vertex[2].z = model.getTriangleVertex(i, 2).z;
         vertex[2].y = placez;
     }
+}
+
+namespace
+{
+
+void age(Decal& decal, float multiplier)
+{
+    decal.alivetime += multiplier;
+    if (decal.type == blooddecalslow) {
+        decal.alivetime -= multiplier * 2 / 3;
+    }
+    if (decal.type == blooddecalfast) {
+        decal.alivetime += multiplier * 4;
+    }
+}
+
+bool isExpiredBlood(const Decal& decal)
+{
+    return (decal.type == blooddecal || decal.type == blooddecalfast || decal.type == blooddecalslow) &&
+           decal.alivetime >= 60;
+}
+
+} // namespace
+
+void ageModelDecals(std::vector<Decal>& decals, float multiplier)
+{
+    for (Decal& decal : decals) {
+        age(decal, multiplier);
+    }
+    // A shadow decal lasts one frame; it is made again every frame
+    std::erase_if(decals, [](const Decal& decal) { return decal.type == shadowdecal || isExpiredBlood(decal); });
+}
+
+void ageTerrainDecals(std::vector<Decal>& decals, float multiplier)
+{
+    for (Decal& decal : decals) {
+        age(decal, multiplier);
+    }
+    std::erase_if(decals, [](const Decal& decal) {
+        return decal.type == shadowdecal || isExpiredBlood(decal) ||
+               ((decal.type == footprintdecal || decal.type == bodyprintdecal) && decal.alivetime >= 5);
+    });
 }
