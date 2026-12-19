@@ -9,7 +9,8 @@ new contributors especially regarding MSVC and OSX support.
 You will need the following development libraries and tools, usually
 available via your package manager (dnf, urpmi, apt, brew, etc.):
 
-- CMake
+- CMake 3.30 or newer
+- A C++ compiler with C++26 support (tested with GCC 15 and Clang 21)
 - SDL2
 - Mesa OpenGL Utility library (GLU)
 - LibJPEG (TurboJPEG)
