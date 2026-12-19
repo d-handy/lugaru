@@ -37,6 +37,7 @@ Each preset builds into `build/<preset>`. `cmake --list-presets` lists them:
 | `debug` | Development build without optimization |
 | `release` | Optimized build with debug info |
 | `asan` | Debug build with AddressSanitizer and UndefinedBehaviorSanitizer |
+| `coverage` | Debug build with GCC that records test coverage |
 | `ci-gcc`, `ci-clang` | The CI builds: warnings are errors |
 
 Personal presets go into `CMakeUserPresets.json`, which is not tracked.

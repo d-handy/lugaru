@@ -14,8 +14,9 @@ jobs:
       # Report both compilers even if one of them fails
       fail-fast: false
       matrix:
-        # asan runs the tests with AddressSanitizer and UndefinedBehaviorSanitizer
-        preset: [ci-gcc, ci-clang, asan]
+        # asan runs the tests with AddressSanitizer and UndefinedBehaviorSanitizer,
+        # coverage measures which code the tests run
+        preset: [ci-gcc, ci-clang, asan, coverage]
     steps:
       - uses: actions/checkout@v7
 
@@ -34,6 +35,23 @@ jobs:
 
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+
+      - name: Coverage report
+        if: matrix.preset == 'coverage'
+        # Settings in gcovr.cfg; the summary appears in the log
+        run: |
+          sudo apt-get install -y gcovr
+          gcovr
+
+      - name: Upload coverage report
+        if: matrix.preset == 'coverage'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: |
+            build/coverage/coverage.txt
+            build/coverage/coverage*.html
+            build/coverage/coverage*.css
 
   format:
     runs-on: ubuntu-26.04

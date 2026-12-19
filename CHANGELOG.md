@@ -36,6 +36,9 @@ by the OSS Lugaru project up to its version 1.2 are in
   functions in `Math/XYZ.hpp`; CI runs them with GCC, Clang and the
   sanitizers. The CMake option `LUGARU_BUILD_TESTS` builds them; the presets
   turn it on (#47).
+- Test coverage: the `coverage` preset and the CMake option
+  `LUGARU_COVERAGE` instrument the code for gcov, and CI attaches a gcovr
+  report to every run (#48).
 
 ### Changed
 
