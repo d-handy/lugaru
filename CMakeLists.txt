@@ -44,15 +44,11 @@ endif()
 ### Version
 
 # Version for the current (stable) or next (development) release
-set(LUGARU_VERSION_MAJOR 1)
-set(LUGARU_VERSION_MINOR 3)
+set(LUGARU_VERSION_MAJOR 0)
+set(LUGARU_VERSION_MINOR 2)
 set(LUGARU_VERSION_PATCH 0)
 
-# MAJOR.MINOR, or MAJOR.MINOR.PATCH if PATCH != 0
-set(LUGARU_VERSION_NUMBER "${LUGARU_VERSION_MAJOR}.${LUGARU_VERSION_MINOR}")
-if(LUGARU_VERSION_PATCH)
-    set(LUGARU_VERSION_NUMBER "${LUGARU_VERSION_NUMBER}.${LUGARU_VERSION_PATCH}")
-endif()
+set(LUGARU_VERSION_NUMBER "${LUGARU_VERSION_MAJOR}.${LUGARU_VERSION_MINOR}.${LUGARU_VERSION_PATCH}")
 
 # Set to "" for stable (tagged) builds, "-dev" for dev builds
 set(LUGARU_VERSION_SUFFIX "-dev")  # development
@@ -77,7 +73,7 @@ endif()
 set(LUGARU_VERSION_RELEASE "" CACHE STRING "Optional release string, e.g. for distro packages release number")
 
 # Final string built from the above constants, following the scheme:
-# MAJOR.MINOR[.PATCH][-dev] [(git HASH)] [[RELEASE]]
+# MAJOR.MINOR.PATCH[-dev] [(git HASH)] [[RELEASE]]
 set(LUGARU_VERSION_STRING "${LUGARU_VERSION_NUMBER}${LUGARU_VERSION_SUFFIX}")
 if(NOT LUGARU_VERSION_HASH STREQUAL "")
     set(LUGARU_VERSION_STRING "${LUGARU_VERSION_STRING} (git ${LUGARU_VERSION_HASH})")

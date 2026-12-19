@@ -27,6 +27,9 @@ by the OSS Lugaru project up to its version 1.2 are in
 - Screen sizes up to 8000 px are accepted, so 4K displays no longer fall
   back to 1024x768 (#16).
 - The code is built as C++20 (#21).
+- The version follows the numbering of this fork and always includes the
+  patch number: the main menu and `--version` show `0.2.0-dev` instead of
+  `1.3-dev`, the macOS bundle `0.2.0` instead of `1.2` (#38).
 
 ### Fixed
 
