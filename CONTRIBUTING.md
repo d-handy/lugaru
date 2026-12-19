@@ -130,3 +130,7 @@ git diff -U0 master -- Source Tests | clang-tidy-diff-21.py -p1 -path build/ci-c
   `cmake --preset ci-gcc && cmake --build --preset ci-gcc`.
 - Pull requests are squash-merged, so the commit messages become the
   documentation in the history.
+
+## Releases
+
+Releases follow the checklist in [Docs/releasing.md](Docs/releasing.md).

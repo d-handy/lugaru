@@ -51,6 +51,8 @@ by the OSS Lugaru project up to its version 1.2 are in
   table, to follow how the code changes from version to version (#86).
 - The README shows a chart of the code metrics for every merge on master
   since the fork; a workflow redraws it after every push to master (#90).
+- `Docs/releasing.md`: the steps to release a version, from the manual
+  check to the tag and the next development version (#94).
 
 ### Changed
 
