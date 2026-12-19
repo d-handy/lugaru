@@ -244,6 +244,12 @@ if(LUGARU_SANITIZE)
     target_link_options(lugaru_options INTERFACE -fsanitize=${LUGARU_SANITIZE})
 endif()
 
+option(LUGARU_COVERAGE "Instrument the code for coverage reports with gcov" OFF)
+if(LUGARU_COVERAGE)
+    target_compile_options(lugaru_options INTERFACE --coverage)
+    target_link_options(lugaru_options INTERFACE --coverage)
+endif()
+
 if(WIN32 AND MINGW)
     # Recent mingw requires this, see https://sourceforge.net/p/mingw-w64/bugs/818/
     target_compile_options(lugaru_options INTERFACE -fstack-protector)

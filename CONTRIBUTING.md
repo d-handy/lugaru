@@ -65,6 +65,18 @@ and every bug fix needs a test that fails without the fix.
 - Check that a new test can fail: break the code it tests and run it once.
   A test that passes for wrong code tests nothing.
 
+To see which code the tests run, build the `coverage` preset and run gcovr,
+which reads its settings from [gcovr.cfg](gcovr.cfg). Open
+`build/coverage/coverage.html` for the report; CI attaches it to every run
+as the artifact `coverage-report`.
+
+```
+cmake --preset coverage
+cmake --build --preset coverage
+ctest --preset coverage
+gcovr
+```
+
 ## Static analysis
 
 CI runs clang-tidy with the checks in [.clang-tidy](.clang-tidy) on the
