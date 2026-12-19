@@ -44,6 +44,9 @@ by the OSS Lugaru project up to its version 1.2 are in
 - The options menu chooses the display for the next start, automatic or a
   connected one by number and name; it is stored in `config.txt`, and
   `--display` takes precedence (#70).
+- `Docs/design.md`: the design concept for all screens of the game, from the
+  menus and the loading screen to the text in game and the images in the
+  documentation (#83).
 
 ### Changed
 
