@@ -1,6 +1,6 @@
-project(lugaru)
+cmake_minimum_required(VERSION 3.30)
 
-cmake_minimum_required(VERSION 3.5)
+project(lugaru)
 
 include(FindPkgConfig)
 include(GNUInstallDirs)
@@ -224,8 +224,10 @@ set(LUGARU_LIBS ${OPENAL_LIBRARY} ${PNG_LIBRARY} ${JPEG_LIBRARY} ${SDL2_LIBRARIE
 
 add_executable(lugaru ${LUGARU_SRCS} ${LUGARU_H} ${LUGARU_OBJS})
 target_link_libraries(lugaru ${LUGARU_LIBS})
-target_compile_features(lugaru PRIVATE cxx_std_20)
+target_compile_features(lugaru PRIVATE cxx_std_26)
 set_target_properties(lugaru PROPERTIES CXX_EXTENSIONS OFF)
+# No C++ modules yet: skip the dependency scan that CMP0155 adds for C++20 and later
+set_target_properties(lugaru PROPERTIES CXX_SCAN_FOR_MODULES OFF)
 
 option(LUGARU_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 target_compile_options(lugaru PRIVATE -Wall -Wextra -pedantic)

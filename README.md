@@ -14,7 +14,7 @@ This repository is a fork of the open source game Lugaru, developed by Wolfire G
 
 ## Goals
 
-As it is mainly a practice project, I do not have a clear vision or deadline. I will certainly upgrade to C++20 (to explore its new features), implement tests and CI, and a modern OpenGL renderer. After that, I will focus on skills relevant to my own profession (software development in the geosciences), such as processing digital elevation models and large rasters, and making C++ tools usable from Python.
+As it is mainly a practice project, I do not have a clear vision or deadline. The code is built as C++26 to explore the newest language features. I will certainly implement tests and CI, and a modern OpenGL renderer. After that, I will focus on skills relevant to my own profession (software development in the geosciences), such as processing digital elevation models and large rasters, and making C++ tools usable from Python.
 
 ## Status
 
