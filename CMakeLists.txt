@@ -22,18 +22,12 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 message(STATUS "CMake build type: ${CMAKE_BUILD_TYPE}")
 
-set(CMAKE_CXX_FLAGS "-Wall -Wextra -Wno-parentheses -pedantic ${CMAKE_CXX_FLAGS}")
 if(APPLE)
     set(CMAKE_OSX_ARCHITECTURES "x86_64" CACHE STRING "Build architectures for OSX")
     set(CMAKE_OSX_DEPLOYMENT_TARGET "10.11" CACHE STRING
         "Minimum OS X version to target for deployment (at runtime); newer APIs weak linked. Set to empty string for default value")
     set(CMAKE_OSX_SYSROOT "/Developer/SDKs/MacOSX10.11.sdk" CACHE PATH
         "The product will be built against the headers and libraries located inside the indicated SDK.")
-endif()
-
-if(WIN32 AND MINGW)
-    # Recent mingw requires this, see https://sourceforge.net/p/mingw-w64/bugs/818/
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fstack-protector")
 endif()
 
 if(LINUX)
@@ -232,6 +226,18 @@ add_executable(lugaru ${LUGARU_SRCS} ${LUGARU_H} ${LUGARU_OBJS})
 target_link_libraries(lugaru ${LUGARU_LIBS})
 target_compile_features(lugaru PRIVATE cxx_std_20)
 set_target_properties(lugaru PROPERTIES CXX_EXTENSIONS OFF)
+
+option(LUGARU_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+target_compile_options(lugaru PRIVATE -Wall -Wextra -pedantic)
+if(LUGARU_WARNINGS_AS_ERRORS)
+    target_compile_options(lugaru PRIVATE -Werror)
+endif()
+
+if(WIN32 AND MINGW)
+    # Recent mingw requires this, see https://sourceforge.net/p/mingw-w64/bugs/818/
+    target_compile_options(lugaru PRIVATE -fstack-protector)
+    target_link_options(lugaru PRIVATE -fstack-protector)
+endif()
 
 if(WIN32)
     target_compile_definitions(lugaru PRIVATE BinIO_STDINT_HEADER=<stdint.h>)
