@@ -348,8 +348,6 @@ static void DoMouse()
 
 void DoFrameRate(int update)
 {
-    static long frames = 0;
-
     static AbsoluteTime time = { 0, 0 };
     static AbsoluteTime frametime = { 0, 0 };
     AbsoluteTime currTime = UpTime();
@@ -379,11 +377,9 @@ void DoFrameRate(int update)
     } else { // else milliseconds
         deltaTime /= 1000.0;
     }
-    frames++;
     if (0.001 <= deltaTime) { // has update interval passed
         if (update) {
             time = currTime; // reset for next time interval
-            frames = 0;
         }
     }
 }
