@@ -107,6 +107,10 @@ extern void funpackf(FILE* file, const char* format, ...);
 extern void vsunpackf(const void* buffer, const char* format, va_list args);
 extern void vfunpackf(FILE* file, const char* format, va_list args);
 
+/* Nonzero if file has no more bytes to read, without consuming any. A read
+   error is not the end, so that the following funpackf reports it. */
+extern int fatend(FILE* file);
+
 #ifdef _MSC_VER
 #ifndef va_copy
 #define va_copy(dest, src)                                                                                             \

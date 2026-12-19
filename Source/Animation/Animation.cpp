@@ -126,12 +126,15 @@ Animation::Animation(const std::string& filename, anim_height_type aheight, anim
     for (i = 0; i < frames.size(); i++) {
         frames[i].loadLabel(tfile);
     }
-    // read unused weapontargetnum
-    int weapontargetnum;
-    funpackf(tfile, "Bi", &weapontargetnum);
-    // read weapontarget positions for each frame
-    for (i = 0; i < frames.size(); i++) {
-        frames[i].loadWeaponTarget(tfile);
+    // Many of the original files end here, without weapon targets; their frames keep zero targets
+    if (!fatend(tfile)) {
+        // read unused weapontargetnum
+        int weapontargetnum;
+        funpackf(tfile, "Bi", &weapontargetnum);
+        // read weapontarget positions for each frame
+        for (i = 0; i < frames.size(); i++) {
+            frames[i].loadWeaponTarget(tfile);
+        }
     }
 
     fclose(tfile);
