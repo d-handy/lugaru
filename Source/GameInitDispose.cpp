@@ -82,7 +82,7 @@ void Dispose()
 
     Account::saveFile(Folders::getUserSavePath());
 
-    //textures.clear();
+    // textures.clear();
 
     LOG("Shutting down sound system...");
 
@@ -121,11 +121,11 @@ void LoadSave(const std::string& fileName, GLubyte* array)
 
     LOG(std::string("Loading (S)...") + fileName);
 
-    //Load Image
+    // Load Image
     float temptexdetail = texdetail;
     texdetail = 1;
 
-    //Load Image
+    // Load Image
     ImageRec texture;
     if (!load_image(Folders::getResourcePath(fileName).c_str(), texture)) {
         texdetail = temptexdetail;
@@ -190,7 +190,7 @@ void Game::LoadingScreen()
         frametime = currTime; // reset for next time interval
 
         glLoadIdentity();
-        //Clear to black
+        // Clear to black
         glClearColor(0, 0, 0, 1);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -201,7 +201,7 @@ void Game::LoadingScreen()
             loadprogress = 100;
         }
 
-        //Background
+        // Background
 
         glEnable(GL_TEXTURE_2D);
         loadscreentexture.bind();
@@ -272,7 +272,9 @@ void Game::LoadingScreen()
         glPushMatrix();
         glLoadIdentity();
         glTranslatef(screenwidth / 2, screenheight / 2, 0);
-        glScalef((float)screenwidth / 2 * (1.5 - (loadprogress) / 200), (float)screenheight / 2 * (1.5 - (loadprogress) / 200), 1);
+        glScalef((float)screenwidth / 2 * (1.5 - (loadprogress) / 200),
+                 (float)screenheight / 2 * (1.5 - (loadprogress) / 200),
+                 1);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE);
         glEnable(GL_BLEND);
         glColor4f(loadprogress / 100, loadprogress / 100, loadprogress / 100, 1);
@@ -312,7 +314,9 @@ void Game::LoadingScreen()
         glPushMatrix();
         glLoadIdentity();
         glTranslatef(screenwidth / 2, screenheight / 2, 0);
-        glScalef((float)screenwidth / 2 * (100 + loadprogress) / 100, (float)screenheight / 2 * (100 + loadprogress) / 100, 1);
+        glScalef((float)screenwidth / 2 * (100 + loadprogress) / 100,
+                 (float)screenheight / 2 * (100 + loadprogress) / 100,
+                 1);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE);
         glEnable(GL_BLEND);
         glColor4f(loadprogress / 100, loadprogress / 100, loadprogress / 100, .4);
@@ -336,7 +340,7 @@ void Game::LoadingScreen()
         glDisable(GL_BLEND);
         glDepthMask(1);
 
-        //Text
+        // Text
 
         if (flashamount > 0) {
             if (flashamount > 1) {
@@ -390,13 +394,13 @@ void FadeLoadingScreen(float howmuch)
     static float loadprogress;
 
     glLoadIdentity();
-    //Clear to black
+    // Clear to black
     glClearColor(0, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     loadprogress = howmuch;
 
-    //Background
+    // Background
 
     glDisable(GL_TEXTURE_2D);
     glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -436,7 +440,7 @@ void FadeLoadingScreen(float howmuch)
     glPopMatrix();
     glDisable(GL_BLEND);
     glDepthMask(1);
-    //Text
+    // Text
     swap_gl_buffers();
 }
 
@@ -622,7 +626,7 @@ void Game::LoadScreenTexture()
     glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 0, 0, kTextureSize, kTextureSize, 0);
 }
 
-//TODO: move LoadStuff() closer to GameTick.cpp to get rid of various vars shared in Game.hpp
+// TODO: move LoadStuff() closer to GameTick.cpp to get rid of various vars shared in Game.hpp
 /* Loads models and textures which only needs to be loaded once */
 void Game::LoadStuff()
 {
@@ -636,7 +640,7 @@ void Game::LoadStuff()
 
     stillloading = 1;
 
-    visibleloading = false; //don't use loadscreentexture yet
+    visibleloading = false; // don't use loadscreentexture yet
     loadscreentexture.load("Textures/Fire.jpg", 1);
     visibleloading = true;
 
@@ -695,7 +699,7 @@ void Game::LoadStuff()
 
     viewer = 0;
 
-    //Set up distant light
+    // Set up distant light
     light.color[0] = .95;
     light.color[1] = .95;
     light.color[2] = 1;
@@ -749,7 +753,7 @@ void Game::LoadStuff()
     gameon = 1;
     mainmenu = 0;
 
-    //Fix knife stab, too lazy to do it manually
+    // Fix knife stab, too lazy to do it manually
     XYZ moveamount;
     moveamount = 0;
     moveamount.z = 2;
@@ -772,10 +776,14 @@ void Game::LoadStuff()
     LoadingScreen();
 
     for (unsigned i = 0; i < Person::players[0]->skeleton.joints.size(); i++) {
-        Animation::animations[dead1anim].frames[1].joints[i].position = Animation::animations[dead1anim].frames[0].joints[i].position;
-        Animation::animations[dead2anim].frames[1].joints[i].position = Animation::animations[dead2anim].frames[0].joints[i].position;
-        Animation::animations[dead3anim].frames[1].joints[i].position = Animation::animations[dead3anim].frames[0].joints[i].position;
-        Animation::animations[dead4anim].frames[1].joints[i].position = Animation::animations[dead4anim].frames[0].joints[i].position;
+        Animation::animations[dead1anim].frames[1].joints[i].position =
+            Animation::animations[dead1anim].frames[0].joints[i].position;
+        Animation::animations[dead2anim].frames[1].joints[i].position =
+            Animation::animations[dead2anim].frames[0].joints[i].position;
+        Animation::animations[dead3anim].frames[1].joints[i].position =
+            Animation::animations[dead3anim].frames[0].joints[i].position;
+        Animation::animations[dead4anim].frames[1].joints[i].position =
+            Animation::animations[dead4anim].frames[0].joints[i].position;
     }
     Animation::animations[dead1anim].frames[0].speed = 0.001;
     Animation::animations[dead2anim].frames[0].speed = 0.001;

@@ -68,7 +68,8 @@ void LoadCampaign()
             cerr << "Could not find main campaign!" << endl;
             return;
         }
-        cerr << "Could not find campaign \"" << Account::active().getCurrentCampaign() << "\", falling back to main." << endl;
+        cerr << "Could not find campaign \"" << Account::active().getCurrentCampaign() << "\", falling back to main."
+             << endl;
         Account::active().setCurrentCampaign("main");
         return LoadCampaign();
     }

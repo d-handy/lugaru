@@ -135,8 +135,7 @@ static bool load_jpg(const char* file_name, ImageRec& tex)
     tex.bpp = 24;
 
     while (cinfo.output_scanline < cinfo.output_height) {
-        buffer[0] = (JSAMPROW)(char*)tex.data +
-                    ((cinfo.output_height - 1) - cinfo.output_scanline) * row_stride;
+        buffer[0] = (JSAMPROW)(char*)tex.data + ((cinfo.output_height - 1) - cinfo.output_scanline) * row_stride;
         (void)jpeg_read_scanlines(&cinfo, buffer, 1);
     }
 
@@ -181,11 +180,8 @@ static bool load_png(const char* file_name, ImageRec& tex)
     }
 
     png_init_io(png_ptr, fp);
-    png_read_png(png_ptr, info_ptr,
-                 PNG_TRANSFORM_STRIP_16 | PNG_TRANSFORM_PACKING,
-                 NULL);
-    png_get_IHDR(png_ptr, info_ptr, &width, &height,
-                 &bit_depth, &color_type, &interlace_type, NULL, NULL);
+    png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16 | PNG_TRANSFORM_PACKING, NULL);
+    png_get_IHDR(png_ptr, info_ptr, &width, &height, &bit_depth, &color_type, &interlace_type, NULL, NULL);
 
     if (bit_depth != 8) { // transform SHOULD handle this...
         goto png_done;
@@ -266,8 +262,7 @@ static bool save_screenshot_png(const char* file_name)
     }
 
     glGetError();
-    glReadPixels(0, 0, kContextWidth, kContextHeight,
-                 GL_RGB, GL_UNSIGNED_BYTE, screenshot);
+    glReadPixels(0, 0, kContextWidth, kContextHeight, GL_RGB, GL_UNSIGNED_BYTE, screenshot);
     if (glGetError() != GL_NO_ERROR) {
         goto save_png_done;
     }
@@ -296,9 +291,15 @@ static bool save_screenshot_png(const char* file_name)
         goto save_png_done;
     }
 
-    png_set_IHDR(png_ptr, info_ptr, kContextWidth, kContextHeight,
-                 8, PNG_COLOR_TYPE_RGB, PNG_INTERLACE_NONE,
-                 PNG_COMPRESSION_TYPE_BASE, PNG_FILTER_TYPE_BASE);
+    png_set_IHDR(png_ptr,
+                 info_ptr,
+                 kContextWidth,
+                 kContextHeight,
+                 8,
+                 PNG_COLOR_TYPE_RGB,
+                 PNG_INTERLACE_NONE,
+                 PNG_COMPRESSION_TYPE_BASE,
+                 PNG_FILTER_TYPE_BASE);
 
     png_write_info(png_ptr, info_ptr);
 

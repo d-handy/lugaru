@@ -57,9 +57,19 @@ bool newuserblink = false;
 
 std::vector<MenuItem> Menu::items;
 
-MenuItem::MenuItem(MenuItemType _type, int _id, const string& _text, Texture _texture,
-                   int _x, int _y, int _w, int _h, float _r, float _g, float _b,
-                   float _linestartsize, float _lineendsize)
+MenuItem::MenuItem(MenuItemType _type,
+                   int _id,
+                   const string& _text,
+                   Texture _texture,
+                   int _x,
+                   int _y,
+                   int _w,
+                   int _h,
+                   float _r,
+                   float _g,
+                   float _b,
+                   float _linestartsize,
+                   float _lineendsize)
     : type(_type)
     , id(_id)
     , text(_text)
@@ -215,7 +225,7 @@ void Menu::drawItems()
                 glPushMatrix();
                 if (it->type == MenuItem::MAPMARKER) {
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-                    glTranslatef(2.5, -4.5, 0); //from old code
+                    glTranslatef(2.5, -4.5, 0); // from old code
                 } else {
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                 }
@@ -233,7 +243,7 @@ void Menu::drawItems()
                 glVertex3f(it->x, it->y + it->h, 0);
                 glEnd();
                 if (it->type != MenuItem::IMAGE) {
-                    //mouseover highlight
+                    // mouseover highlight
                     for (int i = 0; i < 10; i++) {
                         if (1 - ((float)i) / 10 - (1 - it->effectfade) > 0) {
                             glColor4f(it->r, it->g, it->b, (1 - ((float)i) / 10 - (1 - it->effectfade)) * .25);
@@ -258,18 +268,25 @@ void Menu::drawItems()
                 glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                 Game::menutext->glPrint(it->x, it->y, it->text.c_str(), 0, 1, gridWidth(), gridHeight);
                 if (it->type != MenuItem::LABEL) {
-                    //mouseover highlight
+                    // mouseover highlight
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
                     for (int i = 0; i < 15; i++) {
                         if (1 - ((float)i) / 15 - (1 - it->effectfade) > 0) {
                             glColor4f(it->r, it->g, it->b, (1 - ((float)i) / 10 - (1 - it->effectfade)) * .25);
-                            Game::menutext->glPrint(it->x - ((float)i), it->y, it->text.c_str(), 0, 1 + ((float)i) / 70, gridWidth(), gridHeight);
+                            Game::menutext->glPrint(it->x - ((float)i),
+                                                    it->y,
+                                                    it->text.c_str(),
+                                                    0,
+                                                    1 + ((float)i) / 70,
+                                                    gridWidth(),
+                                                    gridHeight);
                         }
                     }
                 }
                 break;
             case MenuItem::MAPLABEL:
-                Game::text->glPrintOutlined(0.9, 0, 0, 1, it->x, it->y, it->text.c_str(), 0, 0.6, gridWidth(), gridHeight);
+                Game::text->glPrintOutlined(
+                    0.9, 0, 0, 1, it->x, it->y, it->text.c_str(), 0, 0.6, gridWidth(), gridHeight);
                 break;
             case MenuItem::MAPLINE: {
                 XYZ linestart;
@@ -293,10 +310,12 @@ void Menu::drawItems()
                 glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                 glColor4f(it->r, it->g, it->b, 1);
                 glPushMatrix();
-                glTranslatef(2, -5, 0); //from old code
+                glTranslatef(2, -5, 0); // from old code
                 glBegin(GL_QUADS);
-                glVertex3f(linestart.x - offset.x * it->linestartsize, linestart.y - offset.y * it->linestartsize, 0.0f);
-                glVertex3f(linestart.x + offset.x * it->linestartsize, linestart.y + offset.y * it->linestartsize, 0.0f);
+                glVertex3f(
+                    linestart.x - offset.x * it->linestartsize, linestart.y - offset.y * it->linestartsize, 0.0f);
+                glVertex3f(
+                    linestart.x + offset.x * it->linestartsize, linestart.y + offset.y * it->linestartsize, 0.0f);
                 glVertex3f(lineend.x + offset.x * it->lineendsize, lineend.y + offset.y * it->lineendsize, 0.0f);
                 glVertex3f(lineend.x - offset.x * it->lineendsize, lineend.y - offset.y * it->lineendsize, 0.0f);
                 glEnd();
@@ -313,7 +332,8 @@ void Menu::drawItems()
 void Menu::updateSettingsMenu()
 {
     std::string sbuf = std::string("Resolution: ") + to_string(newscreenwidth) + "*" + to_string(newscreenheight);
-    if (((float)newscreenwidth <= (float)newscreenheight * 1.61) && ((float)newscreenwidth >= (float)newscreenheight * 1.59)) {
+    if (((float)newscreenwidth <= (float)newscreenheight * 1.61) &&
+        ((float)newscreenwidth >= (float)newscreenheight * 1.59)) {
         sbuf += " (widescreen)";
     }
     setText(0, sbuf);
@@ -396,9 +416,19 @@ void Menu::Load()
         case 1:
         case 2:
             addImage(0, Mainmenuitems[0], fromSpec(144), fromSpecTop(150, 250), fromSpec(760), fromSpec(250));
-            addButtonImage(1, Mainmenuitems[mainmenu == 1 ? 1 : 5], fromSpec(144), fromSpecTop(520, 84), fromSpec(560), fromSpec(84));
+            addButtonImage(1,
+                           Mainmenuitems[mainmenu == 1 ? 1 : 5],
+                           fromSpec(144),
+                           fromSpecTop(520, 84),
+                           fromSpec(560),
+                           fromSpec(84));
             addButtonImage(2, Mainmenuitems[2], fromSpec(144), fromSpecTop(616, 84), fromSpec(560), fromSpec(84));
-            addButtonImage(3, Mainmenuitems[mainmenu == 1 ? 3 : 6], fromSpec(144), fromSpecTop(712, 84), fromSpec(560), fromSpec(84));
+            addButtonImage(3,
+                           Mainmenuitems[mainmenu == 1 ? 3 : 6],
+                           fromSpec(144),
+                           fromSpecTop(712, 84),
+                           fromSpec(560),
+                           fromSpec(84));
             addLabel(-1, VERSION_NUMBER + VERSION_SUFFIX, gridWidth() - 100, 10);
             break;
         case 3:
@@ -444,10 +474,10 @@ void Menu::Load()
             addButton(5, "Change User", 5, 180);
             addButton(6, "Campaign : " + Account::active().getCurrentCampaign(), 200, 420);
 
-            //show campaign map
-            //with (2,-5) offset from old code
+            // show campaign map
+            // with (2,-5) offset from old code
             addImage(-1, Mainmenuitems[7], 150 + 2, 60 - 5, 400, 400);
-            //show levels
+            // show levels
             int numlevels = Account::active().getCampaignChoicesMade();
             numlevels += numlevels > 0 ? campaignlevels[numlevels - 1].nextlevel.size() : 1;
             for (int i = 0; i < numlevels; i++) {
@@ -460,13 +490,29 @@ void Menu::Load()
 
                 if (i >= 1) {
                     XYZ start = campaignlevels[i - 1].getCenter();
-                    addMapLine(start.x, start.y, midpoint.x - start.x, midpoint.y - start.y, 0.5, active ? 1 : 0.5, active ? 1 : 0.5, 0, 0);
+                    addMapLine(start.x,
+                               start.y,
+                               midpoint.x - start.x,
+                               midpoint.y - start.y,
+                               0.5,
+                               active ? 1 : 0.5,
+                               active ? 1 : 0.5,
+                               0,
+                               0);
                 }
-                addMapMarker(NB_CAMPAIGN_MENU_ITEM + i, Mapcircletexture,
-                             midpoint.x - itemsize / 2, midpoint.y - itemsize / 2, itemsize, itemsize, active ? 1 : 0.5, 0, 0);
+                addMapMarker(NB_CAMPAIGN_MENU_ITEM + i,
+                             Mapcircletexture,
+                             midpoint.x - itemsize / 2,
+                             midpoint.y - itemsize / 2,
+                             itemsize,
+                             itemsize,
+                             active ? 1 : 0.5,
+                             0,
+                             0);
 
                 if (active) {
-                    addMapLabel(-2, campaignlevels[i].description,
+                    addMapLabel(-2,
+                                campaignlevels[i].description,
                                 campaignlevels[i].getStartX() + 10,
                                 campaignlevels[i].getStartY() - 4);
                 }
@@ -524,8 +570,10 @@ void Menu::Load()
             addLabel(1, campaignEndText[1], 80, 300);
             addLabel(2, campaignEndText[2], 80, 270);
             addButton(3, "Back", 10, 10);
-            addLabel(4, string("Your score:         ") + to_string((int)Account::active().getCampaignScore()), 190, 200);
-            addLabel(5, string("Highest score:      ") + to_string((int)Account::active().getCampaignHighScore()), 190, 180);
+            addLabel(
+                4, string("Your score:         ") + to_string((int)Account::active().getCampaignScore()), 190, 200);
+            addLabel(
+                5, string("Highest score:      ") + to_string((int)Account::active().getCampaignHighScore()), 190, 180);
         } break;
         case 18:
             addButton(0, "", 70, 400);
@@ -562,20 +610,20 @@ void Menu::startChallengeLevel(int selected)
 
 void Menu::Tick()
 {
-    //escape key pressed
-    if (Input::isKeyPressed(SDL_SCANCODE_ESCAPE) &&
-        (mainmenu >= 3) && (mainmenu != 8) && !((mainmenu == 7) && entername)) {
+    // escape key pressed
+    if (Input::isKeyPressed(SDL_SCANCODE_ESCAPE) && (mainmenu >= 3) && (mainmenu != 8) &&
+        !((mainmenu == 7) && entername)) {
         selected = -1;
-        //finished with settings menu
+        // finished with settings menu
         if (mainmenu == 3) {
             SaveSettings();
         }
-        //effects
+        // effects
         if (mainmenu >= 3 && mainmenu != 8) {
             fireSound();
             flash();
         }
-        //go back
+        // go back
         switch (mainmenu) {
             case 3:
             case 5:
@@ -594,8 +642,9 @@ void Menu::Tick()
         }
     }
 
-    //menu buttons
-    selected = getSelected(mousecoordh * gridWidth() / screenwidth, gridHeight - mousecoordv * gridHeight / screenheight);
+    // menu buttons
+    selected =
+        getSelected(mousecoordh * gridWidth() / screenwidth, gridHeight - mousecoordv * gridHeight / screenheight);
 
     // some specific case where we do something even if the left mouse button is not pressed.
     if ((mainmenu == 5) && (endgame == 2)) {
@@ -619,18 +668,18 @@ void Menu::Tick()
             case 2:
                 switch (selected) {
                     case 1:
-                        if (gameon) { //resume
+                        if (gameon) { // resume
                             mainmenu = 0;
                             pause_sound(stream_menutheme);
                             resume_stream(leveltheme);
-                        } else { //new game
+                        } else { // new game
                             fireSound(firestartsound);
                             flash();
                             mainmenu = (Account::hasActive() ? 5 : 7);
                             selected = -1;
                         }
                         break;
-                    case 2: //options
+                    case 2: // options
                         fireSound();
                         flash();
                         mainmenu = 3;
@@ -656,10 +705,10 @@ void Menu::Tick()
                     case 3:
                         fireSound();
                         flash();
-                        if (gameon) { //end game
+                        if (gameon) { // end game
                             gameon = 0;
                             mainmenu = 1;
-                        } else { //quit
+                        } else { // quit
                             tryquit = 1;
                             pause_sound(stream_menutheme);
                         }
@@ -786,7 +835,10 @@ void Menu::Tick()
                         LoadStuff();
                     }
                     whichchoice = selected - NB_CAMPAIGN_MENU_ITEM - Account::active().getCampaignChoicesMade();
-                    actuallevel = (Account::active().getCampaignChoicesMade() > 0 ? campaignlevels[Account::active().getCampaignChoicesMade() - 1].nextlevel[whichchoice] : 0);
+                    actuallevel =
+                        (Account::active().getCampaignChoicesMade() > 0
+                             ? campaignlevels[Account::active().getCampaignChoicesMade() - 1].nextlevel[whichchoice]
+                             : 0);
                     visibleloading = true;
                     stillloading = 1;
                     LoadLevel(campaignlevels[actuallevel].mapname.c_str());
@@ -828,7 +880,8 @@ void Menu::Tick()
                     case 6:
                         vector<string> campaigns = ListCampaigns();
                         vector<string>::iterator c;
-                        if ((c = find(campaigns.begin(), campaigns.end(), Account::active().getCurrentCampaign())) == campaigns.end()) {
+                        if ((c = find(campaigns.begin(), campaigns.end(), Account::active().getCurrentCampaign())) ==
+                            campaigns.end()) {
                             if (!campaigns.empty()) {
                                 Account::active().setCurrentCampaign(campaigns.front());
                             }
@@ -907,7 +960,9 @@ void Menu::Tick()
                     if (selected == 0) {
                         newstereomode = (StereoMode)(newstereomode + 1);
                         while (!CanInitStereo(newstereomode)) {
-                            printf("Failed to initialize mode %s (%i)\n", StereoModeName(newstereomode).c_str(), newstereomode);
+                            printf("Failed to initialize mode %s (%i)\n",
+                                   StereoModeName(newstereomode).c_str(),
+                                   newstereomode);
                             newstereomode = (StereoMode)(newstereomode + 1);
                             if (newstereomode >= stereoCount) {
                                 newstereomode = stereoNone;

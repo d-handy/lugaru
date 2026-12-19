@@ -126,8 +126,10 @@ static void set_noclothes(int pnum, const char*)
     Person::players[pnum]->clothestintg.clear();
     Person::players[pnum]->clothestintb.clear();
     Person::players[pnum]->skeleton.drawmodel.textureptr.load(
-        PersonType::types[Person::players[pnum]->creature].skins[Person::players[pnum]->whichskin], 1,
-        &Person::players[pnum]->skeleton.skinText[0], &Person::players[pnum]->skeleton.skinsize);
+        PersonType::types[Person::players[pnum]->creature].skins[Person::players[pnum]->whichskin],
+        1,
+        &Person::players[pnum]->skeleton.skinText[0],
+        &Person::players[pnum]->skeleton.skinsize);
 }
 
 static void set_clothes(int pnum, const char* args)
@@ -215,18 +217,18 @@ void ch_save_json(const char* args)
 
     map_data["version"] = 13;
 
-    map_data["map"]["type"]                 = maptype;
-    map_data["map"]["hostile"]              = hostile;
-    map_data["map"]["viewdistance"]         = viewdistance;
-    map_data["map"]["fadestart"]            = fadestart;
+    map_data["map"]["type"] = maptype;
+    map_data["map"]["hostile"] = hostile;
+    map_data["map"]["viewdistance"] = viewdistance;
+    map_data["map"]["fadestart"] = fadestart;
 
-    map_data["map"]["skybox"]["texture"]    = skyboxtexture;
-    map_data["map"]["skybox"]["r"]          = skyboxr;
-    map_data["map"]["skybox"]["g"]          = skyboxg;
-    map_data["map"]["skybox"]["b"]          = skyboxb;
-    map_data["map"]["skybox"]["lightr"]     = skyboxlightr;
-    map_data["map"]["skybox"]["lightg"]     = skyboxlightg;
-    map_data["map"]["skybox"]["lightb"]     = skyboxlightb;
+    map_data["map"]["skybox"]["texture"] = skyboxtexture;
+    map_data["map"]["skybox"]["r"] = skyboxr;
+    map_data["map"]["skybox"]["g"] = skyboxg;
+    map_data["map"]["skybox"]["b"] = skyboxb;
+    map_data["map"]["skybox"]["lightr"] = skyboxlightr;
+    map_data["map"]["skybox"]["lightg"] = skyboxlightg;
+    map_data["map"]["skybox"]["lightb"] = skyboxlightb;
 
     map_data["map"]["dialogs"] = Dialog::saveDialogs();
 
@@ -262,8 +264,8 @@ void ch_save_json(const char* args)
 
     Json::StreamWriterBuilder builder;
     // default is "All", this allows to print arrays as one line
-    builder.settings_["commentStyle"]   = "None";
-    builder.settings_["precision"]      = 7;
+    builder.settings_["commentStyle"] = "None";
+    builder.settings_["precision"] = 7;
     map_file << Json::writeString(builder, map_data);
 
     map_file.close();
@@ -295,17 +297,29 @@ void ch_save(const char* args)
     fpackf(tfile, "Bf Bf", viewdistance, fadestart);
     fpackf(tfile, "Bb Bf Bf Bf", skyboxtexture, skyboxr, skyboxg, skyboxb);
     fpackf(tfile, "Bf Bf Bf", skyboxlightr, skyboxlightg, skyboxlightb);
-    fpackf(tfile, "Bf Bf Bf Bf Bf Bi", Person::players[0]->coords.x, Person::players[0]->coords.y, Person::players[0]->coords.z,
-           Person::players[0]->yaw, Person::players[0]->targetyaw, Person::players[0]->num_weapons);
+    fpackf(tfile,
+           "Bf Bf Bf Bf Bf Bi",
+           Person::players[0]->coords.x,
+           Person::players[0]->coords.y,
+           Person::players[0]->coords.z,
+           Person::players[0]->yaw,
+           Person::players[0]->targetyaw,
+           Person::players[0]->num_weapons);
     if (Person::players[0]->num_weapons > 0 && Person::players[0]->num_weapons < 5) {
         for (int j = 0; j < Person::players[0]->num_weapons; j++) {
             fpackf(tfile, "Bi", weapons[Person::players[0]->weaponids[j]].getType());
         }
     }
 
-    fpackf(tfile, "Bf Bf Bf", Person::players[0]->armorhead, Person::players[0]->armorhigh, Person::players[0]->armorlow);
-    fpackf(tfile, "Bf Bf Bf", Person::players[0]->protectionhead, Person::players[0]->protectionhigh, Person::players[0]->protectionlow);
-    fpackf(tfile, "Bf Bf Bf", Person::players[0]->metalhead, Person::players[0]->metalhigh, Person::players[0]->metallow);
+    fpackf(
+        tfile, "Bf Bf Bf", Person::players[0]->armorhead, Person::players[0]->armorhigh, Person::players[0]->armorlow);
+    fpackf(tfile,
+           "Bf Bf Bf",
+           Person::players[0]->protectionhead,
+           Person::players[0]->protectionhigh,
+           Person::players[0]->protectionlow);
+    fpackf(
+        tfile, "Bf Bf Bf", Person::players[0]->metalhead, Person::players[0]->metalhigh, Person::players[0]->metallow);
     fpackf(tfile, "Bf Bf", Person::players[0]->power, Person::players[0]->speedmult);
 
     fpackf(tfile, "Bi", Person::players[0]->clothes.size());
@@ -320,7 +334,11 @@ void ch_save(const char* args)
         for (int l = 0; l < templength; l++) {
             fpackf(tfile, "Bb", Person::players[0]->clothes[k][l]);
         }
-        fpackf(tfile, "Bf Bf Bf", Person::players[0]->clothestintr[k], Person::players[0]->clothestintg[k], Person::players[0]->clothestintb[k]);
+        fpackf(tfile,
+               "Bf Bf Bf",
+               Person::players[0]->clothestintr[k],
+               Person::players[0]->clothestintg[k],
+               Person::players[0]->clothestintb[k]);
     }
 
     fpackf(tfile, "Bi", environment);
@@ -328,13 +346,26 @@ void ch_save(const char* args)
     fpackf(tfile, "Bi", Object::objects.size());
 
     for (unsigned int k = 0; k < Object::objects.size(); k++) {
-        fpackf(tfile, "Bi Bf Bf Bf Bf Bf Bf", Object::objects[k]->type, Object::objects[k]->yaw, Object::objects[k]->pitch,
-               Object::objects[k]->position.x, Object::objects[k]->position.y, Object::objects[k]->position.z, Object::objects[k]->scale);
+        fpackf(tfile,
+               "Bi Bf Bf Bf Bf Bf Bf",
+               Object::objects[k]->type,
+               Object::objects[k]->yaw,
+               Object::objects[k]->pitch,
+               Object::objects[k]->position.x,
+               Object::objects[k]->position.y,
+               Object::objects[k]->position.z,
+               Object::objects[k]->scale);
     }
 
     fpackf(tfile, "Bi", Hotspot::hotspots.size());
     for (unsigned i = 0; i < Hotspot::hotspots.size(); i++) {
-        fpackf(tfile, "Bi Bf Bf Bf Bf", Hotspot::hotspots[i].type, Hotspot::hotspots[i].size, Hotspot::hotspots[i].position.x, Hotspot::hotspots[i].position.y, Hotspot::hotspots[i].position.z);
+        fpackf(tfile,
+               "Bi Bf Bf Bf Bf",
+               Hotspot::hotspots[i].type,
+               Hotspot::hotspots[i].size,
+               Hotspot::hotspots[i].position.x,
+               Hotspot::hotspots[i].position.y,
+               Hotspot::hotspots[i].position.z);
         int templength = Hotspot::hotspots[i].text.size();
         fpackf(tfile, "Bi", templength);
         for (int l = 0; l < templength; l++) {
@@ -347,9 +378,18 @@ void ch_save(const char* args)
         cout << "Warning: this level contains more players than allowed" << endl;
     }
     for (unsigned j = 1; j < Person::players.size(); j++) {
-        fpackf(tfile, "Bi Bi Bf Bf Bf Bi Bi Bf Bb Bf", Person::players[j]->whichskin, Person::players[j]->creature,
-               Person::players[j]->coords.x, Person::players[j]->coords.y, Person::players[j]->coords.z,
-               Person::players[j]->num_weapons, Person::players[j]->howactive, Person::players[j]->scale, Person::players[j]->immobile, Person::players[j]->yaw);
+        fpackf(tfile,
+               "Bi Bi Bf Bf Bf Bi Bi Bf Bb Bf",
+               Person::players[j]->whichskin,
+               Person::players[j]->creature,
+               Person::players[j]->coords.x,
+               Person::players[j]->coords.y,
+               Person::players[j]->coords.z,
+               Person::players[j]->num_weapons,
+               Person::players[j]->howactive,
+               Person::players[j]->scale,
+               Person::players[j]->immobile,
+               Person::players[j]->yaw);
         if (Person::players[j]->num_weapons < 5) {
             for (int k = 0; k < Person::players[j]->num_weapons; k++) {
                 fpackf(tfile, "Bi", weapons[Person::players[j]->weaponids[k]].getType());
@@ -367,14 +407,35 @@ void ch_save(const char* args)
         } else {
             Person::players[j]->numwaypoints = 0;
             Person::players[j]->waypoint = 0;
-            fpackf(tfile, "Bi Bi Bi", Person::players[j]->numwaypoints, Person::players[j]->waypoint, Person::players[j]->waypoint);
+            fpackf(tfile,
+                   "Bi Bi Bi",
+                   Person::players[j]->numwaypoints,
+                   Person::players[j]->waypoint,
+                   Person::players[j]->waypoint);
         }
 
-        fpackf(tfile, "Bf Bf Bf", Person::players[j]->armorhead, Person::players[j]->armorhigh, Person::players[j]->armorlow);
-        fpackf(tfile, "Bf Bf Bf", Person::players[j]->protectionhead, Person::players[j]->protectionhigh, Person::players[j]->protectionlow);
-        fpackf(tfile, "Bf Bf Bf", Person::players[j]->metalhead, Person::players[j]->metalhigh, Person::players[j]->metallow);
+        fpackf(tfile,
+               "Bf Bf Bf",
+               Person::players[j]->armorhead,
+               Person::players[j]->armorhigh,
+               Person::players[j]->armorlow);
+        fpackf(tfile,
+               "Bf Bf Bf",
+               Person::players[j]->protectionhead,
+               Person::players[j]->protectionhigh,
+               Person::players[j]->protectionlow);
+        fpackf(tfile,
+               "Bf Bf Bf",
+               Person::players[j]->metalhead,
+               Person::players[j]->metalhigh,
+               Person::players[j]->metallow);
         fpackf(tfile, "Bf Bf", Person::players[j]->power, Person::players[j]->speedmult);
-        fpackf(tfile, "Bf Bf Bf Bf", Person::players[j]->getProportion(0), Person::players[j]->getProportion(1), Person::players[j]->getProportion(2), Person::players[j]->getProportion(3));
+        fpackf(tfile,
+               "Bf Bf Bf Bf",
+               Person::players[j]->getProportion(0),
+               Person::players[j]->getProportion(1),
+               Person::players[j]->getProportion(2),
+               Person::players[j]->getProportion(3));
 
         fpackf(tfile, "Bi", Person::players[j]->clothes.size());
         for (unsigned k = 0; k < Person::players[j]->clothes.size(); k++) {
@@ -384,7 +445,11 @@ void ch_save(const char* args)
             for (int l = 0; l < templength; l++) {
                 fpackf(tfile, "Bb", Person::players[j]->clothes[k][l]);
             }
-            fpackf(tfile, "Bf Bf Bf", Person::players[j]->clothestintr[k], Person::players[j]->clothestintg[k], Person::players[j]->clothestintb[k]);
+            fpackf(tfile,
+                   "Bf Bf Bf",
+                   Person::players[j]->clothestintr[k],
+                   Person::players[j]->clothestintg[k],
+                   Person::players[j]->clothestintb[k]);
         }
     }
 
@@ -563,12 +628,16 @@ void ch_wolfie(const char*)
 
 void ch_lizardwolf(const char*)
 {
-    Person::players[0]->skeleton.drawmodel.textureptr.load("Textures/FurWolfLizard.jpg", 1, &Person::players[0]->skeleton.skinText[0], &Person::players[0]->skeleton.skinsize);
+    Person::players[0]->skeleton.drawmodel.textureptr.load("Textures/FurWolfLizard.jpg",
+                                                           1,
+                                                           &Person::players[0]->skeleton.skinText[0],
+                                                           &Person::players[0]->skeleton.skinsize);
 }
 
 void ch_darko(const char*)
 {
-    Person::players[0]->skeleton.drawmodel.textureptr.load("Textures/FurDarko.jpg", 1, &Person::players[0]->skeleton.skinText[0], &Person::players[0]->skeleton.skinsize);
+    Person::players[0]->skeleton.drawmodel.textureptr.load(
+        "Textures/FurDarko.jpg", 1, &Person::players[0]->skeleton.skinText[0], &Person::players[0]->skeleton.skinsize);
 }
 
 void ch_sizemin(const char*)
@@ -732,8 +801,10 @@ void ch_default(const char*)
     Person::players[0]->clothestintg.clear();
     Person::players[0]->clothestintb.clear();
     Person::players[0]->skeleton.drawmodel.textureptr.load(
-        PersonType::types[Person::players[0]->creature].skins[Person::players[0]->whichskin], 1,
-        &Person::players[0]->skeleton.skinText[0], &Person::players[0]->skeleton.skinsize);
+        PersonType::types[Person::players[0]->creature].skins[Person::players[0]->whichskin],
+        1,
+        &Person::players[0]->skeleton.skinText[0],
+        &Person::players[0]->skeleton.skinsize);
 
     editoractive = typeactive;
     Person::players[0]->immobile = 0;

@@ -56,8 +56,8 @@ Dialog::Dialog(Json::Value data)
     type = data["type"].asInt();
 
     for (int l = 0; l < 10; l++) {
-        participantlocation[l]  = data["participant"][l]["pos"];
-        participantyaw[l]       = data["participant"][l]["yaw"].asFloat();
+        participantlocation[l] = data["participant"][l]["pos"];
+        participantyaw[l] = data["participant"][l]["yaw"].asFloat();
     }
     for (unsigned l = 0; l < data["scenes"].size(); l++) {
         scenes.push_back(DialogScene(data["scenes"][l]));
@@ -135,18 +135,18 @@ DialogScene::DialogScene(FILE* tfile)
 
 DialogScene::DialogScene(Json::Value data)
 {
-    location            = data["location"].asInt();
-    color[0]            = data["color"][0].asFloat();
-    color[1]            = data["color"][1].asFloat();
-    color[2]            = data["color"][2].asFloat();
-    sound               = data["sound"].asInt();
-    text                = data["text"].asString();
-    name                = data["name"].asString();
-    camera              = data["camera"]["pos"];
-    camerayaw           = data["camera"]["yaw"].asFloat();
-    camerapitch         = data["camera"]["pitch"].asFloat();
-    participantfocus    = data["participantfocus"].asInt();
-    participantaction   = data["participantaction"].asInt();
+    location = data["location"].asInt();
+    color[0] = data["color"][0].asFloat();
+    color[1] = data["color"][1].asFloat();
+    color[2] = data["color"][2].asFloat();
+    sound = data["sound"].asInt();
+    text = data["text"].asString();
+    name = data["name"].asString();
+    camera = data["camera"]["pos"];
+    camerayaw = data["camera"]["yaw"].asFloat();
+    camerapitch = data["camera"]["pitch"].asFloat();
+    participantfocus = data["participantfocus"].asInt();
+    participantaction = data["participantaction"].asInt();
 
     for (int m = 0; m < 10; m++) {
         participantfacing[m] = data["participantfacing"][m];
@@ -199,14 +199,10 @@ void Dialog::tick(int id)
     unsigned playerId = type % 10;
     bool special = (type > 9);
 
-    if ((!hostile || ((type > 40) && (type < 50))) &&
-        (playerId < Person::players.size()) &&
-        (playerId > 0) &&
-        ((gonethrough == 0) || !special) &&
-        (special || Input::isKeyPressed(Game::attackkey))) {
+    if ((!hostile || ((type > 40) && (type < 50))) && (playerId < Person::players.size()) && (playerId > 0) &&
+        ((gonethrough == 0) || !special) && (special || Input::isKeyPressed(Game::attackkey))) {
         if ((distsq(&Person::players[0]->coords, &Person::players[playerId]->coords) < 6) ||
-            (Person::players[playerId]->howactive >= typedead1) ||
-            ((type > 40) && (type < 50))) {
+            (Person::players[playerId]->howactive >= typedead1) || ((type > 40) && (type < 50))) {
             whichdialogue = id;
             play();
             dialoguetime = 0;
@@ -315,14 +311,14 @@ Json::Value DialogScene::save()
     dialogscene["color"][0] = color[0];
     dialogscene["color"][1] = color[1];
     dialogscene["color"][2] = color[2];
-    dialogscene["sound"]    = sound;
-    dialogscene["text"]     = text;
-    dialogscene["name"]     = name;
-    dialogscene["camera"]["pos"]    = camera;
-    dialogscene["camera"]["yaw"]    = camerayaw;
-    dialogscene["camera"]["pitch"]  = camerapitch;
-    dialogscene["participantfocus"]     = participantfocus;
-    dialogscene["participantaction"]    = participantaction;
+    dialogscene["sound"] = sound;
+    dialogscene["text"] = text;
+    dialogscene["name"] = name;
+    dialogscene["camera"]["pos"] = camera;
+    dialogscene["camera"]["yaw"] = camerayaw;
+    dialogscene["camera"]["pitch"] = camerapitch;
+    dialogscene["participantfocus"] = participantfocus;
+    dialogscene["participantaction"] = participantaction;
 
     for (int m = 0; m < 10; m++) {
         dialogscene["participantfacing"][m] = participantfacing[m];

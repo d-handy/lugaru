@@ -55,8 +55,7 @@ static OPENAL_Channels* impl_channels = NULL;
 static bool initialized = false;
 static float listener_position[3];
 
-static void set_channel_position(const int channel, const float x,
-                                 const float y, const float z)
+static void set_channel_position(const int channel, const float x, const float y, const float z)
 {
     OPENAL_Channels* chan = &impl_channels[channel];
 
@@ -81,7 +80,14 @@ static void set_channel_position(const int channel, const float x,
     }
 }
 
-AL_API void OPENAL_3D_Listener_SetAttributes(const float* pos, const float*, float fx, float fy, float fz, float tx, float ty, float tz)
+AL_API void OPENAL_3D_Listener_SetAttributes(const float* pos,
+                                             const float*,
+                                             float fx,
+                                             float fy,
+                                             float fz,
+                                             float tx,
+                                             float ty,
+                                             float tz)
 {
     if (!initialized) {
         return;

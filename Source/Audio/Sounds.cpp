@@ -59,10 +59,7 @@ void loadAllSounds()
 {
     for (int i = 0; i < sounds_count; i++) {
         std::string buf = std::string("Sounds/") + sound_data[i];
-        samp[i] = OPENAL_Sample_Load(OPENAL_FREE,
-                                     Folders::getResourcePath(buf).c_str(),
-                                     snd_mode(i),
-                                     0, 0);
+        samp[i] = OPENAL_Sample_Load(OPENAL_FREE, Folders::getResourcePath(buf).c_str(), snd_mode(i), 0, 0);
     }
     footstepsound = footstepsn1;
     footstepsound2 = footstepsn2;

@@ -23,9 +23,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Math/XYZ.hpp"
 
+#include <json/value.h>
 #include <stdio.h>
 #include <vector>
-#include <json/value.h>
 
 class DialogScene
 {
@@ -47,7 +47,7 @@ public:
     int participantfocus;
     int participantaction;
     XYZ participantfacing[10];
-    operator Json::Value() {return save();}
+    operator Json::Value() { return save(); }
 };
 
 class Dialog

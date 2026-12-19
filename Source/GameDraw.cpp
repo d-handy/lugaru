@@ -99,7 +99,9 @@ enum drawmodes
     glowmode,
 };
 
-void Game::flash(float amount, int delay) // shouldn't be that way, these should be attributes and Person class should not change rendering.
+void Game::flash(
+    float amount,
+    int delay) // shouldn't be that way, these should be attributes and Person class should not change rendering.
 {
     flashr = 1;
     flashg = 0;
@@ -135,8 +137,7 @@ int Game::DrawGLScene(StereoSide side)
     } else {
         glColorMask(1.0, 1.0, 1.0, 1.0);
 
-        if (stereomode == stereoHorizontalInterlaced ||
-            stereomode == stereoVerticalInterlaced) {
+        if (stereomode == stereoHorizontalInterlaced || stereomode == stereoVerticalInterlaced) {
             glStencilFunc(side == stereoLeft ? GL_NOTEQUAL : GL_EQUAL, 0x01, 0x01);
         }
     }
@@ -155,7 +156,8 @@ int Game::DrawGLScene(StereoSide side)
             for (int i = 0; i < numboundaries; i++) {
                 boundary[i] = 0;
                 boundary[i].z = 1;
-                boundary[i] = mapcenter + DoRotation(boundary[i] * mapradius, 0, i * (360 / ((float)(numboundaries))), 0);
+                boundary[i] =
+                    mapcenter + DoRotation(boundary[i] * mapradius, 0, i * (360 / ((float)(numboundaries))), 0);
             }
         }
 
@@ -171,7 +173,9 @@ int Game::DrawGLScene(StereoSide side)
                 motionbluramount = 200 / (findLengthfast(&Person::players[0]->velocity));
                 changed = 1;
             }
-            if (Person::players[0]->damage - Person::players[0]->superpermanentdamage > (Person::players[0]->damagetolerance - Person::players[0]->superpermanentdamage) * 1 / 2 && damageeffects && !cameramode) {
+            if (Person::players[0]->damage - Person::players[0]->superpermanentdamage >
+                    (Person::players[0]->damagetolerance - Person::players[0]->superpermanentdamage) * 1 / 2 &&
+                damageeffects && !cameramode) {
                 drawmode = doublevisionmode;
                 changed = 1;
             }
@@ -264,13 +268,17 @@ int Game::DrawGLScene(StereoSide side)
         // Move the camera for the current eye's point of view.
         // Reverse the movement if we're reversing stereo
         glTranslatef((stereoseparation / 2) * static_cast<float>(side) * (stereoreverse ? -1 : 1), 0, 0);
-        //camera effects
+        // camera effects
         if (!cameramode && !freeze && !winfreeze) {
-            //shake
+            // shake
             glRotatef(float(Random() % 100) / 10 * camerashake /*+(woozy*woozy)/10*/, 0, 0, 1);
-            //sway
-            glRotatef(pitch + sin(woozy / 2) * (Person::players[0]->damage / Person::players[0]->damagetolerance) * 5, 1, 0, 0);
-            glRotatef(yaw + sin(woozy) * (Person::players[0]->damage / Person::players[0]->damagetolerance) * 5, 0, 1, 0);
+            // sway
+            glRotatef(pitch + sin(woozy / 2) * (Person::players[0]->damage / Person::players[0]->damagetolerance) * 5,
+                      1,
+                      0,
+                      0);
+            glRotatef(
+                yaw + sin(woozy) * (Person::players[0]->damage / Person::players[0]->damagetolerance) * 5, 0, 1, 0);
         }
         if (cameramode || freeze || winfreeze) {
             glRotatef(pitch, 1, 0, 0);
@@ -284,7 +292,7 @@ int Game::DrawGLScene(StereoSide side)
         SetUpLight(&light, 0);
         glPushMatrix();
 
-        //heat blur effect in desert
+        // heat blur effect in desert
         if (abs(blurness - targetblurness) < multiplier * 10 || abs(blurness - targetblurness) > 2) {
             blurness = targetblurness;
             targetblurness = (float)(abs(Random() % 100)) / 40;
@@ -308,67 +316,149 @@ int Game::DrawGLScene(StereoSide side)
         glTranslatef(-viewer.x, -viewer.y, -viewer.z);
         frustum.GetFrustum();
 
-        //make shadow decals on terrain and Object::objects
+        // make shadow decals on terrain and Object::objects
         static XYZ point;
         static float size, opacity, rotation;
         rotation = 0;
         for (unsigned int k = 0; k < Person::players.size(); k++) {
-            if (!Person::players[k]->skeleton.free && Person::players[k]->playerdetail && Person::players[k]->howactive < typesleeping) {
-                if (frustum.SphereInFrustum(Person::players[k]->coords.x, Person::players[k]->coords.y + Person::players[k]->scale * 3, Person::players[k]->coords.z, Person::players[k]->scale * 7) && Person::players[k]->occluded < 25) {
+            if (!Person::players[k]->skeleton.free && Person::players[k]->playerdetail &&
+                Person::players[k]->howactive < typesleeping) {
+                if (frustum.SphereInFrustum(Person::players[k]->coords.x,
+                                            Person::players[k]->coords.y + Person::players[k]->scale * 3,
+                                            Person::players[k]->coords.z,
+                                            Person::players[k]->scale * 7) &&
+                    Person::players[k]->occluded < 25) {
                     for (unsigned int i = 0; i < Person::players[k]->skeleton.joints.size(); i++) {
-                        if (Person::players[k]->skeleton.joints[i].label == leftknee || Person::players[k]->skeleton.joints[i].label == rightknee || Person::players[k]->skeleton.joints[i].label == groin) {
-                            point = DoRotation(Person::players[k]->skeleton.joints[i].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords;
+                        if (Person::players[k]->skeleton.joints[i].label == leftknee ||
+                            Person::players[k]->skeleton.joints[i].label == rightknee ||
+                            Person::players[k]->skeleton.joints[i].label == groin) {
+                            point =
+                                DoRotation(
+                                    Person::players[k]->skeleton.joints[i].position, 0, Person::players[k]->yaw, 0) *
+                                    Person::players[k]->scale +
+                                Person::players[k]->coords;
                             size = .4f;
-                            opacity = .4 - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 - (Person::players[k]->coords.y - terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) / 10;
+                            opacity =
+                                .4 - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 -
+                                (Person::players[k]->coords.y -
+                                 terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) /
+                                    10;
                             if (k != 0 && Tutorial::active) {
-                                opacity = .2 + .2 * sin(smoketex * 6 + i) - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 - (Person::players[k]->coords.y - terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) / 10;
+                                opacity =
+                                    .2 + .2 * sin(smoketex * 6 + i) -
+                                    Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 -
+                                    (Person::players[k]->coords.y -
+                                     terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) /
+                                        10;
                             }
                             terrain.MakeDecal(shadowdecal, point, size, opacity, rotation);
-                            for (unsigned int l = 0; l < terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz].size(); l++) {
-                                unsigned int j = terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz][l];
-                                if (Object::objects[j]->position.y < Person::players[k]->coords.y || Object::objects[j]->type == tunneltype || Object::objects[j]->type == weirdtype) {
-                                    point = DoRotation(DoRotation(Person::players[k]->skeleton.joints[i].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                            for (unsigned int l = 0;
+                                 l <
+                                 terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz]
+                                     .size();
+                                 l++) {
+                                unsigned int j = terrain.patchobjects[Person::players[k]->whichpatchx]
+                                                                     [Person::players[k]->whichpatchz][l];
+                                if (Object::objects[j]->position.y < Person::players[k]->coords.y ||
+                                    Object::objects[j]->type == tunneltype || Object::objects[j]->type == weirdtype) {
+                                    point = DoRotation(DoRotation(Person::players[k]->skeleton.joints[i].position,
+                                                                  0,
+                                                                  Person::players[k]->yaw,
+                                                                  0) *
+                                                               Person::players[k]->scale +
+                                                           Person::players[k]->coords - Object::objects[j]->position,
+                                                       0,
+                                                       -Object::objects[j]->yaw,
+                                                       0);
                                     size = .4f;
                                     opacity = .4f;
                                     if (k != 0 && Tutorial::active) {
                                         opacity = .2 + .2 * sin(smoketex * 6 + i);
                                     }
-                                    Object::objects[j]->model.MakeDecal(shadowdecal, &point, &size, &opacity, &rotation);
+                                    Object::objects[j]->model.MakeDecal(
+                                        shadowdecal, &point, &size, &opacity, &rotation);
                                 }
                             }
                         }
                     }
                 }
             }
-            if ((Person::players[k]->skeleton.free || Person::players[k]->howactive >= typesleeping) && Person::players[k]->playerdetail) {
-                if (frustum.SphereInFrustum(Person::players[k]->coords.x, Person::players[k]->coords.y, Person::players[k]->coords.z, Person::players[k]->scale * 5) && Person::players[k]->occluded < 25) {
+            if ((Person::players[k]->skeleton.free || Person::players[k]->howactive >= typesleeping) &&
+                Person::players[k]->playerdetail) {
+                if (frustum.SphereInFrustum(Person::players[k]->coords.x,
+                                            Person::players[k]->coords.y,
+                                            Person::players[k]->coords.z,
+                                            Person::players[k]->scale * 5) &&
+                    Person::players[k]->occluded < 25) {
                     for (unsigned i = 0; i < Person::players[k]->skeleton.joints.size(); i++) {
-                        if (Person::players[k]->skeleton.joints[i].label == leftknee || Person::players[k]->skeleton.joints[i].label == rightknee || Person::players[k]->skeleton.joints[i].label == groin || Person::players[k]->skeleton.joints[i].label == leftelbow || Person::players[k]->skeleton.joints[i].label == rightelbow || Person::players[k]->skeleton.joints[i].label == neck) {
+                        if (Person::players[k]->skeleton.joints[i].label == leftknee ||
+                            Person::players[k]->skeleton.joints[i].label == rightknee ||
+                            Person::players[k]->skeleton.joints[i].label == groin ||
+                            Person::players[k]->skeleton.joints[i].label == leftelbow ||
+                            Person::players[k]->skeleton.joints[i].label == rightelbow ||
+                            Person::players[k]->skeleton.joints[i].label == neck) {
                             if (Person::players[k]->skeleton.free) {
-                                point = Person::players[k]->skeleton.joints[i].position * Person::players[k]->scale + Person::players[k]->coords;
+                                point = Person::players[k]->skeleton.joints[i].position * Person::players[k]->scale +
+                                        Person::players[k]->coords;
                             } else {
-                                point = DoRotation(Person::players[k]->skeleton.joints[i].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords;
+                                point = DoRotation(Person::players[k]->skeleton.joints[i].position,
+                                                   0,
+                                                   Person::players[k]->yaw,
+                                                   0) *
+                                            Person::players[k]->scale +
+                                        Person::players[k]->coords;
                             }
                             size = .4f;
-                            opacity = .4 - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 - (Person::players[k]->coords.y - terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) / 5;
+                            opacity =
+                                .4 - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 -
+                                (Person::players[k]->coords.y -
+                                 terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) /
+                                    5;
                             if (k != 0 && Tutorial::active) {
-                                opacity = .2 + .2 * sin(smoketex * 6 + i) - Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 - (Person::players[k]->coords.y - terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) / 10;
+                                opacity =
+                                    .2 + .2 * sin(smoketex * 6 + i) -
+                                    Person::players[k]->skeleton.joints[i].position.y * Person::players[k]->scale / 5 -
+                                    (Person::players[k]->coords.y -
+                                     terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) /
+                                        10;
                             }
                             terrain.MakeDecal(shadowdecal, point, size, opacity * .7, rotation);
-                            for (unsigned int l = 0; l < terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz].size(); l++) {
-                                unsigned int j = terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz][l];
-                                if (Object::objects[j]->position.y < Person::players[k]->coords.y || Object::objects[j]->type == tunneltype || Object::objects[j]->type == weirdtype) {
+                            for (unsigned int l = 0;
+                                 l <
+                                 terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz]
+                                     .size();
+                                 l++) {
+                                unsigned int j = terrain.patchobjects[Person::players[k]->whichpatchx]
+                                                                     [Person::players[k]->whichpatchz][l];
+                                if (Object::objects[j]->position.y < Person::players[k]->coords.y ||
+                                    Object::objects[j]->type == tunneltype || Object::objects[j]->type == weirdtype) {
                                     if (Person::players[k]->skeleton.free) {
-                                        point = DoRotation(Person::players[k]->skeleton.joints[i].position * Person::players[k]->scale + Person::players[k]->coords - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                                        point =
+                                            DoRotation(Person::players[k]->skeleton.joints[i].position *
+                                                               Person::players[k]->scale +
+                                                           Person::players[k]->coords - Object::objects[j]->position,
+                                                       0,
+                                                       -Object::objects[j]->yaw,
+                                                       0);
                                     } else {
-                                        point = DoRotation(DoRotation(Person::players[k]->skeleton.joints[i].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                                        point =
+                                            DoRotation(DoRotation(Person::players[k]->skeleton.joints[i].position,
+                                                                  0,
+                                                                  Person::players[k]->yaw,
+                                                                  0) *
+                                                               Person::players[k]->scale +
+                                                           Person::players[k]->coords - Object::objects[j]->position,
+                                                       0,
+                                                       -Object::objects[j]->yaw,
+                                                       0);
                                     }
                                     size = .4f;
                                     opacity = .4f;
                                     if (k != 0 && Tutorial::active) {
                                         opacity = .2 + .2 * sin(smoketex * 6 + i);
                                     }
-                                    Object::objects[j]->model.MakeDecal(shadowdecal, &point, &size, &opacity, &rotation);
+                                    Object::objects[j]->model.MakeDecal(
+                                        shadowdecal, &point, &size, &opacity, &rotation);
                                 }
                             }
                         }
@@ -377,14 +467,24 @@ int Game::DrawGLScene(StereoSide side)
             }
 
             if (!Person::players[k]->playerdetail) {
-                if (frustum.SphereInFrustum(Person::players[k]->coords.x, Person::players[k]->coords.y, Person::players[k]->coords.z, Person::players[k]->scale * 5)) {
+                if (frustum.SphereInFrustum(Person::players[k]->coords.x,
+                                            Person::players[k]->coords.y,
+                                            Person::players[k]->coords.z,
+                                            Person::players[k]->scale * 5)) {
                     point = Person::players[k]->coords;
                     size = .7;
-                    opacity = .4 - (Person::players[k]->coords.y - terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) / 5;
+                    opacity = .4 - (Person::players[k]->coords.y -
+                                    terrain.getHeight(Person::players[k]->coords.x, Person::players[k]->coords.z)) /
+                                       5;
                     terrain.MakeDecal(shadowdecal, point, size, opacity * .7, rotation);
-                    for (unsigned int l = 0; l < terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz].size(); l++) {
-                        unsigned int j = terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz][l];
-                        point = DoRotation(Person::players[k]->coords - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                    for (unsigned int l = 0;
+                         l <
+                         terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz].size();
+                         l++) {
+                        unsigned int j =
+                            terrain.patchobjects[Person::players[k]->whichpatchx][Person::players[k]->whichpatchz][l];
+                        point = DoRotation(
+                            Person::players[k]->coords - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
                         size = .7;
                         opacity = .4f;
                         Object::objects[j]->model.MakeDecal(shadowdecal, &point, &size, &opacity, &rotation);
@@ -393,7 +493,7 @@ int Game::DrawGLScene(StereoSide side)
             }
         }
 
-        //Terrain
+        // Terrain
         glEnable(GL_TEXTURE_2D);
         glDepthMask(1);
         glEnable(GL_DEPTH_TEST);
@@ -408,7 +508,7 @@ int Game::DrawGLScene(StereoSide side)
 
         terrain.drawdecals();
 
-        //Model
+        // Model
         glEnable(GL_CULL_FACE);
         glEnable(GL_LIGHTING);
         glDisable(GL_BLEND);
@@ -428,13 +528,23 @@ int Game::DrawGLScene(StereoSide side)
                     glEnable(GL_LIGHTING);
                     terrainlight = terrain.getLighting(Person::players[k]->coords.x, Person::players[k]->coords.z);
                     distance = distsq(&viewer, &Person::players[k]->coords);
-                    distance = (viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance;
+                    distance = (viewdistance * viewdistance -
+                                (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                               viewdistance / viewdistance;
                     glColor4f(terrainlight.x, terrainlight.y, terrainlight.z, distance);
                     if (distance >= 1) {
                         glDisable(GL_BLEND);
                     }
                     if (distance >= .5) {
-                        checkpoint = DoRotation(Person::players[k]->skeleton.joints[fabs(Random() % Person::players[k]->skeleton.joints.size())].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords;
+                        checkpoint = DoRotation(Person::players[k]
+                                                    ->skeleton
+                                                    .joints[fabs(Random() % Person::players[k]->skeleton.joints.size())]
+                                                    .position,
+                                                0,
+                                                Person::players[k]->yaw,
+                                                0) *
+                                         Person::players[k]->scale +
+                                     Person::players[k]->coords;
                         checkpoint.y += 1;
                         int i = -1;
                         if (Person::players[k]->occluded != 0) {
@@ -468,9 +578,12 @@ int Game::DrawGLScene(StereoSide side)
         Object::Draw();
         glPopMatrix();
 
-        //draw hawk
+        // draw hawk
         glPushMatrix();
-        if (frustum.SphereInFrustum(realhawkcoords.x + hawk.boundingspherecenter.x, realhawkcoords.y + hawk.boundingspherecenter.y, realhawkcoords.z + hawk.boundingspherecenter.z, 2)) {
+        if (frustum.SphereInFrustum(realhawkcoords.x + hawk.boundingspherecenter.x,
+                                    realhawkcoords.y + hawk.boundingspherecenter.y,
+                                    realhawkcoords.z + hawk.boundingspherecenter.z,
+                                    2)) {
             glAlphaFunc(GL_GREATER, 0.0001f);
             glDepthMask(1);
             glDisable(GL_CULL_FACE);
@@ -480,11 +593,22 @@ int Game::DrawGLScene(StereoSide side)
             glRotatef(hawkyaw, 0, 1, 0);
             glTranslatef(25, 0, 0);
             distance = distsq(&viewer, &realhawkcoords) * 1.2;
-            glColor4f(light.color[0], light.color[1], light.color[2], (viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance);
-            if ((viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance > 1) {
+            glColor4f(light.color[0],
+                      light.color[1],
+                      light.color[2],
+                      (viewdistance * viewdistance -
+                       (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                          viewdistance / viewdistance);
+            if ((viewdistance * viewdistance -
+                 (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistance / viewdistance >
+                1) {
                 glColor4f(light.color[0], light.color[1], light.color[2], 1);
             }
-            if ((viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance > 0) {
+            if ((viewdistance * viewdistance -
+                 (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistance / viewdistance >
+                0) {
                 hawk.drawdifftex(hawktexture);
             }
         }
@@ -500,13 +624,23 @@ int Game::DrawGLScene(StereoSide side)
                 glEnable(GL_LIGHTING);
                 terrainlight = terrain.getLighting(Person::players[k]->coords.x, Person::players[k]->coords.z);
                 distance = distsq(&viewer, &Person::players[k]->coords);
-                distance = (viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance;
+                distance = (viewdistance * viewdistance -
+                            (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                           viewdistance / viewdistance;
                 glColor4f(terrainlight.x, terrainlight.y, terrainlight.z, distance);
                 if (distance >= 1) {
                     glDisable(GL_BLEND);
                 }
                 if (distance >= .5) {
-                    checkpoint = DoRotation(Person::players[k]->skeleton.joints[fabs(Random() % Person::players[k]->skeleton.joints.size())].position, 0, Person::players[k]->yaw, 0) * Person::players[k]->scale + Person::players[k]->coords;
+                    checkpoint =
+                        DoRotation(Person::players[k]
+                                       ->skeleton.joints[fabs(Random() % Person::players[k]->skeleton.joints.size())]
+                                       .position,
+                                   0,
+                                   Person::players[k]->yaw,
+                                   0) *
+                            Person::players[k]->scale +
+                        Person::players[k]->coords;
                     checkpoint.y += 1;
                     int i = -1;
                     if (Person::players[k]->occluded != 0) {
@@ -543,7 +677,7 @@ int Game::DrawGLScene(StereoSide side)
 
         Sprite::Draw();
 
-        //waypoints, pathpoints in editor
+        // waypoints, pathpoints in editor
         if (editorenabled) {
             glEnable(GL_BLEND);
             glDisable(GL_LIGHTING);
@@ -555,7 +689,9 @@ int Game::DrawGLScene(StereoSide side)
                 if (Person::players[k]->numwaypoints > 1) {
                     glBegin(GL_LINE_LOOP);
                     for (int i = 0; i < Person::players[k]->numwaypoints; i++) {
-                        glVertex3f(Person::players[k]->waypoints[i].x, Person::players[k]->waypoints[i].y + .5, Person::players[k]->waypoints[i].z);
+                        glVertex3f(Person::players[k]->waypoints[i].x,
+                                   Person::players[k]->waypoints[i].y + .5,
+                                   Person::players[k]->waypoints[i].z);
                     }
                     glEnd();
                 }
@@ -568,7 +704,9 @@ int Game::DrawGLScene(StereoSide side)
                         for (int i = 0; i < numpathpointconnect[k]; i++) {
                             glBegin(GL_LINE_LOOP);
                             glVertex3f(pathpoint[k].x, pathpoint[k].y + .5, pathpoint[k].z);
-                            glVertex3f(pathpoint[pathpointconnect[k][i]].x, pathpoint[pathpointconnect[k][i]].y + .5, pathpoint[pathpointconnect[k][i]].z);
+                            glVertex3f(pathpoint[pathpointconnect[k][i]].x,
+                                       pathpoint[pathpointconnect[k][i]].y + .5,
+                                       pathpoint[pathpointconnect[k][i]].z);
                             glEnd();
                         }
                     }
@@ -576,12 +714,14 @@ int Game::DrawGLScene(StereoSide side)
                 glColor4f(1, 1, 1, 1);
                 glPointSize(4);
                 glBegin(GL_POINTS);
-                glVertex3f(pathpoint[pathpointselected].x, pathpoint[pathpointselected].y + .5, pathpoint[pathpointselected].z);
+                glVertex3f(pathpoint[pathpointselected].x,
+                           pathpoint[pathpointselected].y + .5,
+                           pathpoint[pathpointselected].z);
                 glEnd();
             }
         }
 
-        //Text
+        // Text
 
         glEnable(GL_TEXTURE_2D);
         glColor4f(.5, .5, .5, 1);
@@ -594,10 +734,30 @@ int Game::DrawGLScene(StereoSide side)
                     } else {
                         bonus_name = "Excellent!"; // When does this happen?
                     }
-                    text->glPrintOutlined(1, 0, 0, 1 - bonustime, 1024 / 2 - 10 * strlen(bonus_name), 768 / 16 + 768 * 4 / 5, bonus_name, 1, 2, 1024, 768);
+                    text->glPrintOutlined(1,
+                                          0,
+                                          0,
+                                          1 - bonustime,
+                                          1024 / 2 - 10 * strlen(bonus_name),
+                                          768 / 16 + 768 * 4 / 5,
+                                          bonus_name,
+                                          1,
+                                          2,
+                                          1024,
+                                          768);
 
                     string = to_string(bonusvalue);
-                    text->glPrintOutlined(1, 0, 0, 1 - bonustime, 1024 / 2 - 10 * string.size(), 768 / 16 - 20 + 768 * 4 / 5, string, 1, 2 * .8, 1024, 768);
+                    text->glPrintOutlined(1,
+                                          0,
+                                          0,
+                                          1 - bonustime,
+                                          1024 / 2 - 10 * string.size(),
+                                          768 / 16 - 20 + 768 * 4 / 5,
+                                          string,
+                                          1,
+                                          2 * .8,
+                                          1024,
+                                          768);
 
                     glColor4f(.5, .5, .5, 1);
                 }
@@ -607,14 +767,17 @@ int Game::DrawGLScene(StereoSide side)
                 Tutorial::DrawTextInfo();
             }
 
-            //Hot spots
+            // Hot spots
             if (Hotspot::hotspots.size() && (bonustime >= 1 || bonus <= 0 || bonustime < 0) && !Tutorial::active) {
                 float closestdist = -1;
                 int closest = Hotspot::current;
                 for (unsigned i = 0; i < Hotspot::hotspots.size(); i++) {
                     float distance = distsq(&Person::players[0]->coords, &Hotspot::hotspots[i].position);
                     if (closestdist == -1 || distance < closestdist) {
-                        if (distsq(&Person::players[0]->coords, &Hotspot::hotspots[i].position) < Hotspot::hotspots[i].size && ((Hotspot::hotspots[i].type <= 10 && Hotspot::hotspots[i].type >= 0) || (Hotspot::hotspots[i].type <= 40 && Hotspot::hotspots[i].type >= 20))) {
+                        if (distsq(&Person::players[0]->coords, &Hotspot::hotspots[i].position) <
+                                Hotspot::hotspots[i].size &&
+                            ((Hotspot::hotspots[i].type <= 10 && Hotspot::hotspots[i].type >= 0) ||
+                             (Hotspot::hotspots[i].type <= 40 && Hotspot::hotspots[i].type >= 20))) {
                             closestdist = distance;
                             closest = i;
                         }
@@ -623,7 +786,8 @@ int Game::DrawGLScene(StereoSide side)
                 if (closest != -1) {
                     Hotspot::current = closest;
                     if (Hotspot::hotspots[closest].type <= 10) {
-                        if (distsq(&Person::players[0]->coords, &Hotspot::hotspots[closest].position) < Hotspot::hotspots[closest].size) {
+                        if (distsq(&Person::players[0]->coords, &Hotspot::hotspots[closest].position) <
+                            Hotspot::hotspots[closest].size) {
                             Tutorial::stagetime = 0;
                         }
                         Tutorial::maxtime = 1;
@@ -643,7 +807,20 @@ int Game::DrawGLScene(StereoSide side)
                         int i = 0;
                         while (!done) {
                             if (string[i] == '\n' || string[i] > 'z' || string[i] < ' ' || string[i] == '\0') {
-                                text->glPrintOutlined(1, 1, 1, tutorialopac, screenwidth / 2 - 7.6 * (i - lastline) * screenwidth / 1024, screenheight / 16 + screenheight * 4 / 5 - 20 * screenwidth / 1024 * line, string, 1, 1.5 * screenwidth / 1024, screenwidth, screenheight, lastline, i);
+                                text->glPrintOutlined(1,
+                                                      1,
+                                                      1,
+                                                      tutorialopac,
+                                                      screenwidth / 2 - 7.6 * (i - lastline) * screenwidth / 1024,
+                                                      screenheight / 16 + screenheight * 4 / 5 -
+                                                          20 * screenwidth / 1024 * line,
+                                                      string,
+                                                      1,
+                                                      1.5 * screenwidth / 1024,
+                                                      screenwidth,
+                                                      screenheight,
+                                                      lastline,
+                                                      i);
                                 lastline = i + 1;
                                 line++;
                                 if (string[i] == '\0') {
@@ -655,7 +832,8 @@ int Game::DrawGLScene(StereoSide side)
                             }
                             i++;
                         }
-                    } else if ((Hotspot::hotspots[closest].type >= 20) && (Dialog::dialogs[Hotspot::hotspots[closest].type - 20].gonethrough == 0)) {
+                    } else if ((Hotspot::hotspots[closest].type >= 20) &&
+                               (Dialog::dialogs[Hotspot::hotspots[closest].type - 20].gonethrough == 0)) {
                         Dialog::whichdialogue = Hotspot::hotspots[closest].type - 20;
                         Dialog::currentDialog().play();
                         Dialog::currentDialog().gonethrough++;
@@ -684,7 +862,10 @@ int Game::DrawGLScene(StereoSide side)
                 glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                 glEnable(GL_BLEND);
 
-                glColor4f(Dialog::currentScene().color[0], Dialog::currentScene().color[1], Dialog::currentScene().color[2], 0.7);
+                glColor4f(Dialog::currentScene().color[0],
+                          Dialog::currentScene().color[1],
+                          Dialog::currentScene().color[2],
+                          0.7);
                 glBegin(GL_QUADS);
                 glVertex3f(0, 0, 0.0f);
                 glVertex3f(1, 0, 0.0f);
@@ -718,11 +899,29 @@ int Game::DrawGLScene(StereoSide side)
                 string.erase(std::remove(string.begin(), string.end(), '#'), string.end());
 
                 /* Print speaker name in dialog box. */
-                if (Dialog::currentScene().color[0] + Dialog::currentScene().color[1] + Dialog::currentScene().color[2] < 1.5) {
-                    text->glPrintOutlined(0.7, 0.7, 0.7, tutorialopac, startx - 2 * 7.6 * string.size() * screenwidth / 1024, starty, string, 1, 1.4 * screenwidth / 1024, screenwidth, screenheight);
+                if (Dialog::currentScene().color[0] + Dialog::currentScene().color[1] +
+                        Dialog::currentScene().color[2] <
+                    1.5) {
+                    text->glPrintOutlined(0.7,
+                                          0.7,
+                                          0.7,
+                                          tutorialopac,
+                                          startx - 2 * 7.6 * string.size() * screenwidth / 1024,
+                                          starty,
+                                          string,
+                                          1,
+                                          1.4 * screenwidth / 1024,
+                                          screenwidth,
+                                          screenheight);
                 } else {
                     glColor4f(0, 0, 0, tutorialopac);
-                    text->glPrintOutline(startx - 2 * 7.6 * string.size() * screenwidth / 1024 - 4, starty - 4, string, 1, 1.4 * 1.25 * screenwidth / 1024, screenwidth, screenheight);
+                    text->glPrintOutline(startx - 2 * 7.6 * string.size() * screenwidth / 1024 - 4,
+                                         starty - 4,
+                                         string,
+                                         1,
+                                         1.4 * 1.25 * screenwidth / 1024,
+                                         screenwidth,
+                                         screenheight);
                 }
 
                 /* Get dialog text, and remove potential '#' chars hardcoded in it.' */
@@ -736,11 +935,33 @@ int Game::DrawGLScene(StereoSide side)
                 int i = 0;
                 while (!done) {
                     if (string[i] == '\n' || string[i] > 'z' || string[i] < ' ' || string[i] == '\0') {
-                        if (Dialog::currentScene().color[0] + Dialog::currentScene().color[1] + Dialog::currentScene().color[2] < 1.5) {
-                            text->glPrintOutlined(1, 1, 1, tutorialopac, startx, starty - 20 * screenwidth / 1024 * line, string, 1, 1.4 * screenwidth / 1024, screenwidth, screenheight, lastline, i);
+                        if (Dialog::currentScene().color[0] + Dialog::currentScene().color[1] +
+                                Dialog::currentScene().color[2] <
+                            1.5) {
+                            text->glPrintOutlined(1,
+                                                  1,
+                                                  1,
+                                                  tutorialopac,
+                                                  startx,
+                                                  starty - 20 * screenwidth / 1024 * line,
+                                                  string,
+                                                  1,
+                                                  1.4 * screenwidth / 1024,
+                                                  screenwidth,
+                                                  screenheight,
+                                                  lastline,
+                                                  i);
                         } else {
                             glColor4f(0, 0, 0, tutorialopac);
-                            text->glPrint(startx, starty - 20 * screenwidth / 1024 * line, string, 1, 1.4 * screenwidth / 1024, screenwidth, screenheight, lastline, i);
+                            text->glPrint(startx,
+                                          starty - 20 * screenwidth / 1024 * line,
+                                          string,
+                                          1,
+                                          1.4 * screenwidth / 1024,
+                                          screenwidth,
+                                          screenheight,
+                                          lastline,
+                                          i);
                         }
                         lastline = i + 1;
                         line++;
@@ -844,8 +1065,11 @@ int Game::DrawGLScene(StereoSide side)
                     glEnable(GL_TEXTURE_2D);
 
                     // writing the numbers :
-                    string = "Damages : " + to_string(int(Person::players[0]->damage)) + "/" + to_string(int(Person::players[0]->damagetolerance)) + " (" + to_string(int(Person::players[0]->bloodloss)) + ")";
-                    text->glPrintOutlined(1, 0, 0, 1, 1024 / 40, 768 / 16 + 768 * 14 / 16 - 40, string, 1, 1.5, 1024, 768);
+                    string = "Damages : " + to_string(int(Person::players[0]->damage)) + "/" +
+                             to_string(int(Person::players[0]->damagetolerance)) + " (" +
+                             to_string(int(Person::players[0]->bloodloss)) + ")";
+                    text->glPrintOutlined(
+                        1, 0, 0, 1, 1024 / 40, 768 / 16 + 768 * 14 / 16 - 40, string, 1, 1.5, 1024, 768);
                 }
             }
 
@@ -920,7 +1144,8 @@ int Game::DrawGLScene(StereoSide side)
 
                     string = "Numplayers: " + to_string(Person::players.size());
                     text->glPrint(10, 155, string, 0, .8, 1024, 768);
-                    string = "Player " + to_string(int(Person::players.size()) - 1) + ": numwaypoints: " + to_string(Person::players.back()->numwaypoints);
+                    string = "Player " + to_string(int(Person::players.size()) - 1) +
+                             ": numwaypoints: " + to_string(Person::players.back()->numwaypoints);
                     text->glPrint(10, 140, string, 0, .8, 1024, 768);
                 }
                 string = "Difficulty: " + to_string(difficulty);
@@ -961,7 +1186,11 @@ int Game::DrawGLScene(StereoSide side)
             glDepthMask(1);
         }
 
-        if ((((blackout && damageeffects) || (Person::players[0]->bloodloss > 0 && damageeffects && Person::players[0]->blooddimamount > 0) || Person::players[0]->dead) && !cameramode) || console) {
+        if ((((blackout && damageeffects) ||
+              (Person::players[0]->bloodloss > 0 && damageeffects && Person::players[0]->blooddimamount > 0) ||
+              Person::players[0]->dead) &&
+             !cameramode) ||
+            console) {
             glDisable(GL_DEPTH_TEST);
             glDisable(GL_CULL_FACE);
             glDisable(GL_LIGHTING);
@@ -988,9 +1217,15 @@ int Game::DrawGLScene(StereoSide side)
             }
             glColor4f(0, 0, 0, blackout);
             if (!Person::players[0]->dead) {
-                if ((Person::players[0]->bloodloss / Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5)) * .3 < .3) {
-                    glColor4f(0, 0, 0, Person::players[0]->blooddimamount * Person::players[0]->bloodloss / Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5) * .3);
-                    blackout = Person::players[0]->blooddimamount * Person::players[0]->bloodloss / Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5) * .3;
+                if ((Person::players[0]->bloodloss / Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5)) * .3 <
+                    .3) {
+                    glColor4f(0,
+                              0,
+                              0,
+                              Person::players[0]->blooddimamount * Person::players[0]->bloodloss /
+                                  Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5) * .3);
+                    blackout = Person::players[0]->blooddimamount * Person::players[0]->bloodloss /
+                               Person::players[0]->damagetolerance * (sin(woozy) / 4 + .5) * .3;
                 } else {
                     glColor4f(0, 0, 0, Person::players[0]->blooddimamount * .3);
                     blackout = Person::players[0]->blooddimamount * .3;
@@ -1105,7 +1340,9 @@ int Game::DrawGLScene(StereoSide side)
                         Mapcircletexture.bind();
                         glColor4f(0, .3, 0, opac * (1 - distcheck / mapviewdist));
                         glPushMatrix();
-                        glTranslatef(Object::objects[i]->position.x / terrain.scale / 256 * -2 + 1, Object::objects[i]->position.z / terrain.scale / 256 * 2 - 1, 0);
+                        glTranslatef(Object::objects[i]->position.x / terrain.scale / 256 * -2 + 1,
+                                     Object::objects[i]->position.z / terrain.scale / 256 * 2 - 1,
+                                     0);
                         glRotatef(Object::objects[i]->yaw, 0, 0, 1);
                         glScalef(.003, .003, .003);
                         glBegin(GL_QUADS);
@@ -1127,9 +1364,13 @@ int Game::DrawGLScene(StereoSide side)
                         Mapboxtexture.bind();
                         glColor4f(.4, .4, .4, opac * (1 - distcheck / mapviewdist));
                         glPushMatrix();
-                        glTranslatef(Object::objects[i]->position.x / terrain.scale / 256 * -2 + 1, Object::objects[i]->position.z / terrain.scale / 256 * 2 - 1, 0);
+                        glTranslatef(Object::objects[i]->position.x / terrain.scale / 256 * -2 + 1,
+                                     Object::objects[i]->position.z / terrain.scale / 256 * 2 - 1,
+                                     0);
                         glRotatef(Object::objects[i]->yaw, 0, 0, 1);
-                        glScalef(.01 * Object::objects[i]->scale, .01 * Object::objects[i]->scale, .01 * Object::objects[i]->scale);
+                        glScalef(.01 * Object::objects[i]->scale,
+                                 .01 * Object::objects[i]->scale,
+                                 .01 * Object::objects[i]->scale);
                         glBegin(GL_QUADS);
                         glTexCoord2f(0, 0);
                         glVertex3f(-1, -1, 0.0f);
@@ -1149,7 +1390,8 @@ int Game::DrawGLScene(StereoSide side)
                 for (int i = 0; i < numboundaries; i++) {
                     glColor4f(0, 0, 0, opac / 3);
                     glPushMatrix();
-                    glTranslatef(boundary[i].x / terrain.scale / 256 * -2 + 1, boundary[i].z / terrain.scale / 256 * 2 - 1, 0);
+                    glTranslatef(
+                        boundary[i].x / terrain.scale / 256 * -2 + 1, boundary[i].z / terrain.scale / 256 * 2 - 1, 0);
                     glScalef(.002, .002, .002);
                     glBegin(GL_QUADS);
                     glTexCoord2f(0, 0);
@@ -1182,7 +1424,9 @@ int Game::DrawGLScene(StereoSide side)
                     } else {
                         glColor4f(1, 1, 0, 1);
                     }
-                    glTranslatef(Person::players[i]->coords.x / terrain.scale / 256 * -2 + 1, Person::players[i]->coords.z / terrain.scale / 256 * 2 - 1, 0);
+                    glTranslatef(Person::players[i]->coords.x / terrain.scale / 256 * -2 + 1,
+                                 Person::players[i]->coords.z / terrain.scale / 256 * 2 - 1,
+                                 0);
                     glRotatef(Person::players[i]->yaw + 180, 0, 0, 1);
                     glScalef(.005, .005, .005);
                     glBegin(GL_QUADS);
@@ -1242,13 +1486,13 @@ int Game::DrawGLScene(StereoSide side)
             glDisable(GL_BLEND);
             glDepthMask(1);
 
-            //logo
+            // logo
             glDisable(GL_DEPTH_TEST);
             glColor3f(1.0, 1.0, 1.0); // no coloring
 
             glEnable(GL_TEXTURE_2D);
 
-            //Minimap
+            // Minimap
 
             if (loading != 4) {
                 glEnable(GL_TEXTURE_2D);
@@ -1292,13 +1536,13 @@ int Game::DrawGLScene(StereoSide side)
             glDisable(GL_BLEND);
             glDepthMask(1);
 
-            //logo
+            // logo
             glDisable(GL_DEPTH_TEST);
             glColor3f(1.0, 1.0, 1.0); // no coloring
 
             glEnable(GL_TEXTURE_2D);
 
-            //Win Screen Won Victory
+            // Win Screen Won Victory
 
             glEnable(GL_TEXTURE_2D);
             glColor4f(1, 1, 1, 1);
@@ -1309,7 +1553,8 @@ int Game::DrawGLScene(StereoSide side)
             text->glPrintOutlined(1024 / 30, 768 * 6 / 8, string, 1, 2, 1024, 768);
 
             string = "Press Escape to return to menu or Space to continue";
-            text->glPrintOutlined(640 / 2 - string.size() * 5, Menu::gridHeight * 1 / 16, string, 1, 1, 640, Menu::gridHeight);
+            text->glPrintOutlined(
+                640 / 2 - string.size() * 5, Menu::gridHeight * 1 / 16, string, 1, 1, 640, Menu::gridHeight);
 
             int wontime = (int)round(wonleveltime);
             string = "Time:      " + to_string(int((wontime - wontime % 60) / 60));
@@ -1319,7 +1564,7 @@ int Game::DrawGLScene(StereoSide side)
             string += to_string(int(wontime % 60));
             text->glPrintOutlined(1024 / 30, 768 * 6 / 8 - 40, string, 1, 2, 1024, 768);
 
-            //Awards
+            // Awards
             int awards[award_count];
             int numawards = award_awards(awards);
 
@@ -1451,7 +1696,10 @@ int Game::DrawGLScene(StereoSide side)
             }
             if (drawmode == doublevisionmode) {
                 static float crosseyedness;
-                crosseyedness = abs(Person::players[0]->damage - Person::players[0]->superpermanentdamage - (Person::players[0]->damagetolerance - Person::players[0]->superpermanentdamage) * 1 / 2) / 30;
+                crosseyedness =
+                    abs(Person::players[0]->damage - Person::players[0]->superpermanentdamage -
+                        (Person::players[0]->damagetolerance - Person::players[0]->superpermanentdamage) * 1 / 2) /
+                    30;
                 if (crosseyedness > 1) {
                     crosseyedness = 1;
                 }
@@ -1626,7 +1874,7 @@ int Game::DrawGLScene(StereoSide side)
     if (freeze || winfreeze || (mainmenu && gameon) || (!gameon && gamestarted)) {
         multiplier = tempmult;
     }
-    //Jordan fixed your warning!
+    // Jordan fixed your warning!
     return 0;
 }
 
@@ -1640,7 +1888,7 @@ void DrawMenu()
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
     Game::ReSizeGLScene(90, .1f);
 
-    //draw menu background
+    // draw menu background
     glClear(GL_DEPTH_BUFFER_BIT);
     glEnable(GL_ALPHA_TEST);
     glAlphaFunc(GL_GREATER, 0.001f);
@@ -1704,7 +1952,7 @@ void DrawMenu()
 
     Menu::drawItems();
 
-    //draw mouse cursor
+    // draw mouse cursor
     glMatrixMode(GL_PROJECTION);
     glPopMatrix();
     glMatrixMode(GL_MODELVIEW);
@@ -1753,7 +2001,7 @@ void DrawMenu()
     glMatrixMode(GL_PROJECTION);
     glPopMatrix();
 
-    //draw screen flash
+    // draw screen flash
     if (flashamount > 0) {
         if (flashamount > 1) {
             flashamount = 1;

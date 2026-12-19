@@ -52,8 +52,24 @@ public:
     XYZ vertex[3];
 
     Decal();
-    Decal(XYZ position, decal_type type, float opacity, float rotation, float brightness, int whichx, int whichy, float size, const Terrain& terrain, bool first);
-    Decal(XYZ position, decal_type type, float opacity, float rotation, float size, const Model& model, int i, int which);
+    Decal(XYZ position,
+          decal_type type,
+          float opacity,
+          float rotation,
+          float brightness,
+          int whichx,
+          int whichy,
+          float size,
+          const Terrain& terrain,
+          bool first);
+    Decal(XYZ position,
+          decal_type type,
+          float opacity,
+          float rotation,
+          float size,
+          const Model& model,
+          int i,
+          int which);
 };
 
 #endif

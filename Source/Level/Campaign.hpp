@@ -49,7 +49,7 @@ public:
     1 = Go back to the world map.
     2 = Don't bring up the Fiery loading screen. Maybe other things, I've not investigated.
     */
-    //int numnext; // 0 on final level. As David said: he meant to add story branching, but he eventually hadn't.
+    // int numnext; // 0 on final level. As David said: he meant to add story branching, but he eventually hadn't.
     std::vector<int> nextlevel;
     Position location;
     CampaignLevel();
@@ -60,10 +60,7 @@ public:
     XYZ getCenter();
     int getWidth();
     std::istream& operator<<(std::istream& is);
-    friend std::istream& operator>>(std::istream& is, CampaignLevel& cl)
-    {
-        return cl << is;
-    }
+    friend std::istream& operator>>(std::istream& is, CampaignLevel& cl) { return cl << is; }
 };
 
 extern std::vector<CampaignLevel> campaignlevels;

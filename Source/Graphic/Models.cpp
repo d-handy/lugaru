@@ -52,8 +52,15 @@ int Model::LineCheck(XYZ* p1, XYZ* p2, XYZ* p, XYZ* move, float* rotate)
     firstintersecting = -1;
 
     for (unsigned int j = 0; j < Triangles.size(); j++) {
-        intersecting = LineFacetd(p1, p2, &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]], &Triangles[j].facenormal, &point);
-        distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) + (point.z - p1->z) * (point.z - p1->z);
+        intersecting = LineFacetd(p1,
+                                  p2,
+                                  &vertex[Triangles[j].vertex[0]],
+                                  &vertex[Triangles[j].vertex[1]],
+                                  &vertex[Triangles[j].vertex[2]],
+                                  &Triangles[j].facenormal,
+                                  &point);
+        distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) +
+                   (point.z - p1->z) * (point.z - p1->z);
         if ((distance < olddistance || firstintersecting == -1) && intersecting) {
             olddistance = distance;
             firstintersecting = j;
@@ -91,8 +98,15 @@ int Model::LineCheckPossible(XYZ* p1, XYZ* p2, XYZ* p, XYZ* move, float* rotate)
 
     for (unsigned int j = 0; j < possible.size(); j++) {
         if (possible[j] < Triangles.size()) {
-            intersecting = LineFacetd(p1, p2, &vertex[Triangles[possible[j]].vertex[0]], &vertex[Triangles[possible[j]].vertex[1]], &vertex[Triangles[possible[j]].vertex[2]], &Triangles[possible[j]].facenormal, &point);
-            distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) + (point.z - p1->z) * (point.z - p1->z);
+            intersecting = LineFacetd(p1,
+                                      p2,
+                                      &vertex[Triangles[possible[j]].vertex[0]],
+                                      &vertex[Triangles[possible[j]].vertex[1]],
+                                      &vertex[Triangles[possible[j]].vertex[2]],
+                                      &Triangles[possible[j]].facenormal,
+                                      &point);
+            distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) +
+                       (point.z - p1->z) * (point.z - p1->z);
             if ((distance < olddistance || firstintersecting == -1) && intersecting) {
                 olddistance = distance;
                 firstintersecting = possible[j];
@@ -131,8 +145,15 @@ int Model::LineCheckSlidePossible(XYZ* p1, XYZ* p2, XYZ* move, float* rotate)
 
     for (unsigned int j = 0; j < possible.size(); j++) {
         if (possible[j] < Triangles.size()) {
-            intersecting = LineFacetd(p1, p2, &vertex[Triangles[possible[j]].vertex[0]], &vertex[Triangles[possible[j]].vertex[1]], &vertex[Triangles[possible[j]].vertex[2]], &Triangles[possible[j]].facenormal, &point);
-            distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) + (point.z - p1->z) * (point.z - p1->z);
+            intersecting = LineFacetd(p1,
+                                      p2,
+                                      &vertex[Triangles[possible[j]].vertex[0]],
+                                      &vertex[Triangles[possible[j]].vertex[1]],
+                                      &vertex[Triangles[possible[j]].vertex[2]],
+                                      &Triangles[possible[j]].facenormal,
+                                      &point);
+            distance = (point.x - p1->x) * (point.x - p1->x) + (point.y - p1->y) * (point.y - p1->y) +
+                       (point.z - p1->z) * (point.z - p1->z);
             if ((distance < olddistance || firstintersecting == -1) && intersecting) {
                 olddistance = distance;
                 firstintersecting = possible[j];
@@ -141,7 +162,12 @@ int Model::LineCheckSlidePossible(XYZ* p1, XYZ* p2, XYZ* move, float* rotate)
     }
 
     if (firstintersecting > 0) {
-        distance = abs((Triangles[firstintersecting].facenormal.x * p2->x) + (Triangles[firstintersecting].facenormal.y * p2->y) + (Triangles[firstintersecting].facenormal.z * p2->z) - ((Triangles[firstintersecting].facenormal.x * vertex[Triangles[firstintersecting].vertex[0]].x) + (Triangles[firstintersecting].facenormal.y * vertex[Triangles[firstintersecting].vertex[0]].y) + (Triangles[firstintersecting].facenormal.z * vertex[Triangles[firstintersecting].vertex[0]].z)));
+        distance = abs(
+            (Triangles[firstintersecting].facenormal.x * p2->x) + (Triangles[firstintersecting].facenormal.y * p2->y) +
+            (Triangles[firstintersecting].facenormal.z * p2->z) -
+            ((Triangles[firstintersecting].facenormal.x * vertex[Triangles[firstintersecting].vertex[0]].x) +
+             (Triangles[firstintersecting].facenormal.y * vertex[Triangles[firstintersecting].vertex[0]].y) +
+             (Triangles[firstintersecting].facenormal.z * vertex[Triangles[firstintersecting].vertex[0]].z)));
         *p2 -= Triangles[firstintersecting].facenormal * distance;
     }
 
@@ -176,20 +202,31 @@ int Model::SphereCheck(XYZ* p1, float radius, XYZ* p, XYZ* move, float* rotate)
     for (i = 0; i < 4; i++) {
         for (unsigned int j = 0; j < Triangles.size(); j++) {
             intersecting = 0;
-            distance = abs((Triangles[j].facenormal.x * p1->x) + (Triangles[j].facenormal.y * p1->y) + (Triangles[j].facenormal.z * p1->z) - ((Triangles[j].facenormal.x * vertex[Triangles[j].vertex[0]].x) + (Triangles[j].facenormal.y * vertex[Triangles[j].vertex[0]].y) + (Triangles[j].facenormal.z * vertex[Triangles[j].vertex[0]].z)));
+            distance = abs((Triangles[j].facenormal.x * p1->x) + (Triangles[j].facenormal.y * p1->y) +
+                           (Triangles[j].facenormal.z * p1->z) -
+                           ((Triangles[j].facenormal.x * vertex[Triangles[j].vertex[0]].x) +
+                            (Triangles[j].facenormal.y * vertex[Triangles[j].vertex[0]].y) +
+                            (Triangles[j].facenormal.z * vertex[Triangles[j].vertex[0]].z)));
             if (distance < radius) {
                 point = *p1 - Triangles[j].facenormal * distance;
-                if (PointInTriangle(&point, Triangles[j].facenormal, &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]])) {
+                if (PointInTriangle(&point,
+                                    Triangles[j].facenormal,
+                                    &vertex[Triangles[j].vertex[0]],
+                                    &vertex[Triangles[j].vertex[1]],
+                                    &vertex[Triangles[j].vertex[2]])) {
                     intersecting = 1;
                 }
                 if (!intersecting) {
-                    intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], p1, &radius);
+                    intersecting = sphere_line_intersection(
+                        &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], p1, &radius);
                 }
                 if (!intersecting) {
-                    intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]], p1, &radius);
+                    intersecting = sphere_line_intersection(
+                        &vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]], p1, &radius);
                 }
                 if (!intersecting) {
-                    intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[2]], p1, &radius);
+                    intersecting = sphere_line_intersection(
+                        &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[2]], p1, &radius);
                 }
                 if (intersecting) {
                     *p1 += Triangles[j].facenormal * (distance - radius);
@@ -239,20 +276,31 @@ int Model::SphereCheckPossible(XYZ* p1, float radius, XYZ* move, float* rotate)
 
     for (unsigned int j = 0; j < Triangles.size(); j++) {
         intersecting = 0;
-        distance = abs((Triangles[j].facenormal.x * p1->x) + (Triangles[j].facenormal.y * p1->y) + (Triangles[j].facenormal.z * p1->z) - ((Triangles[j].facenormal.x * vertex[Triangles[j].vertex[0]].x) + (Triangles[j].facenormal.y * vertex[Triangles[j].vertex[0]].y) + (Triangles[j].facenormal.z * vertex[Triangles[j].vertex[0]].z)));
+        distance = abs((Triangles[j].facenormal.x * p1->x) + (Triangles[j].facenormal.y * p1->y) +
+                       (Triangles[j].facenormal.z * p1->z) -
+                       ((Triangles[j].facenormal.x * vertex[Triangles[j].vertex[0]].x) +
+                        (Triangles[j].facenormal.y * vertex[Triangles[j].vertex[0]].y) +
+                        (Triangles[j].facenormal.z * vertex[Triangles[j].vertex[0]].z)));
         if (distance < radius) {
             point = *p1 - Triangles[j].facenormal * distance;
-            if (PointInTriangle(&point, Triangles[j].facenormal, &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]])) {
+            if (PointInTriangle(&point,
+                                Triangles[j].facenormal,
+                                &vertex[Triangles[j].vertex[0]],
+                                &vertex[Triangles[j].vertex[1]],
+                                &vertex[Triangles[j].vertex[2]])) {
                 intersecting = 1;
             }
             if (!intersecting) {
-                intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], p1, &radius);
+                intersecting = sphere_line_intersection(
+                    &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[1]], p1, &radius);
             }
             if (!intersecting) {
-                intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]], p1, &radius);
+                intersecting = sphere_line_intersection(
+                    &vertex[Triangles[j].vertex[1]], &vertex[Triangles[j].vertex[2]], p1, &radius);
             }
             if (!intersecting) {
-                intersecting = sphere_line_intersection(&vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[2]], p1, &radius);
+                intersecting = sphere_line_intersection(
+                    &vertex[Triangles[j].vertex[0]], &vertex[Triangles[j].vertex[2]], p1, &radius);
             }
             if (intersecting) {
                 possible.push_back(j);
@@ -814,7 +862,9 @@ void Model::CalculateNormals(bool facenormalise)
     }
 
     for (unsigned int i = 0; i < Triangles.size(); i++) {
-        CrossProduct(vertex[Triangles[i].vertex[1]] - vertex[Triangles[i].vertex[0]], vertex[Triangles[i].vertex[2]] - vertex[Triangles[i].vertex[0]], &Triangles[i].facenormal);
+        CrossProduct(vertex[Triangles[i].vertex[1]] - vertex[Triangles[i].vertex[0]],
+                     vertex[Triangles[i].vertex[2]] - vertex[Triangles[i].vertex[0]],
+                     &Triangles[i].facenormal);
 
         normals[Triangles[i].vertex[0]].x += Triangles[i].facenormal.x;
         normals[Triangles[i].vertex[0]].y += Triangles[i].facenormal.y;
@@ -845,33 +895,48 @@ void Model::drawimmediate()
     for (unsigned int i = 0; i < Triangles.size(); i++) {
         glTexCoord2f(Triangles[i].gx[0], Triangles[i].gy[0]);
         if (color) {
-            glColor3f(normals[Triangles[i].vertex[0]].x, normals[Triangles[i].vertex[0]].y, normals[Triangles[i].vertex[0]].z);
+            glColor3f(normals[Triangles[i].vertex[0]].x,
+                      normals[Triangles[i].vertex[0]].y,
+                      normals[Triangles[i].vertex[0]].z);
         } else if (flat) {
             glNormal3f(Triangles[i].facenormal.x, Triangles[i].facenormal.y, Triangles[i].facenormal.y);
         } else {
-            glNormal3f(normals[Triangles[i].vertex[0]].x, normals[Triangles[i].vertex[0]].y, normals[Triangles[i].vertex[0]].z);
+            glNormal3f(normals[Triangles[i].vertex[0]].x,
+                       normals[Triangles[i].vertex[0]].y,
+                       normals[Triangles[i].vertex[0]].z);
         }
-        glVertex3f(vertex[Triangles[i].vertex[0]].x, vertex[Triangles[i].vertex[0]].y, vertex[Triangles[i].vertex[0]].z);
+        glVertex3f(
+            vertex[Triangles[i].vertex[0]].x, vertex[Triangles[i].vertex[0]].y, vertex[Triangles[i].vertex[0]].z);
 
         glTexCoord2f(Triangles[i].gx[1], Triangles[i].gy[1]);
         if (color) {
-            glColor3f(normals[Triangles[i].vertex[1]].x, normals[Triangles[i].vertex[1]].y, normals[Triangles[i].vertex[1]].z);
+            glColor3f(normals[Triangles[i].vertex[1]].x,
+                      normals[Triangles[i].vertex[1]].y,
+                      normals[Triangles[i].vertex[1]].z);
         } else if (flat) {
             glNormal3f(Triangles[i].facenormal.x, Triangles[i].facenormal.y, Triangles[i].facenormal.y);
         } else {
-            glNormal3f(normals[Triangles[i].vertex[1]].x, normals[Triangles[i].vertex[1]].y, normals[Triangles[i].vertex[1]].z);
+            glNormal3f(normals[Triangles[i].vertex[1]].x,
+                       normals[Triangles[i].vertex[1]].y,
+                       normals[Triangles[i].vertex[1]].z);
         }
-        glVertex3f(vertex[Triangles[i].vertex[1]].x, vertex[Triangles[i].vertex[1]].y, vertex[Triangles[i].vertex[1]].z);
+        glVertex3f(
+            vertex[Triangles[i].vertex[1]].x, vertex[Triangles[i].vertex[1]].y, vertex[Triangles[i].vertex[1]].z);
 
         glTexCoord2f(Triangles[i].gx[2], Triangles[i].gy[2]);
         if (color) {
-            glColor3f(normals[Triangles[i].vertex[2]].x, normals[Triangles[i].vertex[2]].y, normals[Triangles[i].vertex[2]].z);
+            glColor3f(normals[Triangles[i].vertex[2]].x,
+                      normals[Triangles[i].vertex[2]].y,
+                      normals[Triangles[i].vertex[2]].z);
         } else if (flat) {
             glNormal3f(Triangles[i].facenormal.x, Triangles[i].facenormal.y, Triangles[i].facenormal.y);
         } else {
-            glNormal3f(normals[Triangles[i].vertex[2]].x, normals[Triangles[i].vertex[2]].y, normals[Triangles[i].vertex[2]].z);
+            glNormal3f(normals[Triangles[i].vertex[2]].x,
+                       normals[Triangles[i].vertex[2]].y,
+                       normals[Triangles[i].vertex[2]].z);
         }
-        glVertex3f(vertex[Triangles[i].vertex[2]].x, vertex[Triangles[i].vertex[2]].y, vertex[Triangles[i].vertex[2]].z);
+        glVertex3f(
+            vertex[Triangles[i].vertex[2]].x, vertex[Triangles[i].vertex[2]].y, vertex[Triangles[i].vertex[2]].z);
     }
     glEnd();
 }
@@ -993,7 +1058,8 @@ void Model::drawdecals(Texture shadowtexture, Texture bloodtexture, Texture bloo
                     glColor4f(1, 1, 1, decals[i].opacity * (60 - decals[i].alivetime) / 2);
                 }
             }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast || decals[i].type == blooddecalslow)) {
+            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
+                 decals[i].type == blooddecalslow)) {
                 glColor4f(1, 1, 1, decals[i].opacity);
                 if (decals[i].alivetime < 4) {
                     glColor4f(1, 1, 1, decals[i].opacity * decals[i].alivetime * .25);
@@ -1027,7 +1093,9 @@ void Model::drawdecals(Texture shadowtexture, Texture bloodtexture, Texture bloo
             if (decals[i].type == shadowdecal) {
                 DeleteDecal(i);
             }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast || decals[i].type == blooddecalslow) && decals[i].alivetime >= 60) {
+            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
+                 decals[i].type == blooddecalslow) &&
+                decals[i].alivetime >= 60) {
                 DeleteDecal(i);
             }
         }
@@ -1057,18 +1125,31 @@ void Model::MakeDecal(decal_type atype, XYZ* where, float* size, float* opacity,
         static float distance;
 
         if (*opacity > 0) {
-            if (distsq(where, &boundingspherecenter) < (boundingsphereradius + *size) * (boundingsphereradius + *size)) {
+            if (distsq(where, &boundingspherecenter) <
+                (boundingsphereradius + *size) * (boundingsphereradius + *size)) {
                 for (unsigned int i = 0; i < Triangles.size(); i++) {
-                    if (Triangles[i].facenormal.y < -.1 && (vertex[Triangles[i].vertex[0]].y < where->y || vertex[Triangles[i].vertex[1]].y < where->y || vertex[Triangles[i].vertex[2]].y < where->y)) {
-                        distance = abs(((Triangles[i].facenormal.x * where->x) + (Triangles[i].facenormal.y * where->y) + (Triangles[i].facenormal.z * where->z) - ((Triangles[i].facenormal.x * vertex[Triangles[i].vertex[0]].x) + (Triangles[i].facenormal.y * vertex[Triangles[i].vertex[0]].y) + (Triangles[i].facenormal.z * vertex[Triangles[i].vertex[0]].z))) / Triangles[i].facenormal.y);
+                    if (Triangles[i].facenormal.y < -.1 &&
+                        (vertex[Triangles[i].vertex[0]].y < where->y || vertex[Triangles[i].vertex[1]].y < where->y ||
+                         vertex[Triangles[i].vertex[2]].y < where->y)) {
+                        distance =
+                            abs(((Triangles[i].facenormal.x * where->x) + (Triangles[i].facenormal.y * where->y) +
+                                 (Triangles[i].facenormal.z * where->z) -
+                                 ((Triangles[i].facenormal.x * vertex[Triangles[i].vertex[0]].x) +
+                                  (Triangles[i].facenormal.y * vertex[Triangles[i].vertex[0]].y) +
+                                  (Triangles[i].facenormal.z * vertex[Triangles[i].vertex[0]].z))) /
+                                Triangles[i].facenormal.y);
 
                         if ((*opacity - distance / 10) > 0) {
                             Decal decal(*where, atype, *opacity - distance / 10, *rotation, *size, *this, i, 0);
 
-                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 && decal.texcoords[2][0] < 0)) {
-                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 && decal.texcoords[2][1] < 0)) {
-                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 && decal.texcoords[2][0] > 1)) {
-                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 && decal.texcoords[2][1] > 1)) {
+                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 &&
+                                  decal.texcoords[2][0] < 0)) {
+                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 &&
+                                      decal.texcoords[2][1] < 0)) {
+                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 &&
+                                          decal.texcoords[2][0] > 1)) {
+                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 &&
+                                              decal.texcoords[2][1] > 1)) {
                                             if (decal.rotation) {
                                                 for (int j = 0; j < 3; j++) {
                                                     rot.y = 0;
@@ -1107,15 +1188,24 @@ void Model::MakeDecal(decal_type atype, XYZ where, float size, float opacity, fl
         if (opacity > 0) {
             if (distsq(&where, &boundingspherecenter) < (boundingsphereradius + size) * (boundingsphereradius + size)) {
                 for (unsigned int i = 0; i < Triangles.size(); i++) {
-                    distance = abs(((Triangles[i].facenormal.x * where.x) + (Triangles[i].facenormal.y * where.y) + (Triangles[i].facenormal.z * where.z) - ((Triangles[i].facenormal.x * vertex[Triangles[i].vertex[0]].x) + (Triangles[i].facenormal.y * vertex[Triangles[i].vertex[0]].y) + (Triangles[i].facenormal.z * vertex[Triangles[i].vertex[0]].z))));
-                    if (distance < .02 && abs(Triangles[i].facenormal.y) > abs(Triangles[i].facenormal.x) && abs(Triangles[i].facenormal.y) > abs(Triangles[i].facenormal.z)) {
+                    distance = abs(((Triangles[i].facenormal.x * where.x) + (Triangles[i].facenormal.y * where.y) +
+                                    (Triangles[i].facenormal.z * where.z) -
+                                    ((Triangles[i].facenormal.x * vertex[Triangles[i].vertex[0]].x) +
+                                     (Triangles[i].facenormal.y * vertex[Triangles[i].vertex[0]].y) +
+                                     (Triangles[i].facenormal.z * vertex[Triangles[i].vertex[0]].z))));
+                    if (distance < .02 && abs(Triangles[i].facenormal.y) > abs(Triangles[i].facenormal.x) &&
+                        abs(Triangles[i].facenormal.y) > abs(Triangles[i].facenormal.z)) {
                         if ((opacity - distance / 10) > 0) {
                             Decal decal(where, atype, opacity - distance / 10, rotation, size, *this, i, 0);
 
-                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 && decal.texcoords[2][0] < 0)) {
-                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 && decal.texcoords[2][1] < 0)) {
-                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 && decal.texcoords[2][0] > 1)) {
-                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 && decal.texcoords[2][1] > 1)) {
+                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 &&
+                                  decal.texcoords[2][0] < 0)) {
+                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 &&
+                                      decal.texcoords[2][1] < 0)) {
+                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 &&
+                                          decal.texcoords[2][0] > 1)) {
+                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 &&
+                                              decal.texcoords[2][1] > 1)) {
                                             if (decal.rotation) {
                                                 for (int j = 0; j < 3; j++) {
                                                     rot.y = 0;
@@ -1134,14 +1224,19 @@ void Model::MakeDecal(decal_type atype, XYZ where, float size, float opacity, fl
                                 }
                             }
                         }
-                    } else if (distance < .02 && abs(Triangles[i].facenormal.x) > abs(Triangles[i].facenormal.y) && abs(Triangles[i].facenormal.x) > abs(Triangles[i].facenormal.z)) {
+                    } else if (distance < .02 && abs(Triangles[i].facenormal.x) > abs(Triangles[i].facenormal.y) &&
+                               abs(Triangles[i].facenormal.x) > abs(Triangles[i].facenormal.z)) {
                         if ((opacity - distance / 10) > 0) {
                             Decal decal(where, atype, opacity - distance / 10, rotation, size, *this, i, 1);
 
-                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 && decal.texcoords[2][0] < 0)) {
-                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 && decal.texcoords[2][1] < 0)) {
-                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 && decal.texcoords[2][0] > 1)) {
-                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 && decal.texcoords[2][1] > 1)) {
+                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 &&
+                                  decal.texcoords[2][0] < 0)) {
+                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 &&
+                                      decal.texcoords[2][1] < 0)) {
+                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 &&
+                                          decal.texcoords[2][0] > 1)) {
+                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 &&
+                                              decal.texcoords[2][1] > 1)) {
                                             if (decal.rotation) {
                                                 for (int j = 0; j < 3; j++) {
                                                     rot.y = 0;
@@ -1160,14 +1255,19 @@ void Model::MakeDecal(decal_type atype, XYZ where, float size, float opacity, fl
                                 }
                             }
                         }
-                    } else if (distance < .02 && abs(Triangles[i].facenormal.z) > abs(Triangles[i].facenormal.y) && abs(Triangles[i].facenormal.z) > abs(Triangles[i].facenormal.x)) {
+                    } else if (distance < .02 && abs(Triangles[i].facenormal.z) > abs(Triangles[i].facenormal.y) &&
+                               abs(Triangles[i].facenormal.z) > abs(Triangles[i].facenormal.x)) {
                         if ((opacity - distance / 10) > 0) {
                             Decal decal(where, atype, opacity - distance / 10, rotation, size, *this, i, 2);
 
-                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 && decal.texcoords[2][0] < 0)) {
-                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 && decal.texcoords[2][1] < 0)) {
-                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 && decal.texcoords[2][0] > 1)) {
-                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 && decal.texcoords[2][1] > 1)) {
+                            if (!(decal.texcoords[0][0] < 0 && decal.texcoords[1][0] < 0 &&
+                                  decal.texcoords[2][0] < 0)) {
+                                if (!(decal.texcoords[0][1] < 0 && decal.texcoords[1][1] < 0 &&
+                                      decal.texcoords[2][1] < 0)) {
+                                    if (!(decal.texcoords[0][0] > 1 && decal.texcoords[1][0] > 1 &&
+                                          decal.texcoords[2][0] > 1)) {
+                                        if (!(decal.texcoords[0][1] > 1 && decal.texcoords[1][1] > 1 &&
+                                              decal.texcoords[2][1] > 1)) {
                                             if (decal.rotation) {
                                                 for (int j = 0; j < 3; j++) {
                                                     rot.y = 0;

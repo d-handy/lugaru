@@ -65,26 +65,11 @@ public:
 
     // getter and setters
     int getDifficulty();
-    void setDifficulty(int i)
-    {
-        difficulty = i;
-    };
-    const std::string& getName()
-    {
-        return name;
-    };
-    int getCampaignScore()
-    {
-        return campaignProgress[currentCampaign].score;
-    };
-    int getCampaignChoicesMade()
-    {
-        return campaignProgress[currentCampaign].choices.size();
-    };
-    int getCampaignChoice(int i)
-    {
-        return campaignProgress[currentCampaign].choices[i];
-    };
+    void setDifficulty(int i) { difficulty = i; };
+    const std::string& getName() { return name; };
+    int getCampaignScore() { return campaignProgress[currentCampaign].score; };
+    int getCampaignChoicesMade() { return campaignProgress[currentCampaign].choices.size(); };
+    int getCampaignChoice(int i) { return campaignProgress[currentCampaign].choices[i]; };
     void setCampaignScore(int s)
     {
         campaignProgress[currentCampaign].score = s;
@@ -95,42 +80,22 @@ public:
     void setCampaignFinalTime(float t)
     {
         campaignProgress[currentCampaign].time = t;
-        if ((t < campaignProgress[currentCampaign].fasttime) || ((campaignProgress[currentCampaign].fasttime == 0) && (t != 0))) {
+        if ((t < campaignProgress[currentCampaign].fasttime) ||
+            ((campaignProgress[currentCampaign].fasttime == 0) && (t != 0))) {
             campaignProgress[currentCampaign].fasttime = t;
         }
     };
-    float getCampaignFasttime()
-    {
-        return campaignProgress[currentCampaign].fasttime;
-    };
-    void resetFasttime()
-    {
-        campaignProgress[currentCampaign].fasttime = 0;
-    };
-    int getCampaignHighScore()
-    {
-        return campaignProgress[currentCampaign].highscore;
-    };
-    int getHighScore(int i)
-    {
-        return highscore[i];
-    };
-    float getFastTime(int i)
-    {
-        return fasttime[i];
-    };
-    int getProgress()
-    {
-        return progress;
-    };
-    std::string getCurrentCampaign()
-    {
-        return currentCampaign;
-    };
+    float getCampaignFasttime() { return campaignProgress[currentCampaign].fasttime; };
+    void resetFasttime() { campaignProgress[currentCampaign].fasttime = 0; };
+    int getCampaignHighScore() { return campaignProgress[currentCampaign].highscore; };
+    int getHighScore(int i) { return highscore[i]; };
+    float getFastTime(int i) { return fasttime[i]; };
+    int getProgress() { return progress; };
+    std::string getCurrentCampaign() { return currentCampaign; };
     void setCurrentCampaign(const std::string& name);
 
 private:
-    //statics
+    // statics
     static std::vector<Account> accounts;
     static int i_active;
 

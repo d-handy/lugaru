@@ -84,7 +84,19 @@ public:
     void FindRotationJoint(int which);
     void FindRotationJointSameTwist(int which);
     void FindRotationMuscle(int which, int animation);
-    void Load(const std::string& fileName, const std::string& lowfileName, const std::string& clothesfileName, const std::string& modelfileName, const std::string& model2fileName, const std::string& model3fileName, const std::string& model4fileName, const std::string& model5fileNamee, const std::string& model6fileName, const std::string& model7fileName, const std::string& modellowfileName, const std::string& modelclothesfileName, bool aclothes);
+    void Load(const std::string& fileName,
+              const std::string& lowfileName,
+              const std::string& clothesfileName,
+              const std::string& modelfileName,
+              const std::string& model2fileName,
+              const std::string& model3fileName,
+              const std::string& model4fileName,
+              const std::string& model5fileNamee,
+              const std::string& model6fileName,
+              const std::string& model7fileName,
+              const std::string& modellowfileName,
+              const std::string& modelclothesfileName,
+              bool aclothes);
 
     Skeleton();
 

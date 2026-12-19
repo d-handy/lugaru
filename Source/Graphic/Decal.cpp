@@ -33,7 +33,16 @@ Decal::Decal()
 {
 }
 
-Decal::Decal(XYZ _position, decal_type _type, float _opacity, float _rotation, float _brightness, int whichx, int whichy, float size, const Terrain& terrain, bool first)
+Decal::Decal(XYZ _position,
+             decal_type _type,
+             float _opacity,
+             float _rotation,
+             float _brightness,
+             int whichx,
+             int whichy,
+             float size,
+             const Terrain& terrain,
+             bool first)
     : position(_position)
     , type(_type)
     , opacity(_opacity)
@@ -94,7 +103,14 @@ Decal::Decal(XYZ _position, decal_type _type, float _opacity, float _rotation, f
     }
 }
 
-Decal::Decal(XYZ _position, decal_type _type, float _opacity, float _rotation, float size, const Model& model, int i, int which)
+Decal::Decal(XYZ _position,
+             decal_type _type,
+             float _opacity,
+             float _rotation,
+             float size,
+             const Model& model,
+             int i,
+             int which)
     : position(_position)
     , type(_type)
     , opacity(_opacity)

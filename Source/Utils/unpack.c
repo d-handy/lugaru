@@ -23,50 +23,51 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <stdlib.h>
 
-struct BinIOUnpackContext {
-    const uint8_t *data;
-    va_list        args;
+struct BinIOUnpackContext
+{
+    const uint8_t* data;
+    va_list args;
 };
 
-static void BinIOUnpack(void *context, int type, int byte_order, int count)
+static void BinIOUnpack(void* context, int type, int byte_order, int count)
 {
-    struct BinIOUnpackContext *ctx = (struct BinIOUnpackContext*)context;
+    struct BinIOUnpackContext* ctx = (struct BinIOUnpackContext*)context;
     if (count == -1) {
         count = 1;
     }
 
     switch (type) {
-    case BinIO_TYPE_IGNORE_BYTE:
-        ctx->data += 1 * count;
-        break;
-    case BinIO_TYPE_BYTE:
-        BinIOConvert1(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 1 * count;
-        break;
-    case BinIO_TYPE_INT16:
-        BinIOConvert2(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 2 * count;
-        break;
-    case BinIO_TYPE_INT32:
-        BinIOConvert4(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 4 * count;
-        break;
-    case BinIO_TYPE_INT64:
-        BinIOConvert8(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 8 * count;
-        break;
-    case BinIO_TYPE_FLOAT32:
-        BinIOConvert4(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 4 * count;
-        break;
-    case BinIO_TYPE_FLOAT64:
-        BinIOConvert8(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t *), count);
-        ctx->data += 8 * count;
-        break;
+        case BinIO_TYPE_IGNORE_BYTE:
+            ctx->data += 1 * count;
+            break;
+        case BinIO_TYPE_BYTE:
+            BinIOConvert1(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 1 * count;
+            break;
+        case BinIO_TYPE_INT16:
+            BinIOConvert2(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 2 * count;
+            break;
+        case BinIO_TYPE_INT32:
+            BinIOConvert4(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 4 * count;
+            break;
+        case BinIO_TYPE_INT64:
+            BinIOConvert8(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 8 * count;
+            break;
+        case BinIO_TYPE_FLOAT32:
+            BinIOConvert4(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 4 * count;
+            break;
+        case BinIO_TYPE_FLOAT64:
+            BinIOConvert8(byte_order, BinIO_HOST_BYTE_ORDER, ctx->data, va_arg(ctx->args, uint8_t*), count);
+            ctx->data += 8 * count;
+            break;
     }
 }
 
-void unpackf(const char *format, ...)
+void unpackf(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
@@ -74,7 +75,7 @@ void unpackf(const char *format, ...)
     va_end(args);
 }
 
-void sunpackf(const void *buffer, const char *format, ...)
+void sunpackf(const void* buffer, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
@@ -82,7 +83,7 @@ void sunpackf(const void *buffer, const char *format, ...)
     va_end(args);
 }
 
-void funpackf(FILE *file, const char *format, ...)
+void funpackf(FILE* file, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
@@ -90,7 +91,7 @@ void funpackf(FILE *file, const char *format, ...)
     va_end(args);
 }
 
-void vsunpackf(const void *buffer, const char *format, va_list args)
+void vsunpackf(const void* buffer, const char* format, va_list args)
 {
     struct BinIOFormatCursor cursor;
     struct BinIOUnpackContext context;
@@ -100,12 +101,13 @@ void vsunpackf(const void *buffer, const char *format, va_list args)
     context.data = (const unsigned char*)buffer;
     va_copy(context.args, args);
 
-    while (BinIONextChar(&context, &cursor, BinIOUnpack)) {}
+    while (BinIONextChar(&context, &cursor, BinIOUnpack)) {
+    }
 
     va_end(context.args);
 }
 
-void vfunpackf(FILE *file, const char *format, va_list args)
+void vfunpackf(FILE* file, const char* format, va_list args)
 {
     size_t n_bytes = BinIOFormatByteCount(format);
     /* Zeroed, so that a short read unpacks zeros instead of indeterminate bytes */

@@ -27,8 +27,8 @@ std::vector<Animation> Animation::animations;
 
 void Animation::loadAll()
 {
-#define DECLARE_ANIM(id, file, height, attack, ...) \
-    if (id < loadable_anim_end)                     \
+#define DECLARE_ANIM(id, file, height, attack, ...)                                                                    \
+    if (id < loadable_anim_end)                                                                                        \
         animations.emplace_back(file, height, attack);
 #include "Animation.def"
 #undef DECLARE_ANIM
