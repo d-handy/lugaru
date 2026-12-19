@@ -39,6 +39,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 - Test coverage: the `coverage` preset and the CMake option
   `LUGARU_COVERAGE` instrument the code for gcov, and CI attaches a gcovr
   report to every run (#48).
+- The window opens on the display with the most pixels instead of always
+  on the first one; `--display N` chooses the display, counted from 1 (#68).
 
 ### Changed
 

@@ -237,10 +237,11 @@ enum optionIndex
     OPENALINFO,
     SHOWRESOLUTIONS,
     DEVTOOLS,
-    CMD
+    CMD,
+    DISPLAY
 };
 /* Number of options + 1 */
-const int commandLineOptionsNumber = 11;
+const int commandLineOptionsNumber = 12;
 
 extern const option::Descriptor usage[];
 
