@@ -33,6 +33,8 @@ make sure no new compiler warnings appear.
 
 - Reference the issue in the description (`Closes #<nr>`).
 - The CI build must pass; `master` is protected and only accepts
-  pull requests with a green build.
+  pull requests with a green build. CI builds the presets `ci-gcc` and
+  `ci-clang`, in which warnings are errors; run them locally with
+  `cmake --preset ci-gcc && cmake --build --preset ci-gcc`.
 - Pull requests are squash-merged, so the commit messages become the
   documentation in the history.
