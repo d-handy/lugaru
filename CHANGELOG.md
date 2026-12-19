@@ -30,6 +30,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 - `.editorconfig` with the whitespace and indentation rules of the project,
   and a pull request template with a checklist (#44).
 - `.git-blame-ignore-revs` lets `git blame` skip the formatting commit (#45).
+- `.clang-tidy` with the bugprone, modernize and performance checks; CI
+  checks the lines a pull request changes (#46).
 
 ### Changed
 

@@ -53,6 +53,18 @@ the change before them. GitHub uses the file directly; locally, enable it once:
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
 
+## Static analysis
+
+CI runs clang-tidy with the checks in [.clang-tidy](.clang-tidy) on the
+lines a pull request changes; every finding there fails the build. The
+existing code has many findings, which are cleaned up in their own issues.
+Check your branch before opening a pull request:
+
+```
+cmake --preset ci-clang
+git diff -U0 master -- Source | clang-tidy-diff-21.py -p1 -path build/ci-clang -quiet
+```
+
 ## Pull requests
 
 - Reference the issue in the description (`Closes #<nr>`).
