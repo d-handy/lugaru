@@ -34,6 +34,9 @@ by the OSS Lugaru project up to its version 1.2 are in
   `1.3-dev`, the macOS bundle `0.2.0` instead of `1.2` (#38).
 - Compiler warnings are set on the `lugaru` target instead of globally, also
   apply to the C sources, and include `-Wparentheses` again (#40).
+- `Version.hpp` is generated in the build directory instead of `Source/`.
+  Delete a `Source/Version.hpp` left from an earlier build: `main.cpp`
+  would include it before the generated one (#41).
 
 ### Fixed
 
