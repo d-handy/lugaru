@@ -45,7 +45,7 @@ Texture Object::treetextureptr;
 Texture Object::bushtextureptr;
 Texture Object::rocktextureptr;
 
-//Functions
+// Functions
 
 Object::Object()
     : position()
@@ -143,7 +143,8 @@ Object::Object(object_type _type, XYZ _position, float _yaw, float _pitch, float
         friction = .5;
     }
 
-    if (type == boxtype || type == cooltype || type == spiketype || type == weirdtype || type == walltype || type == chimneytype || type == tunneltype || type == platformtype) {
+    if (type == boxtype || type == cooltype || type == spiketype || type == weirdtype || type == walltype ||
+        type == chimneytype || type == tunneltype || type == platformtype) {
         model.ScaleTexCoords(scale * 1.5);
     }
     if (type == rocktype) {
@@ -183,14 +184,28 @@ void Object::handleFire()
                 spawnpoint.z = 0;
                 spawnpoint = DoRotation(spawnpoint, 0, Random() % 360, 0);
                 spawnpoint += position;
-                Sprite::MakeSprite(flamesprite, spawnpoint, spawnpoint * 0, 1, 1, 1, (.6 + (float)abs(Random() % 100) / 200 - .25) * 5 * scale, 1);
+                Sprite::MakeSprite(flamesprite,
+                                   spawnpoint,
+                                   spawnpoint * 0,
+                                   1,
+                                   1,
+                                   1,
+                                   (.6 + (float)abs(Random() % 100) / 200 - .25) * 5 * scale,
+                                   1);
             } else if (type == treeleavestype) {
                 spawnpoint.x = ((float)(Random() % 100)) / 80 * scale;
                 spawnpoint.y = ((float)(Random() % 100) + 80) / 12 * scale;
                 spawnpoint.z = 0;
                 spawnpoint = DoRotation(spawnpoint, 0, Random() % 360, 0);
                 spawnpoint += position;
-                Sprite::MakeSprite(flamesprite, spawnpoint, spawnpoint * 0, 1, 1, 1, (.6 + (float)abs(Random() % 100) / 200 - .25) * 6, 1);
+                Sprite::MakeSprite(flamesprite,
+                                   spawnpoint,
+                                   spawnpoint * 0,
+                                   1,
+                                   1,
+                                   1,
+                                   (.6 + (float)abs(Random() % 100) / 200 - .25) * 6,
+                                   1);
             }
         }
     }
@@ -212,7 +227,8 @@ void Object::doShadows(XYZ lightloc)
                     if (objects[l]->type != treetrunktype) {
                         testpoint = terrainpoint;
                         testpoint2 = terrainpoint + lightloc * 50 * (1 - shadowed);
-                        if (objects[l]->model.LineCheck(&testpoint, &testpoint2, &col, &objects[l]->position, &objects[l]->yaw) != -1) {
+                        if (objects[l]->model.LineCheck(
+                                &testpoint, &testpoint2, &col, &objects[l]->position, &objects[l]->yaw) != -1) {
                             shadowed = 1 - (findDistance(&terrainpoint, &col) / 50);
                         }
                     }
@@ -335,7 +351,9 @@ void Object::draw()
         return;
     }
     moved = DoRotation(model.boundingspherecenter, 0, yaw, 0);
-    if (type == tunneltype || frustum.SphereInFrustum(position.x + moved.x, position.y + moved.y, position.z + moved.z, model.boundingsphereradius)) {
+    if (type == tunneltype ||
+        frustum.SphereInFrustum(
+            position.x + moved.x, position.y + moved.y, position.z + moved.z, model.boundingsphereradius)) {
         distance = distsq(&viewer, &position);
         distance *= 1.2;
         hidden = !(distsqflat(&viewer, &position) > playerdist + 3 || (type != bushtype && type != treeleavestype));
@@ -346,7 +364,9 @@ void Object::draw()
             } else {
                 glTexEnvf(GL_TEXTURE_FILTER_CONTROL_EXT, GL_TEXTURE_LOD_BIAS_EXT, 0);
             }
-            distance = (viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance;
+            distance = (viewdistance * viewdistance -
+                        (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                       viewdistance / viewdistance;
             if (distance > 1) {
                 distance = 1;
             }
@@ -374,29 +394,57 @@ void Object::draw()
                     }
                     if (environment == snowyenvironment) {
                         if (type == treeleavestype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                         if (type == treetrunktype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * .5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                         if (type == bushtype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                     }
                     if (environment == grassyenvironment) {
                         if (type == treeleavestype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * .5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                         if (type == treetrunktype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * .5 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * .5 * .5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                         if (type == bushtype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                     }
                     if (environment == desertenvironment) {
                         if (type == bushtype) {
-                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                            glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 *
+                                          (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                                      1,
+                                      0,
+                                      0);
                         }
                     }
                     glRotatef(yaw, 0, 1, 0);
@@ -412,14 +460,19 @@ void Object::draw()
                         glEnable(GL_CULL_FACE);
                         glAlphaFunc(GL_GREATER, 0.0001);
                         model.drawdifftex(boxtextureptr);
-                        model.drawdecals(terrain.shadowtexture, terrain.bloodtexture, terrain.bloodtexture2, terrain.breaktexture);
+                        model.drawdecals(
+                            terrain.shadowtexture, terrain.bloodtexture, terrain.bloodtexture2, terrain.breaktexture);
                     }
                     if (type == rocktype) {
                         glEnable(GL_CULL_FACE);
                         glAlphaFunc(GL_GREATER, 0.0001);
-                        glColor4f((1 - shadowed) / 2 + light.ambient[0], (1 - shadowed) / 2 + light.ambient[1], (1 - shadowed) / 2 + light.ambient[2], distance);
+                        glColor4f((1 - shadowed) / 2 + light.ambient[0],
+                                  (1 - shadowed) / 2 + light.ambient[1],
+                                  (1 - shadowed) / 2 + light.ambient[2],
+                                  distance);
                         model.drawdifftex(rocktextureptr);
-                        model.drawdecals(terrain.shadowtexture, terrain.bloodtexture, terrain.bloodtexture2, terrain.breaktexture);
+                        model.drawdecals(
+                            terrain.shadowtexture, terrain.bloodtexture, terrain.bloodtexture2, terrain.breaktexture);
                     }
                     if (type == treeleavestype) {
                         glDisable(GL_CULL_FACE);
@@ -463,7 +516,8 @@ void Object::drawSecondPass()
         return;
     }
     moved = DoRotation(model.boundingspherecenter, 0, yaw, 0);
-    if (frustum.SphereInFrustum(position.x + moved.x, position.y + moved.y, position.z + moved.z, model.boundingsphereradius)) {
+    if (frustum.SphereInFrustum(
+            position.x + moved.x, position.y + moved.y, position.z + moved.z, model.boundingsphereradius)) {
         hidden = distsqflat(&viewer, &position) <= playerdist + 3;
         if (hidden) {
             distance = 1;
@@ -480,24 +534,46 @@ void Object::drawSecondPass()
             }
             if (environment == snowyenvironment) {
                 if (type == treeleavestype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * (sin(windvar * 2 + position.x * .3) + 1) /
+                                  2,
+                              1,
+                              0,
+                              0);
                 }
                 if (type == treetrunktype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                              1,
+                              0,
+                              0);
                 }
                 if (type == bushtype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * 4 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * 4 * (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                              1,
+                              0,
+                              0);
                 }
             }
             if (environment == grassyenvironment) {
                 if (type == treeleavestype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * 1.5 * .5 *
+                                  (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                              1,
+                              0,
+                              0);
                 }
                 if (type == treetrunktype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * .5 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * .5 * .5 *
+                                  (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                              1,
+                              0,
+                              0);
                 }
                 if (type == bushtype) {
-                    glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 * (sin(windvar * 2 + position.x * .3) + 1) / 2, 1, 0, 0);
+                    glRotatef((sin(windvar + position.x * .3) + .5) * 4 * .5 *
+                                  (sin(windvar * 2 + position.x * .3) + 1) / 2,
+                              1,
+                              0,
+                              0);
                 }
             }
             glRotatef(yaw, 0, 1, 0);
@@ -714,7 +790,15 @@ int Object::checkcollide(XYZ startpoint, XYZ endpoint, int what)
     return checkcollide(startpoint, endpoint, what, minx, miny, minz, maxx, maxy, maxz);
 }
 
-int Object::checkcollide(XYZ startpoint, XYZ endpoint, int what, float minx, float miny, float minz, float maxx, float maxy, float maxz)
+int Object::checkcollide(XYZ startpoint,
+                         XYZ endpoint,
+                         int what,
+                         float minx,
+                         float miny,
+                         float minz,
+                         float maxx,
+                         float maxy,
+                         float maxz)
 {
     XYZ colpoint, colviewer, coltarget;
 
@@ -729,12 +813,12 @@ int Object::checkcollide(XYZ startpoint, XYZ endpoint, int what, float minx, flo
             objects[what]->position.y < maxy + objects[what]->model.boundingsphereradius &&
             objects[what]->position.z > minz - objects[what]->model.boundingsphereradius &&
             objects[what]->position.z < maxz + objects[what]->model.boundingsphereradius) {
-            if (objects[what]->type != treeleavestype &&
-                objects[what]->type != bushtype &&
+            if (objects[what]->type != treeleavestype && objects[what]->type != bushtype &&
                 objects[what]->type != firetype) {
                 colviewer = startpoint;
                 coltarget = endpoint;
-                if (objects[what]->model.LineCheck(&colviewer, &coltarget, &colpoint, &objects[what]->position, &objects[what]->yaw) != -1) {
+                if (objects[what]->model.LineCheck(
+                        &colviewer, &coltarget, &colpoint, &objects[what]->position, &objects[what]->yaw) != -1) {
                     return what;
                 }
             }
@@ -745,11 +829,16 @@ int Object::checkcollide(XYZ startpoint, XYZ endpoint, int what, float minx, flo
 }
 
 Object::Object(Json::Value value, float lastscale)
-    : Object(object_type(value[0].asInt()), value[4], value[1].asFloat(), value[2].asFloat(), ((value[0].asInt() == treeleavestype) ? lastscale : value[3].asFloat()))
+    : Object(object_type(value[0].asInt()),
+             value[4],
+             value[1].asFloat(),
+             value[2].asFloat(),
+             ((value[0].asInt() == treeleavestype) ? lastscale : value[3].asFloat()))
 {
 }
 
-Object::operator Json::Value() {
+Object::operator Json::Value()
+{
     Json::Value object;
 
     object[0] = type;

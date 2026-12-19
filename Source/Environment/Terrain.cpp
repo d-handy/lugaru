@@ -40,7 +40,7 @@ extern float blurness;
 extern float targetblurness;
 extern bool skyboxtexture;
 
-//Functions
+// Functions
 
 int Terrain::lineTerrain(XYZ p1, XYZ p2, XYZ* p)
 {
@@ -180,7 +180,9 @@ void Terrain::UpdateTransparency(int whichx, int whichy)
                 if (distance > viewdistsquared) {
                     distance = viewdistsquared;
                 }
-                colors[i][j][3] = (viewdistsquared - (distance - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) / viewdistsquared;
+                colors[i][j][3] =
+                    (viewdistsquared - (distance - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistsquared;
             }
         }
     }
@@ -258,7 +260,9 @@ void Terrain::UpdateTransparencyotherother(int whichx, int whichy)
                 if (distance > viewdistsquared) {
                     distance = viewdistsquared;
                 }
-                colors[i][j][3] = (viewdistsquared - (distance - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) / viewdistsquared;
+                colors[i][j][3] =
+                    (viewdistsquared - (distance - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistsquared;
             }
         }
     }
@@ -314,8 +318,10 @@ void Terrain::UpdateVertexArray(int whichx, int whichy)
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 13] = colors[i][j + stepsize][1];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 14] = colors[i][j + stepsize][2];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 15] = colors[i][j + stepsize][3];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 16] = i * scale * texscale + texoffsetx[i][j + stepsize];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 17] = j * scale * texscale + stepsize * scale * texscale + texoffsety[i][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 16] =
+                i * scale * texscale + texoffsetx[i][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 17] =
+                j * scale * texscale + stepsize * scale * texscale + texoffsety[i][j + stepsize];
 
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 18] = i * scale + stepsize * scale;
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 19] = heightmap[i + stepsize][j] * scale;
@@ -324,8 +330,10 @@ void Terrain::UpdateVertexArray(int whichx, int whichy)
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 22] = colors[i + stepsize][j][1];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 23] = colors[i + stepsize][j][2];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 24] = colors[i + stepsize][j][3];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 25] = i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 26] = j * scale * texscale + texoffsety[i + stepsize][j];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 25] =
+                i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 26] =
+                j * scale * texscale + texoffsety[i + stepsize][j];
 
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 27] = i * scale + stepsize * scale;
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 28] = heightmap[i + stepsize][j] * scale;
@@ -334,8 +342,10 @@ void Terrain::UpdateVertexArray(int whichx, int whichy)
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 31] = colors[i + stepsize][j][1];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 32] = colors[i + stepsize][j][2];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 33] = colors[i + stepsize][j][3];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 34] = i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 35] = j * scale * texscale + texoffsety[i + stepsize][j];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 34] =
+                i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 35] =
+                j * scale * texscale + texoffsety[i + stepsize][j];
 
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 36] = i * scale;
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 37] = heightmap[i][j + stepsize] * scale;
@@ -344,18 +354,23 @@ void Terrain::UpdateVertexArray(int whichx, int whichy)
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 40] = colors[i][j + stepsize][1];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 41] = colors[i][j + stepsize][2];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 42] = colors[i][j + stepsize][3];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 43] = i * scale * texscale + texoffsetx[i][j + stepsize];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 44] = j * scale * texscale + stepsize * scale * texscale + texoffsety[i][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 43] =
+                i * scale * texscale + texoffsetx[i][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 44] =
+                j * scale * texscale + stepsize * scale * texscale + texoffsety[i][j + stepsize];
 
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 45] = i * scale + stepsize * scale;
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 46] = heightmap[i + stepsize][j + stepsize] * scale;
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 46] =
+                heightmap[i + stepsize][j + stepsize] * scale;
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 47] = j * scale + stepsize * scale;
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 48] = colors[i + stepsize][j + stepsize][0];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 49] = colors[i + stepsize][j + stepsize][1];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 50] = colors[i + stepsize][j + stepsize][2];
             vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 51] = colors[i + stepsize][j + stepsize][3];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 52] = i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j + stepsize];
-            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 53] = j * scale * texscale + stepsize * scale * texscale + texoffsety[i + stepsize][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 52] =
+                i * scale * texscale + stepsize * scale * texscale + texoffsetx[i + stepsize][j + stepsize];
+            vArray[(a * 54) + (b * 54 * patch_size / stepsize) + c + 53] =
+                j * scale * texscale + stepsize * scale * texscale + texoffsety[i + stepsize][j + stepsize];
             numtris[whichx][whichy] += 2;
         }
     }
@@ -364,11 +379,15 @@ void Terrain::UpdateVertexArray(int whichx, int whichy)
     minypatch[whichx][whichy] = 10000;
     for (a = 0; a < size / subdivision; a++) {
         for (b = 0; b < size / subdivision; b++) {
-            if (heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale > maxypatch[whichx][whichy]) {
-                maxypatch[whichx][whichy] = heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale;
+            if (heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale >
+                maxypatch[whichx][whichy]) {
+                maxypatch[whichx][whichy] =
+                    heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale;
             }
-            if (heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale < minypatch[whichx][whichy]) {
-                minypatch[whichx][whichy] = heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale;
+            if (heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale <
+                minypatch[whichx][whichy]) {
+                minypatch[whichx][whichy] =
+                    heightmap[(size / subdivision) * whichx + a][(size / subdivision) * whichy + b] * scale;
             }
         }
     }
@@ -417,12 +436,12 @@ bool Terrain::load(const std::string& fileName)
 
     ImageRec texture;
 
-    //Load Image
+    // Load Image
     if (!load_image(Folders::getResourcePath(fileName).c_str(), texture)) {
         return false;
     }
 
-    //Is it valid?
+    // Is it valid?
     if (texture.bpp > 24) {
         int bytesPerPixel = texture.bpp / 8;
 
@@ -534,10 +553,12 @@ bool Terrain::load(const std::string& fileName)
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = allsecond;
                 }
             }
-            if (opacityother[i][j] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+            if (opacityother[i][j] &&
+                textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                 textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
             }
-            if (opacityother[i][j] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+            if (opacityother[i][j] != 1 &&
+                textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                 textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
             }
 
@@ -545,31 +566,39 @@ bool Terrain::load(const std::string& fileName)
             y = j;
             if (i > 0) {
                 i--;
-                if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                if (opacityother[x][y] &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                if (opacityother[x][y] != 1 &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                if (opacityother[i][j] &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                if (opacityother[i][j] != 1 &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
 
                 if (j > 0) {
                     j--;
-                    if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                    if (opacityother[x][y] &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                    if (opacityother[x][y] != 1 &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                    if (opacityother[i][j] &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                    if (opacityother[i][j] != 1 &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
                     j++;
@@ -577,16 +606,20 @@ bool Terrain::load(const std::string& fileName)
 
                 if (j < size - 1) {
                     j++;
-                    if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                    if (opacityother[x][y] &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                    if (opacityother[x][y] != 1 &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                    if (opacityother[i][j] &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                    if (opacityother[i][j] != 1 &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
                     j--;
@@ -596,31 +629,39 @@ bool Terrain::load(const std::string& fileName)
 
             if (i < size - 1) {
                 i++;
-                if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                if (opacityother[x][y] &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                if (opacityother[x][y] != 1 &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                if (opacityother[i][j] &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                if (opacityother[i][j] != 1 &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
 
                 if (j > 0) {
                     j--;
-                    if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                    if (opacityother[x][y] &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                    if (opacityother[x][y] != 1 &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                    if (opacityother[i][j] &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                    if (opacityother[i][j] != 1 &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
                     j++;
@@ -628,16 +669,20 @@ bool Terrain::load(const std::string& fileName)
 
                 if (j < size - 1) {
                     j++;
-                    if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                    if (opacityother[x][y] &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                    if (opacityother[x][y] != 1 &&
+                        textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                         textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                    if (opacityother[i][j] &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
-                    if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                    if (opacityother[i][j] != 1 &&
+                        textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                         textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                     }
                     j--;
@@ -647,16 +692,20 @@ bool Terrain::load(const std::string& fileName)
 
             if (j > 0) {
                 j--;
-                if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                if (opacityother[x][y] &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                if (opacityother[x][y] != 1 &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                if (opacityother[i][j] &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                if (opacityother[i][j] != 1 &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
                 j++;
@@ -664,16 +713,20 @@ bool Terrain::load(const std::string& fileName)
 
             if (j < size - 1) {
                 j++;
-                if (opacityother[x][y] && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
+                if (opacityother[x][y] &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allfirst) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[x][y] != 1 && textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
+                if (opacityother[x][y] != 1 &&
+                    textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] == allsecond) {
                     textureness[(int)(i * subdivision / size)][(int)(j * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
+                if (opacityother[i][j] &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allfirst) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
-                if (opacityother[i][j] != 1 && textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
+                if (opacityother[i][j] != 1 &&
+                    textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] == allsecond) {
                     textureness[(int)(x * subdivision / size)][(int)(y * subdivision / size)] = mixed;
                 }
                 j--;
@@ -776,15 +829,18 @@ void Terrain::drawpatch(int whichx, int whichy, float opacity)
 
     glColor4f(1, 1, 1, 1);
 
-    //Set up vertex array
+    // Set up vertex array
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-    glVertexPointer(3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glColorPointer(4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glTexCoordPointer(2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glVertexPointer(
+        3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glColorPointer(
+        4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glTexCoordPointer(
+        2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
 
-    //Draw
+    // Draw
     glDrawArrays(GL_TRIANGLES, 0, numtris[whichx][whichy] * 3);
 
     glDisableClientState(GL_VERTEX_ARRAY);
@@ -802,15 +858,18 @@ void Terrain::drawpatchother(int whichx, int whichy, float opacity)
 
     glColor4f(1, 1, 1, 1);
 
-    //Set up vertex array
+    // Set up vertex array
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-    glVertexPointer(3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glColorPointer(4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glTexCoordPointer(2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glVertexPointer(
+        3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glColorPointer(
+        4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glTexCoordPointer(
+        2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
 
-    //Draw
+    // Draw
     glDrawArrays(GL_TRIANGLES, 0, numtris[whichx][whichy] * 3);
 
     glDisableClientState(GL_VERTEX_ARRAY);
@@ -829,15 +888,18 @@ void Terrain::drawpatchotherother(int whichx, int whichy)
 
     glColor4f(1, 1, 1, 1);
 
-    //Set up vertex array
+    // Set up vertex array
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-    glVertexPointer(3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glColorPointer(4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
-    glTexCoordPointer(2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glVertexPointer(
+        3, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[0 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glColorPointer(
+        4, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[3 + whichx * patch_elements + whichy * patch_elements * subdivision]);
+    glTexCoordPointer(
+        2, GL_FLOAT, 9 * sizeof(GLfloat), &vArray[7 + whichx * patch_elements + whichy * patch_elements * subdivision]);
 
-    //Draw
+    // Draw
     glDrawArrays(GL_TRIANGLES, 0, numtris[whichx][whichy] * 3);
 
     glDisableClientState(GL_VERTEX_ARRAY);
@@ -915,7 +977,8 @@ float Terrain::getOpacity(float pointx, float pointz)
     tiley = pointz;
 
     height1 = opacityother[tilex][tiley] * (1 - (pointx - tilex)) + opacityother[tilex + 1][tiley] * (pointx - tilex);
-    height2 = opacityother[tilex][tiley + 1] * (1 - (pointx - tilex)) + opacityother[tilex + 1][tiley + 1] * (pointx - tilex);
+    height2 =
+        opacityother[tilex][tiley + 1] * (1 - (pointx - tilex)) + opacityother[tilex + 1][tiley + 1] * (pointx - tilex);
 
     return height1 * (1 - (pointz - tiley)) + height2 * (pointz - tiley);
 }
@@ -960,9 +1023,12 @@ XYZ Terrain::getLighting(float pointx, float pointz)
     height1.x = colors[tilex][tiley][0] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley][0] * (pointx - tilex);
     height1.y = colors[tilex][tiley][1] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley][1] * (pointx - tilex);
     height1.z = colors[tilex][tiley][2] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley][2] * (pointx - tilex);
-    height2.x = colors[tilex][tiley + 1][0] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][0] * (pointx - tilex);
-    height2.y = colors[tilex][tiley + 1][1] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][1] * (pointx - tilex);
-    height2.z = colors[tilex][tiley + 1][2] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][2] * (pointx - tilex);
+    height2.x =
+        colors[tilex][tiley + 1][0] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][0] * (pointx - tilex);
+    height2.y =
+        colors[tilex][tiley + 1][1] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][1] * (pointx - tilex);
+    height2.z =
+        colors[tilex][tiley + 1][2] * (1 - (pointx - tilex)) + colors[tilex + 1][tiley + 1][2] * (pointx - tilex);
 
     return height1 * (1 - (pointz - tiley)) + height2 * (pointz - tiley);
 }
@@ -982,7 +1048,7 @@ void Terrain::draw(int layer)
 
     viewdistsquared = viewdistance * viewdistance;
 
-    //Only nearby blocks
+    // Only nearby blocks
     beginx = ((viewer.x - viewdistance) / patch_size) - 1;
     if (beginx < 0) {
         beginx = 0;
@@ -1005,7 +1071,7 @@ void Terrain::draw(int layer)
         for (i = beginx; i < endx; i++) {
             for (j = beginz; j < endz; j++) {
                 terrainpoint.x = i * patch_size + (patch_size) / 2;
-                terrainpoint.y = viewer.y; //heightmap[i][j]*scale;
+                terrainpoint.y = viewer.y; // heightmap[i][j]*scale;
                 terrainpoint.z = j * patch_size + (patch_size) / 2;
                 distance[i][j] = distsq(&viewer, &terrainpoint);
             }
@@ -1035,7 +1101,10 @@ void Terrain::draw(int layer)
                 }
                 glMatrixMode(GL_MODELVIEW);
                 glPushMatrix();
-                if (frustum.CubeInFrustum(i * patch_size + patch_size * .5, avgypatch[i][j], j * patch_size + patch_size * .5, heightypatch[i][j] / 2)) {
+                if (frustum.CubeInFrustum(i * patch_size + patch_size * .5,
+                                          avgypatch[i][j],
+                                          j * patch_size + patch_size * .5,
+                                          heightypatch[i][j] / 2)) {
                     if (environment == desertenvironment && distance[i][j] > viewdistsquared / 4) {
                         glTexEnvf(GL_TEXTURE_FILTER_CONTROL_EXT, GL_TEXTURE_LOD_BIAS_EXT, blurness);
                     } else if (environment == desertenvironment) {
@@ -1125,7 +1194,10 @@ void Terrain::drawdecals()
                 }
             }
             if (decals[i].type == shadowdecal || decals[i].type == shadowdecalpermanent) {
-                distancemult = (viewdistsquared - (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) / viewdistsquared;
+                distancemult =
+                    (viewdistsquared -
+                     (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistsquared;
                 if (distancemult >= 1) {
                     glColor4f(1, 1, 1, decals[i].opacity);
                 }
@@ -1134,7 +1206,10 @@ void Terrain::drawdecals()
                 }
             }
             if (decals[i].type == footprintdecal || decals[i].type == bodyprintdecal) {
-                distancemult = (viewdistsquared - (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) / viewdistsquared;
+                distancemult =
+                    (viewdistsquared -
+                     (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistsquared;
                 if (distancemult >= 1) {
                     glColor4f(1, 1, 1, decals[i].opacity);
                     if (decals[i].alivetime > 3) {
@@ -1148,24 +1223,43 @@ void Terrain::drawdecals()
                     }
                 }
             }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast || decals[i].type == blooddecalslow)) {
-                distancemult = (viewdistsquared - (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) / viewdistsquared;
+            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
+                 decals[i].type == blooddecalslow)) {
+                distancemult =
+                    (viewdistsquared -
+                     (distsq(&viewer, &decals[i].position) - (viewdistsquared * fadestart)) * (1 / (1 - fadestart))) /
+                    viewdistsquared;
                 if (distancemult >= 1) {
                     glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity);
                     if (decals[i].alivetime < 4) {
-                        glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity * decals[i].alivetime * .25);
+                        glColor4f(decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].opacity * decals[i].alivetime * .25);
                     }
                     if (decals[i].alivetime > 58) {
-                        glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity * (60 - decals[i].alivetime) / 2);
+                        glColor4f(decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].opacity * (60 - decals[i].alivetime) / 2);
                     }
                 }
                 if (distancemult < 1) {
-                    glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity * distancemult);
+                    glColor4f(decals[i].brightness,
+                              decals[i].brightness,
+                              decals[i].brightness,
+                              decals[i].opacity * distancemult);
                     if (decals[i].alivetime < 4) {
-                        glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity * decals[i].alivetime * distancemult * .25);
+                        glColor4f(decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].opacity * decals[i].alivetime * distancemult * .25);
                     }
                     if (decals[i].alivetime > 58) {
-                        glColor4f(decals[i].brightness, decals[i].brightness, decals[i].brightness, decals[i].opacity * (60 - decals[i].alivetime) / 2 * distancemult);
+                        glColor4f(decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].brightness,
+                                  decals[i].opacity * (60 - decals[i].alivetime) / 2 * distancemult);
                     }
                 }
             }
@@ -1200,7 +1294,9 @@ void Terrain::drawdecals()
             if (decals[i].type == bodyprintdecal && decals[i].alivetime >= 5) {
                 DeleteDecal(i);
             }
-            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast || decals[i].type == blooddecalslow) && decals[i].alivetime >= 60) {
+            if ((decals[i].type == blooddecal || decals[i].type == blooddecalfast ||
+                 decals[i].type == blooddecalslow) &&
+                decals[i].alivetime >= 60) {
                 DeleteDecal(i);
             }
         }
@@ -1232,7 +1328,8 @@ void Terrain::AddObject(XYZ where, float radius, int id)
                     points[1].y = heightmap[(int)points[1].x][(int)points[1].z];
                     points[0] *= scale;
                     points[1] *= scale;
-                    if (where.x + radius > points[0].x && where.x - radius < points[1].x && where.z + radius > points[0].z && where.z - radius < points[1].z) {
+                    if (where.x + radius > points[0].x && where.x - radius < points[1].x &&
+                        where.z + radius > points[0].z && where.z - radius < points[1].z) {
                         patchobjects[i][j].push_back(id);
                     }
                 }
@@ -1285,11 +1382,14 @@ void Terrain::MakeDecal(decal_type type, XYZ where, float size, float opacity, f
             patchy[2] = (where.z + size) / scale;
             patchy[3] = (where.z + size) / scale;
 
-            if ((patchx[0] != patchx[1] || patchy[0] != patchy[1]) && (patchx[0] != patchx[2] || patchy[0] != patchy[2]) && (patchx[0] != patchx[3] || patchy[0] != patchy[3])) {
+            if ((patchx[0] != patchx[1] || patchy[0] != patchy[1]) &&
+                (patchx[0] != patchx[2] || patchy[0] != patchy[2]) &&
+                (patchx[0] != patchx[3] || patchy[0] != patchy[3])) {
                 MakeDecalLock(type, where, patchx[0], patchy[0], size, opacity, rotation);
             }
 
-            if ((patchx[1] != patchx[2] || patchy[1] != patchy[2]) && (patchx[1] != patchx[3] || patchy[1] != patchy[3])) {
+            if ((patchx[1] != patchx[2] || patchy[1] != patchy[2]) &&
+                (patchx[1] != patchx[3] || patchy[1] != patchy[3])) {
                 MakeDecalLock(type, where, patchx[1], patchy[1], size, opacity, rotation);
             }
 
@@ -1302,7 +1402,13 @@ void Terrain::MakeDecal(decal_type type, XYZ where, float size, float opacity, f
     }
 }
 
-void Terrain::MakeDecalLock(decal_type type, XYZ where, int whichx, int whichy, float size, float opacity, float rotation)
+void Terrain::MakeDecalLock(decal_type type,
+                            XYZ where,
+                            int whichx,
+                            int whichy,
+                            float size,
+                            float opacity,
+                            float rotation)
 {
     if (decalstoggle) {
         XYZ rot = getLighting(where.x, where.z);
@@ -1365,7 +1471,7 @@ void Terrain::DoShadows()
     int patchx, patchz;
     float shadowed;
     Normalise(&lightloc);
-    //Calculate shadows
+    // Calculate shadows
     for (short int i = 0; i < size; i++) {
         for (short int j = 0; j < size; j++) {
             terrainpoint.x = (float)i * scale;
@@ -1381,7 +1487,11 @@ void Terrain::DoShadows()
                     if (Object::objects[l]->type != treetrunktype) {
                         testpoint = terrainpoint;
                         testpoint2 = terrainpoint + lightloc * 50 * (1 - shadowed);
-                        if (Object::objects[l]->model.LineCheck(&testpoint, &testpoint2, &col, &Object::objects[l]->position, &Object::objects[l]->yaw) != -1) {
+                        if (Object::objects[l]->model.LineCheck(&testpoint,
+                                                                &testpoint2,
+                                                                &col,
+                                                                &Object::objects[l]->position,
+                                                                &Object::objects[l]->yaw) != -1) {
                             shadowed = 1 - (findDistance(&terrainpoint, &col) / 50);
                         }
                     }
@@ -1427,7 +1537,7 @@ void Terrain::DoShadows()
 
     Game::LoadingScreen();
 
-    //Smooth shadows
+    // Smooth shadows
     for (short int i = 0; i < size; i++) {
         for (short int j = 0; j < size; j++) {
             for (short int k = 0; k < 3; k++) {

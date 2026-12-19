@@ -100,7 +100,16 @@ void Text::BuildFont() // Build Our Font Display List
     }
 }
 
-void Text::_glPrint(float x, float y, const std::string& string, int set, float size, float width, float height, int start, int end, int offset) // Where The Printing Happens
+void Text::_glPrint(float x,
+                    float y,
+                    const std::string& string,
+                    int set,
+                    float size,
+                    float width,
+                    float height,
+                    int start,
+                    int end,
+                    int offset) // Where The Printing Happens
 {
     if (set > 1) {
         set = 1;
@@ -130,7 +139,15 @@ void Text::_glPrint(float x, float y, const std::string& string, int set, float 
     glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 }
 
-void Text::glPrint(float x, float y, const std::string& string, int set, float size, float width, float height, int start, int end)
+void Text::glPrint(float x,
+                   float y,
+                   const std::string& string,
+                   int set,
+                   float size,
+                   float width,
+                   float height,
+                   int start,
+                   int end)
 {
     if (end < 0) {
         end = string.size();
@@ -138,7 +155,15 @@ void Text::glPrint(float x, float y, const std::string& string, int set, float s
     _glPrint(x, y, string, set, size, width, height, start, end, 0);
 }
 
-void Text::glPrintOutline(float x, float y, const std::string& string, int set, float size, float width, float height, int start, int end)
+void Text::glPrintOutline(float x,
+                          float y,
+                          const std::string& string,
+                          int set,
+                          float size,
+                          float width,
+                          float height,
+                          int start,
+                          int end)
 {
     if (end < 0) {
         end = string.size();
@@ -146,12 +171,32 @@ void Text::glPrintOutline(float x, float y, const std::string& string, int set, 
     _glPrint(x, y, string, set, size, width, height, start, end, 256);
 }
 
-void Text::glPrintOutlined(float x, float y, const std::string& string, int set, float size, float width, float height, int start, int end)
+void Text::glPrintOutlined(float x,
+                           float y,
+                           const std::string& string,
+                           int set,
+                           float size,
+                           float width,
+                           float height,
+                           int start,
+                           int end)
 {
     glPrintOutlined(1, 1, 1, 1, x, y, string, set, size, width, height, start, end);
 }
 
-void Text::glPrintOutlined(float r, float g, float b, float a, float x, float y, const std::string& string, int set, float size, float width, float height, int start, int end)
+void Text::glPrintOutlined(float r,
+                           float g,
+                           float b,
+                           float a,
+                           float x,
+                           float y,
+                           const std::string& string,
+                           int set,
+                           float size,
+                           float width,
+                           float height,
+                           int start,
+                           int end)
 {
     glColor4f(0, 0, 0, a);
     glPrintOutline(x - 2 * size, y - 2 * size, string, set, size * 2.5 / 2, width, height, start, end);

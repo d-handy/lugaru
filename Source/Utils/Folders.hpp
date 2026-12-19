@@ -36,10 +36,7 @@ struct FileNotFoundException : public std::exception
     {
     }
 
-    const char* what() const throw()
-    {
-        return errorText.c_str();
-    }
+    const char* what() const throw() { return errorText.c_str(); }
 };
 
 class Folders
@@ -61,16 +58,10 @@ public:
     static bool file_exists(const std::string& filepath);
 
     /* Returns full path for a game resource */
-    static inline std::string getResourcePath(const std::string& filepath)
-    {
-        return dataDir + '/' + filepath;
-    }
+    static inline std::string getResourcePath(const std::string& filepath) { return dataDir + '/' + filepath; }
 
     /** Returns full path for user progress save */
-    static inline std::string getUserSavePath()
-    {
-        return getUserDataPath() + "/users";
-    }
+    static inline std::string getUserSavePath() { return getUserDataPath() + "/users"; }
 
     static bool makeDirectory(const std::string& path);
 

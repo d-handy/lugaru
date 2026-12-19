@@ -31,9 +31,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Math/XYZ.hpp"
 #include "Utils/ImageIO.hpp"
 
+#include <json/value.h>
 #include <memory>
 #include <vector>
-#include <json/value.h>
 //
 // Model Structures
 //
@@ -115,7 +115,15 @@ private:
     void draw();
     void drawSecondPass();
     void addToTerrain(unsigned id);
-    static int checkcollide(XYZ startpoint, XYZ endpoint, int what, float minx, float miny, float minz, float maxx, float maxy, float maxz);
+    static int checkcollide(XYZ startpoint,
+                            XYZ endpoint,
+                            int what,
+                            float minx,
+                            float miny,
+                            float minz,
+                            float maxx,
+                            float maxy,
+                            float maxz);
 };
 
 #endif

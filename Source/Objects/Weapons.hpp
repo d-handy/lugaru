@@ -46,10 +46,7 @@ public:
     void draw();
     void doStuff(int);
 
-    int getType()
-    {
-        return type;
-    }
+    int getType() { return type; }
     void setType(int);
 
     void drop(XYZ velocity, XYZ tipvelocity, bool sethitsomething = true);

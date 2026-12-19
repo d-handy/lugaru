@@ -28,10 +28,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 extern int mainmenu;
 
 const char* pathtypenames[] = { "keepwalking", "pause" };
-const char* editortypenames[] = {
-    "active", "sitting", "sitting wall", "sleeping",
-    "dead1", "dead2", "dead3", "dead4"
-};
+const char* editortypenames[] = { "active", "sitting", "sitting wall", "sleeping", "dead1", "dead2", "dead3", "dead4" };
 
 namespace Game
 {
@@ -118,7 +115,8 @@ float consoleblinkdelay = 0;
 bool consoleblink = 0;
 unsigned consoleselected = 0;
 
-unsigned short crouchkey = 0, jumpkey = 0, forwardkey = 0, backkey = 0, leftkey = 0, rightkey = 0, drawkey = 0, throwkey = 0, attackkey = 0;
+unsigned short crouchkey = 0, jumpkey = 0, forwardkey = 0, backkey = 0, leftkey = 0, rightkey = 0, drawkey = 0,
+               throwkey = 0, attackkey = 0;
 unsigned short consolekey = 0;
 
 int loading = 0;

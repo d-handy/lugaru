@@ -24,7 +24,7 @@ void SetUpLight(Light* whichsource, int whichlight)
 {
     static float qattenuation[] = { 0.0002f };
 
-    //Initialize lights
+    // Initialize lights
     if (whichlight == 0) {
         GLfloat LightAmbient[] = { whichsource->ambient[0], whichsource->ambient[1], whichsource->ambient[2], 1.0f };
         GLfloat LightDiffuse[] = { whichsource->color[0], whichsource->color[1], whichsource->color[2], 1.0f };

@@ -46,8 +46,7 @@ static int QueryPerformanceCounter(LARGE_INTEGER* liptr)
 {
     struct timeval tv;
     gettimeofday(&tv, NULL);
-    *liptr = ((((LARGE_INTEGER)tv.tv_sec) * 1000) +
-              (((LARGE_INTEGER)tv.tv_usec) / 1000));
+    *liptr = ((((LARGE_INTEGER)tv.tv_sec) * 1000) + (((LARGE_INTEGER)tv.tv_usec) / 1000));
     return (1);
 }
 

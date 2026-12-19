@@ -22,9 +22,9 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Audio/openal_wrapper.hpp"
 #include "Graphic/gamegl.hpp"
+#include "Menu/Menu.hpp"
 #include "Platform/Platform.hpp"
 #include "User/Settings.hpp"
-#include "Menu/Menu.hpp"
 #include "Version.hpp"
 
 #include <fstream>
@@ -154,8 +154,7 @@ SDL_bool sdlEventProc(const SDL_Event& e)
             break;
 
         case SDL_KEYDOWN:
-            if ((e.key.keysym.scancode == SDL_SCANCODE_G) &&
-                (e.key.keysym.mod & KMOD_CTRL)) {
+            if ((e.key.keysym.scancode == SDL_SCANCODE_G) && (e.key.keysym.mod & KMOD_CTRL)) {
                 SDL_bool mode = SDL_TRUE;
                 if ((SDL_GetWindowFlags(sdlwindow) & SDL_WINDOW_FULLSCREEN) == 0) {
                     mode = (SDL_GetWindowGrab(sdlwindow) ? SDL_FALSE : SDL_TRUE);
@@ -252,22 +251,34 @@ bool SetUp()
         sdlflags |= SDL_WINDOW_INPUT_GRABBED;
     }
 
-    sdlwindow = SDL_CreateWindow("Lugaru", SDL_WINDOWPOS_CENTERED_DISPLAY(0), SDL_WINDOWPOS_CENTERED_DISPLAY(0),
-                                 kContextWidth, kContextHeight, sdlflags);
+    sdlwindow = SDL_CreateWindow("Lugaru",
+                                 SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                 SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                 kContextWidth,
+                                 kContextHeight,
+                                 sdlflags);
 
     if (!sdlwindow) {
         fprintf(stderr, "SDL_CreateWindow() failed: %s\n", SDL_GetError());
         fprintf(stderr, "forcing 640x480...\n");
         kContextWidth = 640;
         kContextHeight = 480;
-        sdlwindow = SDL_CreateWindow("Lugaru", SDL_WINDOWPOS_CENTERED_DISPLAY(0), SDL_WINDOWPOS_CENTERED_DISPLAY(0),
-                                     kContextWidth, kContextHeight, sdlflags);
+        sdlwindow = SDL_CreateWindow("Lugaru",
+                                     SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                     SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                     kContextWidth,
+                                     kContextHeight,
+                                     sdlflags);
         if (!sdlwindow) {
             fprintf(stderr, "SDL_CreateWindow() failed: %s\n", SDL_GetError());
             fprintf(stderr, "forcing 640x480 windowed mode...\n");
             sdlflags &= ~SDL_WINDOW_FULLSCREEN;
-            sdlwindow = SDL_CreateWindow("Lugaru", SDL_WINDOWPOS_CENTERED_DISPLAY(0), SDL_WINDOWPOS_CENTERED_DISPLAY(0),
-                                         kContextWidth, kContextHeight, sdlflags);
+            sdlwindow = SDL_CreateWindow("Lugaru",
+                                         SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                         SDL_WINDOWPOS_CENTERED_DISPLAY(0),
+                                         kContextWidth,
+                                         kContextHeight,
+                                         sdlflags);
 
             if (!sdlwindow) {
                 fprintf(stderr, "SDL_CreateWindow() failed: %s\n", SDL_GetError());
@@ -593,23 +604,47 @@ static inline void chdirToAppPath(const char* argv0)
 }
 #endif
 
-const option::Descriptor usage[] =
-    {
-      { UNKNOWN, 0, "", "", option::Arg::None, "USAGE: lugaru [options]\n\n"
-                                               "Options:" },
-      { VERSION, 0, "v", "version", option::Arg::None, " -v, --version     Print version and exit." },
-      { HELP, 0, "h", "help", option::Arg::None, " -h, --help        Print usage and exit." },
-      { FULLSCREEN, 1, "f", "fullscreen", option::Arg::None, " -f, --fullscreen  Start the game in fullscreen mode." },
-      { FULLSCREEN, 0, "w", "windowed", option::Arg::None, " -w, --windowed    Start the game in windowed mode (default)." },
-      { NOMOUSEGRAB, 1, "", "nomousegrab", option::Arg::None, " --nomousegrab     Disable mousegrab." },
-      { NOMOUSEGRAB, 0, "", "mousegrab", option::Arg::None, " --mousegrab       Enable mousegrab (default)." },
-      { SOUND, 1, "", "nosound", option::Arg::None, " --nosound         Disable sound." },
-      { OPENALINFO, 0, "", "openal-info", option::Arg::None, " --openal-info     Print info about OpenAL at launch." },
-      { SHOWRESOLUTIONS, 0, "", "showresolutions", option::Arg::None, " --showresolutions List the resolutions found by SDL at launch." },
-      { DEVTOOLS, 0, "d", "devtools", option::Arg::None, " -d, --devtools    Enable dev tools: console, level editor and debug info." },
-      { CMD, 0, "c", "command", option::Arg::Optional, " -c, --command    Run this command at game start. May be used to load a map." },
-      { 0, 0, 0, 0, 0, 0 }
-    };
+const option::Descriptor usage[] = {
+    { UNKNOWN,
+      0,
+      "",
+      "",
+      option::Arg::None,
+      "USAGE: lugaru [options]\n\n"
+      "Options:" },
+    { VERSION, 0, "v", "version", option::Arg::None, " -v, --version     Print version and exit." },
+    { HELP, 0, "h", "help", option::Arg::None, " -h, --help        Print usage and exit." },
+    { FULLSCREEN, 1, "f", "fullscreen", option::Arg::None, " -f, --fullscreen  Start the game in fullscreen mode." },
+    { FULLSCREEN,
+      0,
+      "w",
+      "windowed",
+      option::Arg::None,
+      " -w, --windowed    Start the game in windowed mode (default)." },
+    { NOMOUSEGRAB, 1, "", "nomousegrab", option::Arg::None, " --nomousegrab     Disable mousegrab." },
+    { NOMOUSEGRAB, 0, "", "mousegrab", option::Arg::None, " --mousegrab       Enable mousegrab (default)." },
+    { SOUND, 1, "", "nosound", option::Arg::None, " --nosound         Disable sound." },
+    { OPENALINFO, 0, "", "openal-info", option::Arg::None, " --openal-info     Print info about OpenAL at launch." },
+    { SHOWRESOLUTIONS,
+      0,
+      "",
+      "showresolutions",
+      option::Arg::None,
+      " --showresolutions List the resolutions found by SDL at launch." },
+    { DEVTOOLS,
+      0,
+      "d",
+      "devtools",
+      option::Arg::None,
+      " -d, --devtools    Enable dev tools: console, level editor and debug info." },
+    { CMD,
+      0,
+      "c",
+      "command",
+      option::Arg::Optional,
+      " -c, --command    Run this command at game start. May be used to load a map." },
+    { 0, 0, 0, 0, 0, 0 }
+};
 
 option::Option commandLineOptions[commandLineOptionsNumber];
 option::Option* commandLineOptionsBuffer;

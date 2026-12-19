@@ -93,18 +93,32 @@ void Tutorial::Do(float multiplier)
                 for (unsigned i = 0; i < Person::players[1]->skeleton.joints.size(); i++) {
                     if (Random() % 2 == 0) {
                         if (!Person::players[1]->skeleton.free) {
-                            temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier / 2; //velocity/2;
+                            temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier /
+                                    2; // velocity/2;
                         }
                         if (Person::players[1]->skeleton.free) {
                             temp2 = Person::players[1]->skeleton.joints[i].velocity * Person::players[1]->scale / 2;
                         }
                         if (!Person::players[1]->skeleton.free) {
-                            temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position, 0, 0, Person::players[1]->tilt), Person::players[1]->tilt2, 0, 0), 0, Person::players[1]->yaw, 0) * Person::players[1]->scale + Person::players[1]->coords;
+                            temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position,
+                                                                    0,
+                                                                    0,
+                                                                    Person::players[1]->tilt),
+                                                         Person::players[1]->tilt2,
+                                                         0,
+                                                         0),
+                                              0,
+                                              Person::players[1]->yaw,
+                                              0) *
+                                       Person::players[1]->scale +
+                                   Person::players[1]->coords;
                         }
                         if (Person::players[1]->skeleton.free) {
-                            temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale + Person::players[1]->coords;
+                            temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale +
+                                   Person::players[1]->coords;
                         }
-                        Sprite::MakeSprite(breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
+                        Sprite::MakeSprite(
+                            breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
                     }
                 }
             } break;
@@ -337,18 +351,32 @@ void Tutorial::Do(float multiplier)
                 for (unsigned i = 0; i < Person::players[1]->skeleton.joints.size(); i++) {
                     if (Random() % 2 == 0) {
                         if (!Person::players[1]->skeleton.free) {
-                            temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier / 2; //velocity/2;
+                            temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier /
+                                    2; // velocity/2;
                         }
                         if (Person::players[1]->skeleton.free) {
                             temp2 = Person::players[1]->skeleton.joints[i].velocity * Person::players[1]->scale / 2;
                         }
                         if (!Person::players[1]->skeleton.free) {
-                            temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position, 0, 0, Person::players[1]->tilt), Person::players[1]->tilt2, 0, 0), 0, Person::players[1]->yaw, 0) * Person::players[1]->scale + Person::players[1]->coords;
+                            temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position,
+                                                                    0,
+                                                                    0,
+                                                                    Person::players[1]->tilt),
+                                                         Person::players[1]->tilt2,
+                                                         0,
+                                                         0),
+                                              0,
+                                              Person::players[1]->yaw,
+                                              0) *
+                                       Person::players[1]->scale +
+                                   Person::players[1]->coords;
                         }
                         if (Person::players[1]->skeleton.free) {
-                            temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale + Person::players[1]->coords;
+                            temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale +
+                                   Person::players[1]->coords;
                         }
-                        Sprite::MakeSprite(breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
+                        Sprite::MakeSprite(
+                            breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
                     }
                 }
 
@@ -369,7 +397,7 @@ void Tutorial::Do(float multiplier)
         }
     }
 
-    //Tutorial success
+    // Tutorial success
     if (stagetime < maxtime - 3) {
         switch (stage) {
             case 3:
@@ -378,7 +406,8 @@ void Tutorial::Do(float multiplier)
                 }
                 break;
             case 4:
-                if (Person::players[0]->forwardkeydown || Person::players[0]->backkeydown || Person::players[0]->leftkeydown || Person::players[0]->rightkeydown) {
+                if (Person::players[0]->forwardkeydown || Person::players[0]->backkeydown ||
+                    Person::players[0]->leftkeydown || Person::players[0]->rightkeydown) {
                     success += multiplier;
                 }
                 break;
@@ -403,7 +432,8 @@ void Tutorial::Do(float multiplier)
                 }
                 break;
             case 9:
-                if (Person::players[0]->animTarget == rabbitrunninganim || Person::players[0]->animTarget == wolfrunninganim) {
+                if (Person::players[0]->animTarget == rabbitrunninganim ||
+                    Person::players[0]->animTarget == wolfrunninganim) {
                     success += multiplier;
                 }
                 break;
@@ -458,7 +488,8 @@ void Tutorial::Do(float multiplier)
                 }
                 break;
             case 23:
-                if (Person::players[0]->animTarget == walljumprightkickanim || Person::players[0]->animTarget == walljumpleftkickanim) {
+                if (Person::players[0]->animTarget == walljumprightkickanim ||
+                    Person::players[0]->animTarget == walljumpleftkickanim) {
                     success = 1;
                 }
                 break;
@@ -473,7 +504,8 @@ void Tutorial::Do(float multiplier)
                 }
                 break;
             case 28:
-                if (Animation::animations[Person::players[0]->animTarget].attack == reversed && Person::players[0]->feint) {
+                if (Animation::animations[Person::players[0]->animTarget].attack == reversed &&
+                    Person::players[0]->feint) {
                     success = 1;
                 }
                 break;
@@ -611,7 +643,8 @@ void Tutorial::DrawTextInfo()
             string2 = "in the middle of the training area.";
             break;
         case 15:
-            string = std::string("Press ") + Input::keyToChar(Game::attackkey) + " to attack when you are near an enemy.";
+            string =
+                std::string("Press ") + Input::keyToChar(Game::attackkey) + " to attack when you are near an enemy.";
             string2 = "You can punch by standing still near an enemy and attacking.";
             break;
         case 16:
@@ -633,7 +666,8 @@ void Tutorial::DrawTextInfo()
             break;
         case 20:
             string = "Your most powerful individual attack is the rabbit kick.";
-            string2 = std::string("Run at the enemy while holding ") + Input::keyToChar(Game::attackkey) + ", and press";
+            string2 =
+                std::string("Run at the enemy while holding ") + Input::keyToChar(Game::attackkey) + ", and press";
             string3 = std::string("the jump key (") + Input::keyToChar(Game::jumpkey) + ") to attack.";
             break;
         case 21:
@@ -657,7 +691,8 @@ void Tutorial::DrawTextInfo()
             break;
         case 24:
             string = "You can tackle enemies by running at them animal-style";
-            string2 = std::string("and pressing jump (") + Input::keyToChar(Game::jumpkey) + ") or attack (" + Input::keyToChar(Game::attackkey) + ").";
+            string2 = std::string("and pressing jump (") + Input::keyToChar(Game::jumpkey) + ") or attack (" +
+                      Input::keyToChar(Game::attackkey) + ").";
             string3 = "This is especially useful when they are running away.";
             break;
         case 25:
@@ -673,7 +708,8 @@ void Tutorial::DrawTextInfo()
         case 28:
             string = "If you attack, you will notice that the enemy now sometimes";
             string2 = "catches your attack and uses it against you. Hold";
-            string3 = std::string("crouch (") + Input::keyToChar(Game::crouchkey) + ") after attacking to escape from reversals.";
+            string3 = std::string("crouch (") + Input::keyToChar(Game::crouchkey) +
+                      ") after attacking to escape from reversals.";
             break;
         case 29:
             string = "Try escaping from two more reversals in a row.";
@@ -682,7 +718,8 @@ void Tutorial::DrawTextInfo()
             string = "Good!";
             break;
         case 31:
-            string = std::string("To reverse an attack, you must tap crouch (") + Input::keyToChar(Game::crouchkey) + ") during the";
+            string = std::string("To reverse an attack, you must tap crouch (") + Input::keyToChar(Game::crouchkey) +
+                     ") during the";
             string2 = "enemy's attack. You must also be close to the enemy;";
             string3 = "this is especially important against armed opponents.";
             break;
@@ -721,7 +758,8 @@ void Tutorial::DrawTextInfo()
             string3 = "You can crouch and press the same key to drop it again.";
             break;
         case 41:
-            string = std::string("You can equip and unequip weapons using the ") + Input::keyToChar(Game::drawkey) + " key.";
+            string =
+                std::string("You can equip and unequip weapons using the ") + Input::keyToChar(Game::drawkey) + " key.";
             string2 = "Sometimes it is best to keep them unequipped to";
             string3 = "prevent enemies from taking them. ";
             break;
@@ -758,7 +796,8 @@ void Tutorial::DrawTextInfo()
             string3 = "spin smash is slower and more powerful.";
             break;
         case 49:
-            string = std::string("When facing an enemy, you can throw the knife with ") + Input::keyToChar(Game::throwkey) + ".";
+            string = std::string("When facing an enemy, you can throw the knife with ") +
+                     Input::keyToChar(Game::throwkey) + ".";
             string2 = "It is possible to throw the knife while flipping,";
             string3 = "but it is very inaccurate.";
             break;
@@ -780,17 +819,77 @@ void Tutorial::DrawTextInfo()
         opacity = 0;
     }
 
-    Game::text->glPrintOutlined(1, 1, 1, opacity, screenwidth / 2 - 7.6 * string.size() * screenwidth / 1024, screenheight / 16 + screenheight * 4 / 5, string, 1, 1.5 * screenwidth / 1024, screenwidth, screenheight);
-    Game::text->glPrintOutlined(1, 1, 1, opacity, screenwidth / 2 - 7.6 * string2.size() * screenwidth / 1024, screenheight / 16 + screenheight * 4 / 5 - 20 * screenwidth / 1024, string2, 1, 1.5 * screenwidth / 1024, screenwidth, screenheight);
-    Game::text->glPrintOutlined(1, 1, 1, opacity, screenwidth / 2 - 7.6 * string3.size() * screenwidth / 1024, screenheight / 16 + screenheight * 4 / 5 - 40 * screenwidth / 1024, string3, 1, 1.5 * screenwidth / 1024, screenwidth, screenheight);
+    Game::text->glPrintOutlined(1,
+                                1,
+                                1,
+                                opacity,
+                                screenwidth / 2 - 7.6 * string.size() * screenwidth / 1024,
+                                screenheight / 16 + screenheight * 4 / 5,
+                                string,
+                                1,
+                                1.5 * screenwidth / 1024,
+                                screenwidth,
+                                screenheight);
+    Game::text->glPrintOutlined(1,
+                                1,
+                                1,
+                                opacity,
+                                screenwidth / 2 - 7.6 * string2.size() * screenwidth / 1024,
+                                screenheight / 16 + screenheight * 4 / 5 - 20 * screenwidth / 1024,
+                                string2,
+                                1,
+                                1.5 * screenwidth / 1024,
+                                screenwidth,
+                                screenheight);
+    Game::text->glPrintOutlined(1,
+                                1,
+                                1,
+                                opacity,
+                                screenwidth / 2 - 7.6 * string3.size() * screenwidth / 1024,
+                                screenheight / 16 + screenheight * 4 / 5 - 40 * screenwidth / 1024,
+                                string3,
+                                1,
+                                1.5 * screenwidth / 1024,
+                                screenwidth,
+                                screenheight);
 
     string = "Press 'tab' to skip to the next item.";
     string2 = "Press escape at any time to";
     string3 = "pause or exit the tutorial.";
 
-    Game::text->glPrintOutlined(0.5, 0.5, 0.5, 1, screenwidth / 2 - 7.6 * string.size() * screenwidth / 1024 * .8, 0 + screenheight * 1 / 10, string, 1, 1.5 * screenwidth / 1024 * .8, screenwidth, screenheight);
-    Game::text->glPrintOutlined(0.5, 0.5, 0.5, 1, screenwidth / 2 - 7.6 * string2.size() * screenwidth / 1024 * .8, 0 + screenheight * 1 / 10 - 20 * .8 * screenwidth / 1024, string2, 1, 1.5 * screenwidth / 1024 * .8, screenwidth, screenheight);
-    Game::text->glPrintOutlined(0.5, 0.5, 0.5, 1, screenwidth / 2 - 7.6 * string3.size() * screenwidth / 1024 * .8, 0 + screenheight * 1 / 10 - 40 * .8 * screenwidth / 1024, string3, 1, 1.5 * screenwidth / 1024 * .8, screenwidth, screenheight);
+    Game::text->glPrintOutlined(0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                screenwidth / 2 - 7.6 * string.size() * screenwidth / 1024 * .8,
+                                0 + screenheight * 1 / 10,
+                                string,
+                                1,
+                                1.5 * screenwidth / 1024 * .8,
+                                screenwidth,
+                                screenheight);
+    Game::text->glPrintOutlined(0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                screenwidth / 2 - 7.6 * string2.size() * screenwidth / 1024 * .8,
+                                0 + screenheight * 1 / 10 - 20 * .8 * screenwidth / 1024,
+                                string2,
+                                1,
+                                1.5 * screenwidth / 1024 * .8,
+                                screenwidth,
+                                screenheight);
+    Game::text->glPrintOutlined(0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                screenwidth / 2 - 7.6 * string3.size() * screenwidth / 1024 * .8,
+                                0 + screenheight * 1 / 10 - 40 * .8 * screenwidth / 1024,
+                                string3,
+                                1,
+                                1.5 * screenwidth / 1024 * .8,
+                                screenwidth,
+                                screenheight);
 }
 
 void Tutorial::DoStuff(float multiplier)
@@ -812,8 +911,10 @@ void Tutorial::DoStuff(float multiplier)
     oldtemp = temp;
     oldtemp2 = temp2;
     if (stage >= 51) {
-        if (distsq(&temp, &Person::players[0]->coords) >= distsq(&temp, &temp2) - 1 || distsq(&temp3, &Person::players[0]->coords) < 4) {
-            OPENAL_StopSound(OPENAL_ALL); // hack...OpenAL renderer isn't stopping music after tutorial goes to level menu...
+        if (distsq(&temp, &Person::players[0]->coords) >= distsq(&temp, &temp2) - 1 ||
+            distsq(&temp3, &Person::players[0]->coords) < 4) {
+            OPENAL_StopSound(
+                OPENAL_ALL); // hack...OpenAL renderer isn't stopping music after tutorial goes to level menu...
             OPENAL_SetFrequency(OPENAL_ALL);
 
             emit_stream_np(stream_menutheme);
@@ -826,7 +927,8 @@ void Tutorial::DoStuff(float multiplier)
             Game::flash();
         }
     } else {
-        if (distsq(&temp, &Person::players[0]->coords) >= distsq(&temp, &temp2) - 1 || distsq(&temp3, &Person::players[0]->coords) < 4) {
+        if (distsq(&temp, &Person::players[0]->coords) >= distsq(&temp, &temp2) - 1 ||
+            distsq(&temp3, &Person::players[0]->coords) < 4) {
             emit_sound_at(fireendsound, Person::players[0]->coords);
 
             Person::players[0]->coords = (oldtemp + oldtemp2) / 2;
@@ -835,24 +937,39 @@ void Tutorial::DoStuff(float multiplier)
         }
     }
     if (stage >= 14 && stage < 50) {
-        if (distsq(&temp, &Person::players[1]->coords) >= distsq(&temp, &temp2) - 1 || distsq(&temp3, &Person::players[1]->coords) < 4) {
+        if (distsq(&temp, &Person::players[1]->coords) >= distsq(&temp, &temp2) - 1 ||
+            distsq(&temp3, &Person::players[1]->coords) < 4) {
             emit_sound_at(fireendsound, Person::players[1]->coords);
 
             for (unsigned i = 0; i < Person::players[1]->skeleton.joints.size(); i++) {
                 if (Random() % 2 == 0) {
                     if (!Person::players[1]->skeleton.free) {
-                        temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier / 2; //velocity/2;
+                        temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier /
+                                2; // velocity/2;
                     }
                     if (Person::players[1]->skeleton.free) {
                         temp2 = Person::players[1]->skeleton.joints[i].velocity * Person::players[1]->scale / 2;
                     }
                     if (!Person::players[1]->skeleton.free) {
-                        temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position, 0, 0, Person::players[1]->tilt), Person::players[1]->tilt2, 0, 0), 0, Person::players[1]->yaw, 0) * Person::players[1]->scale + Person::players[1]->coords;
+                        temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position,
+                                                                0,
+                                                                0,
+                                                                Person::players[1]->tilt),
+                                                     Person::players[1]->tilt2,
+                                                     0,
+                                                     0),
+                                          0,
+                                          Person::players[1]->yaw,
+                                          0) *
+                                   Person::players[1]->scale +
+                               Person::players[1]->coords;
                     }
                     if (Person::players[1]->skeleton.free) {
-                        temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale + Person::players[1]->coords;
+                        temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale +
+                               Person::players[1]->coords;
                     }
-                    Sprite::MakeSprite(breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
+                    Sprite::MakeSprite(
+                        breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
                 }
             }
 
@@ -861,18 +978,32 @@ void Tutorial::DoStuff(float multiplier)
                 Person::players[1]->skeleton.joints[i].velocity = 0;
                 if (Random() % 2 == 0) {
                     if (!Person::players[1]->skeleton.free) {
-                        temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier / 2; //velocity/2;
+                        temp2 = (Person::players[1]->coords - Person::players[1]->oldcoords) / multiplier /
+                                2; // velocity/2;
                     }
                     if (Person::players[1]->skeleton.free) {
                         temp2 = Person::players[1]->skeleton.joints[i].velocity * Person::players[1]->scale / 2;
                     }
                     if (!Person::players[1]->skeleton.free) {
-                        temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position, 0, 0, Person::players[1]->tilt), Person::players[1]->tilt2, 0, 0), 0, Person::players[1]->yaw, 0) * Person::players[1]->scale + Person::players[1]->coords;
+                        temp = DoRotation(DoRotation(DoRotation(Person::players[1]->skeleton.joints[i].position,
+                                                                0,
+                                                                0,
+                                                                Person::players[1]->tilt),
+                                                     Person::players[1]->tilt2,
+                                                     0,
+                                                     0),
+                                          0,
+                                          Person::players[1]->yaw,
+                                          0) *
+                                   Person::players[1]->scale +
+                               Person::players[1]->coords;
                     }
                     if (Person::players[1]->skeleton.free) {
-                        temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale + Person::players[1]->coords;
+                        temp = Person::players[1]->skeleton.joints[i].position * Person::players[1]->scale +
+                               Person::players[1]->coords;
                     }
-                    Sprite::MakeSprite(breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
+                    Sprite::MakeSprite(
+                        breathsprite, temp, temp2, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
                 }
             }
         }

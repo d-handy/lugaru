@@ -57,7 +57,8 @@ void Muscle::load(FILE* tfile, int vertexNum, std::vector<Joint>& joints)
     int numvertices, vertice, parentID;
 
     // read info
-    funpackf(tfile, "Bf Bf Bf Bf Bf Bi Bi", &length, &targetlength, &minlength, &maxlength, &strength, &type, &numvertices);
+    funpackf(
+        tfile, "Bf Bf Bf Bf Bf Bi Bi", &length, &targetlength, &minlength, &maxlength, &strength, &type, &numvertices);
 
     // read vertices
     for (int j = 0; j < numvertices; j++) {
@@ -148,7 +149,8 @@ void Muscle::DoConstraint(bool spinny)
         length = relaxlength;
     }
 
-    if ((relaxlength - length > 0 && relaxlength - oldlength < 0) || (relaxlength - length < 0 && relaxlength - oldlength > 0)) {
+    if ((relaxlength - length > 0 && relaxlength - oldlength < 0) ||
+        (relaxlength - length < 0 && relaxlength - oldlength > 0)) {
         length = relaxlength;
     }
 
@@ -166,16 +168,17 @@ void Muscle::DoConstraint(bool spinny)
 
     // relax muscle?
 
-    //Find midpoint
-    XYZ midp = (parent1->position * parent1->mass + parent2->position * parent2->mass) / (parent1->mass + parent2->mass);
+    // Find midpoint
+    XYZ midp =
+        (parent1->position * parent1->mass + parent2->position * parent2->mass) / (parent1->mass + parent2->mass);
 
-    //Find vector from midpoint to second vector
+    // Find vector from midpoint to second vector
     XYZ vel = parent2->position - midp;
 
-    //Change to unit vector
+    // Change to unit vector
     Normalise(&vel);
 
-    //Apply velocity change
+    // Apply velocity change
     XYZ newpoint1 = midp - vel * length * (parent2->mass / (parent1->mass + parent2->mass));
     XYZ newpoint2 = midp + vel * length * (parent1->mass / (parent1->mass + parent2->mass));
     if (!freeze && spinny) {
@@ -186,7 +189,7 @@ void Muscle::DoConstraint(bool spinny)
         parent2->velocity = parent2->velocity + (newpoint2 - parent2->position);
     }
 
-    //Move child point to within certain distance of parent point
+    // Move child point to within certain distance of parent point
     parent1->position = newpoint1;
     parent2->position = newpoint2;
 }

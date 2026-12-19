@@ -23,8 +23,8 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "Graphic/gamegl.hpp"
 
-#include <math.h>
 #include <json/value.h>
+#include <math.h>
 
 class XYZ
 {
@@ -82,12 +82,17 @@ inline float distsq(XYZ* point1, XYZ* point2);
 inline float distsq(XYZ point1, XYZ point2);
 inline float distsqflat(XYZ* point1, XYZ* point2);
 inline float dotproduct(const XYZ* point1, const XYZ* point2);
-bool sphere_line_intersection(
-    float x1, float y1, float z1,
-    float x2, float y2, float z2,
-    float x3, float y3, float z3, float r);
-bool sphere_line_intersection(
-    XYZ* p1, XYZ* p2, XYZ* p3, float* r);
+bool sphere_line_intersection(float x1,
+                              float y1,
+                              float z1,
+                              float x2,
+                              float y2,
+                              float z2,
+                              float x3,
+                              float y3,
+                              float z3,
+                              float r);
+bool sphere_line_intersection(XYZ* p1, XYZ* p2, XYZ* p3, float* r);
 inline bool DistancePointLine(XYZ* Point, XYZ* LineStart, XYZ* LineEnd, float* Distance, XYZ* Intersection);
 
 inline void Normalise(XYZ* vectory)
@@ -260,7 +265,9 @@ inline float dotproduct(const XYZ* point1, const XYZ* point2)
 
 inline float findDistance(XYZ* point1, XYZ* point2)
 {
-    return (fast_sqrt((point1->x - point2->x) * (point1->x - point2->x) + (point1->y - point2->y) * (point1->y - point2->y) + (point1->z - point2->z) * (point1->z - point2->z)));
+    return (fast_sqrt((point1->x - point2->x) * (point1->x - point2->x) +
+                      (point1->y - point2->y) * (point1->y - point2->y) +
+                      (point1->z - point2->z) * (point1->z - point2->z)));
 }
 
 inline float findLength(XYZ* point1)
@@ -275,12 +282,14 @@ inline float findLengthfast(XYZ* point1)
 
 inline float distsq(XYZ* point1, XYZ* point2)
 {
-    return ((point1->x - point2->x) * (point1->x - point2->x) + (point1->y - point2->y) * (point1->y - point2->y) + (point1->z - point2->z) * (point1->z - point2->z));
+    return ((point1->x - point2->x) * (point1->x - point2->x) + (point1->y - point2->y) * (point1->y - point2->y) +
+            (point1->z - point2->z) * (point1->z - point2->z));
 }
 
 inline float distsq(XYZ point1, XYZ point2)
 {
-    return ((point1.x - point2.x) * (point1.x - point2.x) + (point1.y - point2.y) * (point1.y - point2.y) + (point1.z - point2.z) * (point1.z - point2.z));
+    return ((point1.x - point2.x) * (point1.x - point2.x) + (point1.y - point2.y) * (point1.y - point2.y) +
+            (point1.z - point2.z) * (point1.z - point2.z));
 }
 
 inline float distsqflat(XYZ* point1, XYZ* point2)
@@ -333,10 +342,16 @@ inline float square(float f)
     return (f * f);
 }
 
-inline bool sphere_line_intersection(
-    float x1, float y1, float z1,
-    float x2, float y2, float z2,
-    float x3, float y3, float z3, float r)
+inline bool sphere_line_intersection(float x1,
+                                     float y1,
+                                     float z1,
+                                     float x2,
+                                     float y2,
+                                     float z2,
+                                     float x3,
+                                     float y3,
+                                     float z3,
+                                     float r)
 {
 
     // x1,y1,z1  P1 coordinates (point of line)
@@ -364,9 +379,7 @@ inline bool sphere_line_intersection(
         return (0);
     a = square(x2 - x1) + square(y2 - y1) + square(z2 - z1);
     b = 2 * ((x2 - x1) * (x1 - x3) + (y2 - y1) * (y1 - y3) + (z2 - z1) * (z1 - z3));
-    c = square(x3) + square(y3) +
-        square(z3) + square(x1) +
-        square(y1) + square(z1) -
+    c = square(x3) + square(y3) + square(z3) + square(x1) + square(y1) + square(z1) -
         2 * (x3 * x1 + y3 * y1 + z3 * z1) - square(r);
     i = b * b - 4 * a * c;
 
@@ -377,8 +390,7 @@ inline bool sphere_line_intersection(
     return (1);
 }
 
-inline bool sphere_line_intersection(
-    XYZ* p1, XYZ* p2, XYZ* p3, float* r)
+inline bool sphere_line_intersection(XYZ* p1, XYZ* p2, XYZ* p3, float* r)
 {
 
     // x1,p1->y,p1->z  P1 coordinates (point of line)
@@ -406,9 +418,7 @@ inline bool sphere_line_intersection(
         return (0);
     a = square(p2->x - p1->x) + square(p2->y - p1->y) + square(p2->z - p1->z);
     b = 2 * ((p2->x - p1->x) * (p1->x - p3->x) + (p2->y - p1->y) * (p1->y - p3->y) + (p2->z - p1->z) * (p1->z - p3->z));
-    c = square(p3->x) + square(p3->y) +
-        square(p3->z) + square(p1->x) +
-        square(p1->y) + square(p1->z) -
+    c = square(p3->x) + square(p3->y) + square(p3->z) + square(p1->x) + square(p1->y) + square(p1->z) -
         2 * (p3->x * p1->x + p3->y * p1->y + p3->z * p1->z) - square(*r);
     i = b * b - 4 * a * c;
 

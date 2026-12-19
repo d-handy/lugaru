@@ -167,13 +167,21 @@ void Weapon::doStuff(int i)
             tempvel.x = float(abs(Random() % 100) - 50) / 20;
             tempvel.y = float(abs(Random() % 100) - 50) / 20;
             tempvel.z = float(abs(Random() % 100) - 50) / 20;
-            Sprite::MakeSprite(splintersprite, position + (tippoint - position) * ((float)j - 8) / 32, tempvel * .5, 115 / 255, 73 / 255, 12 / 255, .1, 1);
+            Sprite::MakeSprite(splintersprite,
+                               position + (tippoint - position) * ((float)j - 8) / 32,
+                               tempvel * .5,
+                               115 / 255,
+                               73 / 255,
+                               12 / 255,
+                               .1,
+                               1);
         }
         if (owner != -1) {
             Person::players[owner]->weaponactive = -1;
             Person::players[owner]->num_weapons--;
             if (Person::players[owner]->num_weapons) {
-                Person::players[owner]->weaponids[0] = Person::players[owner]->weaponids[Person::players[owner]->num_weapons];
+                Person::players[owner]->weaponids[0] =
+                    Person::players[owner]->weaponids[Person::players[owner]->num_weapons];
                 if (Person::players[owner]->weaponstuck == Person::players[owner]->num_weapons) {
                     Person::players[owner]->weaponstuck = 0;
                 }
@@ -195,15 +203,23 @@ void Weapon::doStuff(int i)
         whichpatchx = position.x / (terrain.size / subdivision * terrain.scale);
         whichpatchz = position.z / (terrain.size / subdivision * terrain.scale);
         if (whichpatchx > 0 && whichpatchz > 0 && whichpatchx < subdivision && whichpatchz < subdivision) {
-            for (unsigned int j = 0; j < terrain.patchobjects[whichpatchx][whichpatchz].size(); j++) { // check for collision
+            for (unsigned int j = 0; j < terrain.patchobjects[whichpatchx][whichpatchz].size();
+                 j++) { // check for collision
                 unsigned int k = terrain.patchobjects[whichpatchx][whichpatchz][j];
                 start = oldtippoint;
                 end = tippoint;
-                whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                whichhit = Object::objects[k]->model.LineCheck(
+                    &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                 if (whichhit != -1) {
                     if (Object::objects[k]->type == treetrunktype) {
-                        Object::objects[k]->model.MakeDecal(breakdecal, DoRotation(colpoint - Object::objects[k]->position, 0, -Object::objects[k]->yaw, 0), .1, 1, Random() % 360);
-                        normalrot = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0);
+                        Object::objects[k]->model.MakeDecal(
+                            breakdecal,
+                            DoRotation(colpoint - Object::objects[k]->position, 0, -Object::objects[k]->yaw, 0),
+                            .1,
+                            1,
+                            Random() % 360);
+                        normalrot = DoRotation(
+                            Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0);
                         velocity = 0;
                         if (type == knife) {
                             position = colpoint - normalrot * .1;
@@ -254,11 +270,20 @@ void Weapon::doStuff(int i)
         if (velocity.x || velocity.y || velocity.z) {
             for (unsigned j = 0; j < Person::players.size(); j++) {
                 footvel = 0;
-                footpoint = DoRotation((Person::players[j]->jointPos(abdomen) + Person::players[j]->jointPos(neck)) / 2, 0, Person::players[j]->yaw, 0) * Person::players[j]->scale + Person::players[j]->coords;
+                footpoint = DoRotation((Person::players[j]->jointPos(abdomen) + Person::players[j]->jointPos(neck)) / 2,
+                                       0,
+                                       Person::players[j]->yaw,
+                                       0) *
+                                Person::players[j]->scale +
+                            Person::players[j]->coords;
                 if (owner == -1 && distsqflat(&position, &Person::players[j]->coords) < 1.5 &&
                     distsq(&position, &Person::players[j]->coords) < 4 && Person::players[j]->weaponstuck == -1 &&
                     !Person::players[j]->skeleton.free && (int(j) != oldowner)) {
-                    if ((Person::players[j]->aitype != attacktypecutoff || abs(Random() % 6) == 0 || (Person::players[j]->animTarget != backhandspringanim && Person::players[j]->animTarget != rollanim && Person::players[j]->animTarget != flipanim && Random() % 2 == 0)) && !missed) {
+                    if ((Person::players[j]->aitype != attacktypecutoff || abs(Random() % 6) == 0 ||
+                         (Person::players[j]->animTarget != backhandspringanim &&
+                          Person::players[j]->animTarget != rollanim && Person::players[j]->animTarget != flipanim &&
+                          Random() % 2 == 0)) &&
+                        !missed) {
                         if (Person::players[j]->catchKnife()) {
                             emit_sound_at(knifedrawsound, Person::players[j]->coords, 128.);
 
@@ -308,7 +333,8 @@ void Weapon::doStuff(int i)
                                 }
                                 Person::players[j]->damage += 200 / Person::players[j]->armorhigh;
                                 Person::players[j]->deathbleeding = 1;
-                                Person::players[j]->bloodloss += (200 + abs((float)(Random() % 40)) - 20) / Person::players[j]->armorhigh;
+                                Person::players[j]->bloodloss +=
+                                    (200 + abs((float)(Random() % 40)) - 20) / Person::players[j]->armorhigh;
                                 owner = j;
                                 bloody = 2;
                                 blooddrip = 5;
@@ -374,15 +400,30 @@ void Weapon::doStuff(int i)
                 terrainlight = terrain.getLighting(position.x, position.z);
                 if (environment == snowyenvironment) {
                     if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                        Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x, terrainlight.y, terrainlight.z, .5, .7);
+                        Sprite::MakeSprite(
+                            cloudsprite, position, velocity, terrainlight.x, terrainlight.y, terrainlight.z, .5, .7);
                     }
                 } else if (environment == grassyenvironment) {
                     if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                        Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x * 90 / 255, terrainlight.y * 70 / 255, terrainlight.z * 8 / 255, .5, .5);
+                        Sprite::MakeSprite(cloudsprite,
+                                           position,
+                                           velocity,
+                                           terrainlight.x * 90 / 255,
+                                           terrainlight.y * 70 / 255,
+                                           terrainlight.z * 8 / 255,
+                                           .5,
+                                           .5);
                     }
                 } else if (environment == desertenvironment) {
                     if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                        Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x * 190 / 255, terrainlight.y * 170 / 255, terrainlight.z * 108 / 255, .5, .7);
+                        Sprite::MakeSprite(cloudsprite,
+                                           position,
+                                           velocity,
+                                           terrainlight.x * 190 / 255,
+                                           terrainlight.y * 170 / 255,
+                                           terrainlight.z * 108 / 255,
+                                           .5,
+                                           .7);
                     }
                 }
 
@@ -422,7 +463,7 @@ void Weapon::doStuff(int i)
         }
     }
 
-    //Sword physics
+    // Sword physics
     XYZ mid;
     XYZ oldmid;
     XYZ oldmid2;
@@ -431,11 +472,11 @@ void Weapon::doStuff(int i)
     multiplier /= 10;
     for (int l = 0; l < 10; l++) {
         if (owner == -1 && (velocity.x || velocity.y || velocity.z) && physics) {
-            //move
+            // move
             position += velocity * multiplier;
             tippoint += tipvelocity * multiplier;
 
-            //Length constrain
+            // Length constrain
             midp = (position * mass + tippoint * tipmass) / (mass + tipmass);
             vel = tippoint - midp;
             Normalise(&vel);
@@ -450,7 +491,7 @@ void Weapon::doStuff(int i)
             position = newpoint1;
             tippoint = newpoint2;
 
-            //Object collisions
+            // Object collisions
             whichpatchx = (position.x) / (terrain.size / subdivision * terrain.scale);
             whichpatchz = (position.z) / (terrain.size / subdivision * terrain.scale);
             if (whichpatchx > 0 && whichpatchz > 0 && whichpatchx < subdivision && whichpatchz < subdivision) {
@@ -461,7 +502,8 @@ void Weapon::doStuff(int i)
                         if (type == staff) {
                             start = tippoint - (position - tippoint) / 5;
                             end = position + (position - tippoint) / 30;
-                            whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                            whichhit = Object::objects[k]->model.LineCheck(
+                                &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                             if (whichhit != -1) {
                                 XYZ diff;
                                 diff = (colpoint - position);
@@ -476,7 +518,8 @@ void Weapon::doStuff(int i)
                         } else {
                             start = position - (tippoint - position) / 5;
                             end = tippoint + (tippoint - position) / 30;
-                            whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                            whichhit = Object::objects[k]->model.LineCheck(
+                                &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                             if (whichhit != -1) {
                                 XYZ diff;
                                 diff = (colpoint - tippoint);
@@ -493,15 +536,21 @@ void Weapon::doStuff(int i)
 
                     start = oldposition;
                     end = position;
-                    whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                    whichhit = Object::objects[k]->model.LineCheck(
+                        &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                     if (whichhit != -1) {
                         hitsomething = 1;
                         position = colpoint;
-                        terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0) * -1;
+                        terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal,
+                                                   0,
+                                                   Object::objects[k]->yaw,
+                                                   0) *
+                                        -1;
                         ReflectVector(&velocity, &terrainnormal);
                         position += terrainnormal * .002;
 
-                        bounceness = terrainnormal * findLength(&velocity) * (abs(normaldotproduct(velocity, terrainnormal)));
+                        bounceness =
+                            terrainnormal * findLength(&velocity) * (abs(normaldotproduct(velocity, terrainnormal)));
                         if (findLengthfast(&velocity) < findLengthfast(&bounceness)) {
                             bounceness = 0;
                         }
@@ -526,15 +575,21 @@ void Weapon::doStuff(int i)
                     }
                     start = oldtippoint;
                     end = tippoint;
-                    whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                    whichhit = Object::objects[k]->model.LineCheck(
+                        &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                     if (whichhit != -1) {
                         hitsomething = 1;
                         tippoint = colpoint;
-                        terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0) * -1;
+                        terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal,
+                                                   0,
+                                                   Object::objects[k]->yaw,
+                                                   0) *
+                                        -1;
                         ReflectVector(&tipvelocity, &terrainnormal);
                         tippoint += terrainnormal * .002;
 
-                        bounceness = terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
+                        bounceness = terrainnormal * findLength(&tipvelocity) *
+                                     (abs(normaldotproduct(tipvelocity, terrainnormal)));
                         if (findLengthfast(&tipvelocity) < findLengthfast(&bounceness)) {
                             bounceness = 0;
                         }
@@ -558,7 +613,9 @@ void Weapon::doStuff(int i)
                         }
                     }
 
-                    if ((Object::objects[k]->type != boxtype && Object::objects[k]->type != platformtype && Object::objects[k]->type != walltype && Object::objects[k]->type != weirdtype) || Object::objects[k]->pitch != 0) {
+                    if ((Object::objects[k]->type != boxtype && Object::objects[k]->type != platformtype &&
+                         Object::objects[k]->type != walltype && Object::objects[k]->type != weirdtype) ||
+                        Object::objects[k]->pitch != 0) {
                         for (int m = 0; m < 2; m++) {
                             mid = (position * (21 + (float)m * 10) + tippoint * (19 - (float)m * 10)) / 40;
                             oldmid2 = mid;
@@ -566,14 +623,20 @@ void Weapon::doStuff(int i)
 
                             start = oldmid;
                             end = mid;
-                            whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                            whichhit = Object::objects[k]->model.LineCheck(
+                                &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                             if (whichhit != -1) {
                                 hitsomething = 1;
                                 mid = colpoint;
-                                terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0) * -1;
+                                terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal,
+                                                           0,
+                                                           Object::objects[k]->yaw,
+                                                           0) *
+                                                -1;
                                 ReflectVector(&velocity, &terrainnormal);
 
-                                bounceness = terrainnormal * findLength(&velocity) * (abs(normaldotproduct(velocity, terrainnormal)));
+                                bounceness = terrainnormal * findLength(&velocity) *
+                                             (abs(normaldotproduct(velocity, terrainnormal)));
                                 if (findLengthfast(&velocity) < findLengthfast(&bounceness)) {
                                     bounceness = 0;
                                 }
@@ -604,14 +667,20 @@ void Weapon::doStuff(int i)
 
                             start = oldmid;
                             end = mid;
-                            whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                            whichhit = Object::objects[k]->model.LineCheck(
+                                &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                             if (whichhit != -1) {
                                 hitsomething = 1;
                                 mid = colpoint;
-                                terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal, 0, Object::objects[k]->yaw, 0) * -1;
+                                terrainnormal = DoRotation(Object::objects[k]->model.Triangles[whichhit].facenormal,
+                                                           0,
+                                                           Object::objects[k]->yaw,
+                                                           0) *
+                                                -1;
                                 ReflectVector(&tipvelocity, &terrainnormal);
 
-                                bounceness = terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
+                                bounceness = terrainnormal * findLength(&tipvelocity) *
+                                             (abs(normaldotproduct(tipvelocity, terrainnormal)));
                                 if (findLengthfast(&tipvelocity) < findLengthfast(&bounceness)) {
                                     bounceness = 0;
                                 }
@@ -639,14 +708,27 @@ void Weapon::doStuff(int i)
                     } else {
                         start = position;
                         end = tippoint;
-                        whichhit = Object::objects[k]->model.LineCheck(&start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
+                        whichhit = Object::objects[k]->model.LineCheck(
+                            &start, &end, &colpoint, &Object::objects[k]->position, &Object::objects[k]->yaw);
                         if (whichhit != -1) {
                             hitsomething = 1;
                             closestdistance = -1;
                             closestswordpoint = colpoint;
-                            point[0] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 0), 0, Object::objects[k]->yaw, 0) + Object::objects[k]->position;
-                            point[1] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 1), 0, Object::objects[k]->yaw, 0) + Object::objects[k]->position;
-                            point[2] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 2), 0, Object::objects[k]->yaw, 0) + Object::objects[k]->position;
+                            point[0] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 0),
+                                                  0,
+                                                  Object::objects[k]->yaw,
+                                                  0) +
+                                       Object::objects[k]->position;
+                            point[1] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 1),
+                                                  0,
+                                                  Object::objects[k]->yaw,
+                                                  0) +
+                                       Object::objects[k]->position;
+                            point[2] = DoRotation(Object::objects[k]->model.getTriangleVertex(whichhit, 2),
+                                                  0,
+                                                  Object::objects[k]->yaw,
+                                                  0) +
+                                       Object::objects[k]->position;
                             if (DistancePointLine(&closestswordpoint, &point[0], &point[1], &distance, &colpoint)) {
                                 if (distance < closestdistance || closestdistance == -1) {
                                     closestpoint = colpoint;
@@ -678,7 +760,7 @@ void Weapon::doStuff(int i)
                     }
                 }
             }
-            //Terrain collisions
+            // Terrain collisions
             whichhit = terrain.lineTerrain(oldposition, position, &colpoint);
             if (whichhit != -1 || position.y < terrain.getHeight(position.x, position.z)) {
                 hitsomething = 1;
@@ -719,23 +801,46 @@ void Weapon::doStuff(int i)
                     } else {
                         whichsound = footstepsound + abs(Random() % 2);
                     }
-                    emit_sound_at(whichsound, position,
-                                  findLengthfast(&bounceness) * (terrain.getOpacity(position.x, position.z) > .2 ? 128. : 32.));
+                    emit_sound_at(whichsound,
+                                  position,
+                                  findLengthfast(&bounceness) *
+                                      (terrain.getOpacity(position.x, position.z) > .2 ? 128. : 32.));
 
                     if (terrain.getOpacity(position.x, position.z) < .2) {
                         XYZ terrainlight;
                         terrainlight = terrain.getLighting(position.x, position.z);
                         if (environment == snowyenvironment) {
                             if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x, terrainlight.y, terrainlight.z, .5, .7);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   position,
+                                                   velocity,
+                                                   terrainlight.x,
+                                                   terrainlight.y,
+                                                   terrainlight.z,
+                                                   .5,
+                                                   .7);
                             }
                         } else if (environment == grassyenvironment) {
                             if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x * 90 / 255, terrainlight.y * 70 / 255, terrainlight.z * 8 / 255, .5, .5);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   position,
+                                                   velocity,
+                                                   terrainlight.x * 90 / 255,
+                                                   terrainlight.y * 70 / 255,
+                                                   terrainlight.z * 8 / 255,
+                                                   .5,
+                                                   .5);
                             }
                         } else if (environment == desertenvironment) {
                             if (distsq(&position, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, position, velocity, terrainlight.x * 190 / 255, terrainlight.y * 170 / 255, terrainlight.z * 108 / 255, .5, .7);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   position,
+                                                   velocity,
+                                                   terrainlight.x * 190 / 255,
+                                                   terrainlight.y * 170 / 255,
+                                                   terrainlight.z * 108 / 255,
+                                                   .5,
+                                                   .7);
                             }
                         }
                     }
@@ -752,7 +857,8 @@ void Weapon::doStuff(int i)
                 terrainnormal = terrain.getNormal(tippoint.x, tippoint.z);
                 ReflectVector(&tipvelocity, &terrainnormal);
                 tippoint += terrainnormal * .002;
-                bounceness = terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
+                bounceness =
+                    terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
                 if (findLengthfast(&tipvelocity) < findLengthfast(&bounceness)) {
                     bounceness = 0;
                 }
@@ -780,30 +886,53 @@ void Weapon::doStuff(int i)
                     } else {
                         whichsound = footstepsound + abs(Random() % 2);
                     }
-                    emit_sound_at(whichsound, tippoint,
-                                  findLengthfast(&bounceness) * (terrain.getOpacity(tippoint.x, tippoint.z) > .2 ? 128. : 32.));
+                    emit_sound_at(whichsound,
+                                  tippoint,
+                                  findLengthfast(&bounceness) *
+                                      (terrain.getOpacity(tippoint.x, tippoint.z) > .2 ? 128. : 32.));
 
                     if (terrain.getOpacity(tippoint.x, tippoint.z) < .2) {
                         XYZ terrainlight;
                         terrainlight = terrain.getLighting(tippoint.x, tippoint.z);
                         if (environment == snowyenvironment) {
                             if (distsq(&tippoint, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, tippoint, tipvelocity, terrainlight.x, terrainlight.y, terrainlight.z, .5, .7);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   tippoint,
+                                                   tipvelocity,
+                                                   terrainlight.x,
+                                                   terrainlight.y,
+                                                   terrainlight.z,
+                                                   .5,
+                                                   .7);
                             }
                         } else if (environment == grassyenvironment) {
                             if (distsq(&tippoint, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, tippoint, tipvelocity, terrainlight.x * 90 / 255, terrainlight.y * 70 / 255, terrainlight.z * 8 / 255, .5, .5);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   tippoint,
+                                                   tipvelocity,
+                                                   terrainlight.x * 90 / 255,
+                                                   terrainlight.y * 70 / 255,
+                                                   terrainlight.z * 8 / 255,
+                                                   .5,
+                                                   .5);
                             }
                         } else if (environment == desertenvironment) {
                             if (distsq(&tippoint, &viewer) < viewdistance * viewdistance / 4) {
-                                Sprite::MakeSprite(cloudsprite, tippoint, tipvelocity, terrainlight.x * 190 / 255, terrainlight.y * 170 / 255, terrainlight.z * 108 / 255, .5, .7);
+                                Sprite::MakeSprite(cloudsprite,
+                                                   tippoint,
+                                                   tipvelocity,
+                                                   terrainlight.x * 190 / 255,
+                                                   terrainlight.y * 170 / 255,
+                                                   terrainlight.z * 108 / 255,
+                                                   .5,
+                                                   .7);
                             }
                         }
                     }
                 }
             }
 
-            //Edges
+            // Edges
             mid = position + tippoint;
             mid /= 2;
             mid += (position - mid) / 20;
@@ -814,7 +943,7 @@ void Weapon::doStuff(int i)
 
                 terrainnormal = terrain.getNormal(mid.x, mid.z);
                 ReflectVector(&velocity, &terrainnormal);
-                //mid+=terrainnormal*.002;
+                // mid+=terrainnormal*.002;
                 bounceness = terrainnormal * findLength(&velocity) * (abs(normaldotproduct(velocity, terrainnormal)));
                 if (findLengthfast(&velocity) < findLengthfast(&bounceness)) {
                     bounceness = 0;
@@ -844,10 +973,10 @@ void Weapon::doStuff(int i)
                     } else {
                         whichsound = footstepsound + abs(Random() % 2);
                     }
-                    emit_sound_at(whichsound, mid,
-                                  findLengthfast(&bounceness) * (terrain.getOpacity(position.x, position.z) > .2
-                                                                     ? 128.
-                                                                     : 32.));
+                    emit_sound_at(whichsound,
+                                  mid,
+                                  findLengthfast(&bounceness) *
+                                      (terrain.getOpacity(position.x, position.z) > .2 ? 128. : 32.));
                 }
                 position += (mid - oldmid) * 20;
             }
@@ -862,8 +991,9 @@ void Weapon::doStuff(int i)
 
                 terrainnormal = terrain.getNormal(mid.x, mid.z);
                 ReflectVector(&tipvelocity, &terrainnormal);
-                //mid+=terrainnormal*.002;
-                bounceness = terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
+                // mid+=terrainnormal*.002;
+                bounceness =
+                    terrainnormal * findLength(&tipvelocity) * (abs(normaldotproduct(tipvelocity, terrainnormal)));
                 if (findLengthfast(&tipvelocity) < findLengthfast(&bounceness)) {
                     bounceness = 0;
                 }
@@ -892,18 +1022,18 @@ void Weapon::doStuff(int i)
                     } else {
                         whichsound = footstepsound + abs(Random() % 2);
                     }
-                    emit_sound_at(whichsound, mid,
-                                  findLengthfast(&bounceness) * (terrain.getOpacity(position.x, position.z) > .2
-                                                                     ? 128.
-                                                                     : 32.));
+                    emit_sound_at(whichsound,
+                                  mid,
+                                  findLengthfast(&bounceness) *
+                                      (terrain.getOpacity(position.x, position.z) > .2 ? 128. : 32.));
                 }
                 tippoint += (mid - oldmid) * 20;
             }
-            //Gravity
+            // Gravity
             velocity.y += gravity * multiplier;
             tipvelocity.y += gravity * multiplier;
 
-            //Rotation
+            // Rotation
             XYZ temppoint1, temppoint2;
             float distance;
 
@@ -926,7 +1056,7 @@ void Weapon::doStuff(int i)
                 rotation1 = 360 - rotation1;
             }
 
-            //Stop moving
+            // Stop moving
             if (findLengthfast(&velocity) < .3 && findLengthfast(&tipvelocity) < .3 && hitsomething) {
                 freetime += multiplier;
             }
@@ -975,7 +1105,14 @@ void Weapon::doStuff(int i)
                     normalrot.y = 1;
                 }
             }
-            Sprite::MakeSprite(weaponflamesprite, position + tippoint * (((float)abs(Random() % 100)) / 600 + .05), normalrot, 1, 1, 1, (.6 + (float)abs(Random() % 100) / 200 - .25) * 1 / 3, 1);
+            Sprite::MakeSprite(weaponflamesprite,
+                               position + tippoint * (((float)abs(Random() % 100)) / 600 + .05),
+                               normalrot,
+                               1,
+                               1,
+                               1,
+                               (.6 + (float)abs(Random() % 100) / 200 - .25) * 1 / 3,
+                               1);
             Sprite::setLastSpriteSpeed(4);
             Sprite::setLastSpriteAlivetime(.3);
         }
@@ -990,7 +1127,15 @@ void Weapon::doStuff(int i)
             if (Random() % 50 == 0 && distsq(&position, &viewer) > 80) {
                 XYZ shinepoint;
                 shinepoint = position + (tippoint - position) * (((float)abs(Random() % 100)) / 100);
-                Sprite::MakeSprite(weaponshinesprite, shinepoint, normalrot, 1, 1, 1, (.1 + (float)abs(Random() % 100) / 200 - .25) * 1 / 3 * fast_sqrt(findDistance(&shinepoint, &viewer)), 1);
+                Sprite::MakeSprite(weaponshinesprite,
+                                   shinepoint,
+                                   normalrot,
+                                   1,
+                                   1,
+                                   1,
+                                   (.1 + (float)abs(Random() % 100) / 200 - .25) * 1 / 3 *
+                                       fast_sqrt(findDistance(&shinepoint, &viewer)),
+                                   1);
                 Sprite::setLastSpriteSpeed(4);
                 Sprite::setLastSpriteAlivetime(.3);
             }
@@ -1000,7 +1145,7 @@ void Weapon::doStuff(int i)
 
 void Weapons::DoStuff()
 {
-    //Move
+    // Move
     int i = 0;
     for (std::vector<Weapon>::iterator weapon = begin(); weapon != end(); ++weapon) {
         weapon->doStuff(i++);
@@ -1024,18 +1169,26 @@ void Weapon::draw()
             }
         } else {
             if (Person::players[owner]->occluded < 25) {
-                if ((frustum.SphereInFrustum(Person::players[owner]->coords.x, Person::players[owner]->coords.y + Person::players[owner]->scale * 3, Person::players[owner]->coords.z, Person::players[owner]->scale * 8) && distsq(&viewer, &Person::players[owner]->coords) < viewdistance * viewdistance) || Person::players[owner]->skeleton.free == 3) {
+                if ((frustum.SphereInFrustum(Person::players[owner]->coords.x,
+                                             Person::players[owner]->coords.y + Person::players[owner]->scale * 3,
+                                             Person::players[owner]->coords.z,
+                                             Person::players[owner]->scale * 8) &&
+                     distsq(&viewer, &Person::players[owner]->coords) < viewdistance * viewdistance) ||
+                    Person::players[owner]->skeleton.free == 3) {
                     draw = true;
                 }
             }
-            if (
-                (Person::players[owner]->animTarget == knifeslashstartanim ||
+            if ((Person::players[owner]->animTarget == knifeslashstartanim ||
                  Person::players[owner]->animTarget == swordsneakattackanim ||
                  (Person::players[owner]->animCurrent == staffhitanim && Person::players[owner]->frameCurrent > 1) ||
-                 (Person::players[owner]->animCurrent == staffhitreversedanim && Person::players[owner]->frameCurrent > 1) ||
-                 (Person::players[owner]->animCurrent == staffspinhitanim && Person::players[owner]->frameCurrent > 1) ||
-                 (Person::players[owner]->animCurrent == staffspinhitreversedanim && Person::players[owner]->frameCurrent > 1) ||
-                 (Person::players[owner]->animCurrent == staffgroundsmashanim && Person::players[owner]->frameCurrent > 1) ||
+                 (Person::players[owner]->animCurrent == staffhitreversedanim &&
+                  Person::players[owner]->frameCurrent > 1) ||
+                 (Person::players[owner]->animCurrent == staffspinhitanim &&
+                  Person::players[owner]->frameCurrent > 1) ||
+                 (Person::players[owner]->animCurrent == staffspinhitreversedanim &&
+                  Person::players[owner]->frameCurrent > 1) ||
+                 (Person::players[owner]->animCurrent == staffgroundsmashanim &&
+                  Person::players[owner]->frameCurrent > 1) ||
                  (Person::players[owner]->animTarget == swordslashanim && Person::players[owner]->frameTarget < 7) ||
                  Person::players[owner]->animTarget == crouchstabanim ||
                  Person::players[owner]->animTarget == swordslashreversalanim ||
@@ -1043,8 +1196,7 @@ void Weapon::draw()
                  Person::players[owner]->animTarget == knifefollowanim ||
                  Person::players[owner]->animTarget == swordgroundstabanim ||
                  Person::players[owner]->animTarget == knifethrowanim) &&
-                Person::players[owner]->animTarget == lastdrawnanim &&
-                !Person::players[owner]->skeleton.free) {
+                Person::players[owner]->animTarget == lastdrawnanim && !Person::players[owner]->skeleton.free) {
                 drawhowmany = 10;
             } else {
                 drawhowmany = 1;
@@ -1070,24 +1222,73 @@ void Weapon::draw()
                 glPushMatrix();
                 glColor4f(terrainlight.x, terrainlight.y, terrainlight.z, j / drawhowmany);
                 if (owner == -1) {
-                    glTranslatef(position.x * (((float)(j)) / drawhowmany) + lastdrawnposition.x * (1 - ((float)(j)) / drawhowmany), position.y * (((float)(j)) / drawhowmany) + lastdrawnposition.y * (1 - ((float)(j)) / drawhowmany), position.z * (((float)(j)) / drawhowmany) + lastdrawnposition.z * (1 - ((float)(j)) / drawhowmany));
+                    glTranslatef(position.x * (((float)(j)) / drawhowmany) +
+                                     lastdrawnposition.x * (1 - ((float)(j)) / drawhowmany),
+                                 position.y * (((float)(j)) / drawhowmany) +
+                                     lastdrawnposition.y * (1 - ((float)(j)) / drawhowmany),
+                                 position.z * (((float)(j)) / drawhowmany) +
+                                     lastdrawnposition.z * (1 - ((float)(j)) / drawhowmany));
                 } else {
-                    glTranslatef(position.x * (((float)(j)) / drawhowmany) + lastdrawnposition.x * (1 - ((float)(j)) / drawhowmany), position.y * (((float)(j)) / drawhowmany) - .02 + lastdrawnposition.y * (1 - ((float)(j)) / drawhowmany), position.z * (((float)(j)) / drawhowmany) + lastdrawnposition.z * (1 - ((float)(j)) / drawhowmany));
+                    glTranslatef(position.x * (((float)(j)) / drawhowmany) +
+                                     lastdrawnposition.x * (1 - ((float)(j)) / drawhowmany),
+                                 position.y * (((float)(j)) / drawhowmany) - .02 +
+                                     lastdrawnposition.y * (1 - ((float)(j)) / drawhowmany),
+                                 position.z * (((float)(j)) / drawhowmany) +
+                                     lastdrawnposition.z * (1 - ((float)(j)) / drawhowmany));
                 }
-                glRotatef(bigrotation * (((float)(j)) / drawhowmany) + lastdrawnbigrotation * (1 - ((float)(j)) / drawhowmany), 0, 1, 0);
-                glRotatef(bigtilt2 * (((float)(j)) / drawhowmany) + lastdrawnbigtilt2 * (1 - ((float)(j)) / drawhowmany), 1, 0, 0);
-                glRotatef(bigtilt * (((float)(j)) / drawhowmany) + lastdrawnbigtilt * (1 - ((float)(j)) / drawhowmany), 0, 0, 1);
-                glRotatef(-rotation1 * (((float)(j)) / drawhowmany) - lastdrawnrotation1 * (1 - ((float)(j)) / drawhowmany) + 90, 0, 1, 0);
-                glRotatef(-rotation2 * (((float)(j)) / drawhowmany) - lastdrawnrotation2 * (1 - ((float)(j)) / drawhowmany) + 90, 0, 0, 1);
-                glRotatef(-rotation3 * (((float)(j)) / drawhowmany) - lastdrawnrotation3 * (1 - ((float)(j)) / drawhowmany), 0, 1, 0);
-                glRotatef(smallrotation * (((float)(j)) / drawhowmany) + lastdrawnsmallrotation * (1 - ((float)(j)) / drawhowmany), 1, 0, 0);
-                glRotatef(smallrotation2 * (((float)(j)) / drawhowmany) + lastdrawnsmallrotation2 * (1 - ((float)(j)) / drawhowmany), 0, 1, 0);
+                glRotatef(bigrotation * (((float)(j)) / drawhowmany) +
+                              lastdrawnbigrotation * (1 - ((float)(j)) / drawhowmany),
+                          0,
+                          1,
+                          0);
+                glRotatef(bigtilt2 * (((float)(j)) / drawhowmany) +
+                              lastdrawnbigtilt2 * (1 - ((float)(j)) / drawhowmany),
+                          1,
+                          0,
+                          0);
+                glRotatef(bigtilt * (((float)(j)) / drawhowmany) + lastdrawnbigtilt * (1 - ((float)(j)) / drawhowmany),
+                          0,
+                          0,
+                          1);
+                glRotatef(-rotation1 * (((float)(j)) / drawhowmany) -
+                              lastdrawnrotation1 * (1 - ((float)(j)) / drawhowmany) + 90,
+                          0,
+                          1,
+                          0);
+                glRotatef(-rotation2 * (((float)(j)) / drawhowmany) -
+                              lastdrawnrotation2 * (1 - ((float)(j)) / drawhowmany) + 90,
+                          0,
+                          0,
+                          1);
+                glRotatef(-rotation3 * (((float)(j)) / drawhowmany) -
+                              lastdrawnrotation3 * (1 - ((float)(j)) / drawhowmany),
+                          0,
+                          1,
+                          0);
+                glRotatef(smallrotation * (((float)(j)) / drawhowmany) +
+                              lastdrawnsmallrotation * (1 - ((float)(j)) / drawhowmany),
+                          1,
+                          0,
+                          0);
+                glRotatef(smallrotation2 * (((float)(j)) / drawhowmany) +
+                              lastdrawnsmallrotation2 * (1 - ((float)(j)) / drawhowmany),
+                          0,
+                          1,
+                          0);
 
                 if (owner != -1) {
-                    if (Person::players[owner]->animTarget == staffhitanim || Person::players[owner]->animCurrent == staffhitanim || Person::players[owner]->animTarget == staffhitreversedanim || Person::players[owner]->animCurrent == staffhitreversedanim) {
+                    if (Person::players[owner]->animTarget == staffhitanim ||
+                        Person::players[owner]->animCurrent == staffhitanim ||
+                        Person::players[owner]->animTarget == staffhitreversedanim ||
+                        Person::players[owner]->animCurrent == staffhitreversedanim) {
                         glTranslatef(0, 0, -.3);
                     }
-                    if (Person::players[owner]->animTarget == staffgroundsmashanim || Person::players[owner]->animCurrent == staffgroundsmashanim || Person::players[owner]->animTarget == staffspinhitreversedanim || Person::players[owner]->animCurrent == staffspinhitreversedanim || Person::players[owner]->animTarget == staffspinhitanim || Person::players[owner]->animCurrent == staffspinhitanim) {
+                    if (Person::players[owner]->animTarget == staffgroundsmashanim ||
+                        Person::players[owner]->animCurrent == staffgroundsmashanim ||
+                        Person::players[owner]->animTarget == staffspinhitreversedanim ||
+                        Person::players[owner]->animCurrent == staffspinhitreversedanim ||
+                        Person::players[owner]->animTarget == staffspinhitanim ||
+                        Person::players[owner]->animCurrent == staffspinhitanim) {
                         glTranslatef(0, 0, -.1);
                     }
                 }
@@ -1201,6 +1402,4 @@ int Weapons::Draw()
     return 0;
 }
 
-Weapons::Weapons()
-{
-}
+Weapons::Weapons() {}

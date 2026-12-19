@@ -108,14 +108,14 @@ bool LineFacet(XYZ p1, XYZ p2, XYZ pa, XYZ pb, XYZ pc, XYZ* p)
     static float denom, mu;
     static XYZ n;
 
-    //Calculate the parameters for the plane
+    // Calculate the parameters for the plane
     n.x = (pb.y - pa.y) * (pc.z - pa.z) - (pb.z - pa.z) * (pc.y - pa.y);
     n.y = (pb.z - pa.z) * (pc.x - pa.x) - (pb.x - pa.x) * (pc.z - pa.z);
     n.z = (pb.x - pa.x) * (pc.y - pa.y) - (pb.y - pa.y) * (pc.x - pa.x);
     Normalise(&n);
     d = -n.x * pa.x - n.y * pa.y - n.z * pa.z;
 
-    //Calculate the position on the line that intersects the plane
+    // Calculate the position on the line that intersects the plane
     denom = n.x * (p2.x - p1.x) + n.y * (p2.y - p1.y) + n.z * (p2.z - p1.z);
     if (fabs(denom) < 0.0000001) { // Line and plane don't intersect
         return 0;
@@ -141,14 +141,14 @@ float LineFacetd(XYZ p1, XYZ p2, XYZ pa, XYZ pb, XYZ pc, XYZ* p)
     static float denom, mu;
     static XYZ n;
 
-    //Calculate the parameters for the plane
+    // Calculate the parameters for the plane
     n.x = (pb.y - pa.y) * (pc.z - pa.z) - (pb.z - pa.z) * (pc.y - pa.y);
     n.y = (pb.z - pa.z) * (pc.x - pa.x) - (pb.x - pa.x) * (pc.z - pa.z);
     n.z = (pb.x - pa.x) * (pc.y - pa.y) - (pb.y - pa.y) * (pc.x - pa.x);
     Normalise(&n);
     d = -n.x * pa.x - n.y * pa.y - n.z * pa.z;
 
-    //Calculate the position on the line that intersects the plane
+    // Calculate the position on the line that intersects the plane
     denom = n.x * (p2.x - p1.x) + n.y * (p2.y - p1.y) + n.z * (p2.z - p1.z);
     if (fabs(denom) < 0.0000001) { // Line and plane don't intersect
         return 0;
@@ -173,10 +173,10 @@ float LineFacetd(XYZ p1, XYZ p2, XYZ pa, XYZ pb, XYZ pc, XYZ n, XYZ* p)
     static float d;
     static float denom, mu;
 
-    //Calculate the parameters for the plane
+    // Calculate the parameters for the plane
     d = -n.x * pa.x - n.y * pa.y - n.z * pa.z;
 
-    //Calculate the position on the line that intersects the plane
+    // Calculate the position on the line that intersects the plane
     denom = n.x * (p2.x - p1.x) + n.y * (p2.y - p1.y) + n.z * (p2.z - p1.z);
     if (fabs(denom) < 0.0000001) { // Line and plane don't intersect
         return 0;
@@ -201,14 +201,14 @@ float LineFacetd(XYZ* p1, XYZ* p2, XYZ* pa, XYZ* pb, XYZ* pc, XYZ* p)
     static float denom, mu;
     static XYZ n;
 
-    //Calculate the parameters for the plane
+    // Calculate the parameters for the plane
     n.x = (pb->y - pa->y) * (pc->z - pa->z) - (pb->z - pa->z) * (pc->y - pa->y);
     n.y = (pb->z - pa->z) * (pc->x - pa->x) - (pb->x - pa->x) * (pc->z - pa->z);
     n.z = (pb->x - pa->x) * (pc->y - pa->y) - (pb->y - pa->y) * (pc->x - pa->x);
     Normalise(&n);
     d = -n.x * pa->x - n.y * pa->y - n.z * pa->z;
 
-    //Calculate the position on the line that intersects the plane
+    // Calculate the position on the line that intersects the plane
     denom = n.x * (p2->x - p1->x) + n.y * (p2->y - p1->y) + n.z * (p2->z - p1->z);
     if (fabs(denom) < 0.0000001) { // Line and plane don't intersect
         return 0;
@@ -232,10 +232,10 @@ float LineFacetd(XYZ* p1, XYZ* p2, XYZ* pa, XYZ* pb, XYZ* pc, XYZ* n, XYZ* p)
     static float d;
     static float denom, mu;
 
-    //Calculate the parameters for the plane
+    // Calculate the parameters for the plane
     d = -n->x * pa->x - n->y * pa->y - n->z * pa->z;
 
-    //Calculate the position on the line that intersects the plane
+    // Calculate the position on the line that intersects the plane
     denom = n->x * (p2->x - p1->x) + n->y * (p2->y - p1->y) + n->z * (p2->z - p1->z);
     if (fabs(denom) < 0.0000001) { // Line and plane don't intersect
         return 0;

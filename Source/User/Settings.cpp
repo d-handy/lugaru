@@ -202,12 +202,12 @@ bool LoadSettings()
         if (!strncmp(setting, "Screenwidth", 11)) {
             ipstream >> kContextWidth;
             if (kContextWidth < (int)minscreenwidth || kContextWidth > (int)maxscreenwidth) {
-               kContextWidth = (int)minscreenwidth;
+                kContextWidth = (int)minscreenwidth;
             }
         } else if (!strncmp(setting, "Screenheight", 12)) {
             ipstream >> kContextHeight;
             if (kContextHeight < (int)minscreenheight || kContextHeight > (int)maxscreenheight) {
-               kContextHeight = (int)minscreenheight;
+                kContextHeight = (int)minscreenheight;
             }
         } else if (!strncmp(setting, "Fullscreen", 10)) {
             ipstream >> fullscreen;
@@ -296,7 +296,9 @@ bool LoadSettings()
         }
 
         if (ipstream.fail()) {
-            fprintf(stderr, "Error reading config file: EOF reached when trying to read value for setting '%s'.\n", setting);
+            fprintf(stderr,
+                    "Error reading config file: EOF reached when trying to read value for setting '%s'.\n",
+                    setting);
             ipstream.close();
             return false;
         }

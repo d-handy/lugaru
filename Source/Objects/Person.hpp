@@ -47,10 +47,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 
 struct InvalidPersonException : public exception
 {
-    const char* what() const throw()
-    {
-        return "Invalid weapon number";
-    }
+    const char* what() const throw() { return "Invalid weapon number"; }
 };
 
 class Person : public enable_shared_from_this<Person>
@@ -383,7 +380,15 @@ public:
     {
         skeleton.drawmodel.textureptr.bind();
         glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, skeleton.skinsize, skeleton.skinsize, 0, GL_RGB, GL_UNSIGNED_BYTE, &skeleton.skinText[0]);
+        glTexImage2D(GL_TEXTURE_2D,
+                     0,
+                     GL_RGB,
+                     skeleton.skinsize,
+                     skeleton.skinsize,
+                     0,
+                     GL_RGB,
+                     GL_UNSIGNED_BYTE,
+                     &skeleton.skinText[0]);
     }
 
     int SphereCheck(XYZ* p1, float radius, XYZ* p, XYZ* move, float* rotate, Model* model);

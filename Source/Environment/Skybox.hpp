@@ -24,7 +24,6 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Graphic/Texture.hpp"
 #include "Graphic/gamegl.hpp"
 #include "Math/XYZ.hpp"
-#include "Math/XYZ.hpp"
 #include "Utils/ImageIO.hpp"
 
 class SkyBox
@@ -32,8 +31,12 @@ class SkyBox
 public:
     Texture front, left, back, right, up, down;
 
-    void load(const std::string& ffront, const std::string& fleft, const std::string& fback,
-              const std::string& fright, const std::string& fup, const std::string& fdown);
+    void load(const std::string& ffront,
+              const std::string& fleft,
+              const std::string& fback,
+              const std::string& fright,
+              const std::string& fup,
+              const std::string& fdown);
     void draw();
 
     SkyBox() {}

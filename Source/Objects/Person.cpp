@@ -453,22 +453,22 @@ void Person::changeCreatureType(person_type type)
 void Person::skeletonLoad()
 {
     skeleton.id = id;
-    skeleton.Load(
-        PersonType::types[creature].figureFileName,
-        PersonType::types[creature].lowFigureFileName,
-        PersonType::types[creature].clothesFileName,
-        PersonType::types[creature].modelFileNames[0],
-        PersonType::types[creature].modelFileNames[1],
-        PersonType::types[creature].modelFileNames[2],
-        PersonType::types[creature].modelFileNames[3],
-        PersonType::types[creature].modelFileNames[4],
-        PersonType::types[creature].modelFileNames[5],
-        PersonType::types[creature].modelFileNames[6],
-        PersonType::types[creature].lowModelFileName,
-        PersonType::types[creature].modelClothesFileName,
-        PersonType::types[creature].clothes);
+    skeleton.Load(PersonType::types[creature].figureFileName,
+                  PersonType::types[creature].lowFigureFileName,
+                  PersonType::types[creature].clothesFileName,
+                  PersonType::types[creature].modelFileNames[0],
+                  PersonType::types[creature].modelFileNames[1],
+                  PersonType::types[creature].modelFileNames[2],
+                  PersonType::types[creature].modelFileNames[3],
+                  PersonType::types[creature].modelFileNames[4],
+                  PersonType::types[creature].modelFileNames[5],
+                  PersonType::types[creature].modelFileNames[6],
+                  PersonType::types[creature].lowModelFileName,
+                  PersonType::types[creature].modelClothesFileName,
+                  PersonType::types[creature].clothes);
 
-    skeleton.drawmodel.textureptr.load(PersonType::types[creature].skins[whichskin], 1, &skeleton.skinText[0], &skeleton.skinsize);
+    skeleton.drawmodel.textureptr.load(
+        PersonType::types[creature].skins[whichskin], 1, &skeleton.skinText[0], &skeleton.skinsize);
 }
 
 void Person::setProportions(float head, float body, float arms, float legs)
@@ -500,7 +500,10 @@ XYZ Person::getProportionXYZ(int part) const
  */
 void Person::CheckKick()
 {
-    if (!(hasvictim && (animTarget == rabbitkickanim && victim && victim != this->shared_from_this() && frameCurrent >= 2 && animCurrent == rabbitkickanim) && distsq(&coords, &victim->coords) < 1.2 && !victim->skeleton.free)) {
+    if (!(hasvictim &&
+          (animTarget == rabbitkickanim && victim && victim != this->shared_from_this() && frameCurrent >= 2 &&
+           animCurrent == rabbitkickanim) &&
+          distsq(&coords, &victim->coords) < 1.2 && !victim->skeleton.free)) {
         return;
     }
 
@@ -572,7 +575,11 @@ void Person::CatchFire()
             flatfacing = skeleton.joints[howmany].position * scale + coords;
         } else {
             flatvelocity = velocity;
-            flatfacing = DoRotation(DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale + coords;
+            flatfacing =
+                DoRotation(
+                    DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) *
+                    scale +
+                coords;
         }
         Sprite::MakeSprite(flamesprite, flatfacing, flatvelocity, 1, 1, 1, 2, 1);
     }
@@ -597,9 +604,8 @@ int Person::getIdle()
         return PersonType::types[creature].animTalkIdle;
     }
     if (hasvictim && (victim != this->shared_from_this())) {
-        if ((!victim->dead && victim->aitype != passivetype &&
-             victim->aitype != searchtype && aitype != passivetype && aitype != searchtype &&
-             victim->id < Person::players.size())) {
+        if ((!victim->dead && victim->aitype != passivetype && victim->aitype != searchtype && aitype != passivetype &&
+             aitype != searchtype && victim->id < Person::players.size())) {
             if ((isPlayerControlled() && (stunned <= 0) && !hasWeapon()) || pause) {
                 return PersonType::types[creature].animFightIdle;
             }
@@ -622,7 +628,8 @@ int Person::getIdle()
             }
         }
     }
-    if ((damage > permanentdamage || damage > damagetolerance * .8 || deathbleeding > 0) && PersonType::types[creature].hasAnimHurtIdle()) {
+    if ((damage > permanentdamage || damage > damagetolerance * .8 || deathbleeding > 0) &&
+        PersonType::types[creature].hasAnimHurtIdle()) {
         return PersonType::types[creature].animHurtIdle;
     }
     if (howactive == typesitting) {
@@ -695,8 +702,7 @@ int Person::getLandhard()
  * USES:
  * Person::DoAnimations
  */
-static void
-SolidHitBonus(int playerid)
+static void SolidHitBonus(int playerid)
 {
     if (bonustime < 1.5 && bonus >= solidhit && bonus <= megacombo) {
         award_bonus(playerid, bonus == megacombo ? bonus : bonus + 1);
@@ -720,16 +726,37 @@ void Person::DoBlood(float howmuch, int which)
                 // emit blood particles
                 bloodvel = 0;
                 if (skeleton.free) {
-                    bloodvel -= DoRotation(skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
-                    bloodvel += DoRotation(jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
+                    bloodvel -= DoRotation(
+                        skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
+                    bloodvel +=
+                        DoRotation(
+                            jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
                     Sprite::MakeSprite(bloodsprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
                     Sprite::MakeSprite(bloodflamesprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
                 } else {
                     bloodvel.z = 10;
-                    bloodvel = DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
-                    bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
-                    Sprite::MakeSprite(bloodsprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
-                    Sprite::MakeSprite(bloodflamesprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
+                    bloodvel =
+                        DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
+                    bloodvel +=
+                        DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
+                    Sprite::MakeSprite(bloodsprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .05,
+                                       1);
+                    Sprite::MakeSprite(bloodflamesprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .3,
+                                       1);
                 }
             }
             if (Random() % 2 == 0) { // 50% chance
@@ -738,18 +765,39 @@ void Person::DoBlood(float howmuch, int which)
                         // emit teeth particles
                         bloodvel = 0;
                         if (skeleton.free) {
-                            bloodvel -= DoRotation(skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
-                            bloodvel += DoRotation(jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
+                            bloodvel -= DoRotation(skeleton.forward * 10 * scale,
+                                                   ((float)(Random() % 100)) / 4,
+                                                   ((float)(Random() % 100)) / 4,
+                                                   0);
+                            bloodvel += DoRotation(jointVel(head),
+                                                   ((float)(Random() % 100)) / 4,
+                                                   yaw + ((float)(Random() % 100)) / 4,
+                                                   0) *
+                                        scale;
                         } else {
                             bloodvel.z = 10;
-                            bloodvel = DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
-                            bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
+                            bloodvel =
+                                DoRotation(
+                                    bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                                scale;
+                            bloodvel +=
+                                DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) *
+                                scale;
                         }
                         bloodvel *= .2;
                         if (skeleton.free) {
-                            Sprite::MakeSprite(splintersprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
+                            Sprite::MakeSprite(
+                                splintersprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
                         } else {
-                            Sprite::MakeSprite(splintersprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
+                            Sprite::MakeSprite(splintersprite,
+                                               DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale +
+                                                   coords,
+                                               bloodvel,
+                                               1,
+                                               1,
+                                               1,
+                                               .05,
+                                               1);
                         }
                         Sprite::setLastSpriteSpecial(3); // sets it to teeth
                     }
@@ -761,7 +809,9 @@ void Person::DoBlood(float howmuch, int which)
             bleeding = howmuch + (float)abs(Random() % 100) / 200 - .25;
             bleedxint = 0;
             bleedyint = 0;
-            while (PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] > which + 4 || PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] < which - 4 || bleedxint < 10 || bleedyint < 10 || bleedxint > 500 || bleedyint > 500) {
+            while (PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] > which + 4 ||
+                   PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] < which - 4 ||
+                   bleedxint < 10 || bleedyint < 10 || bleedxint > 500 || bleedyint > 500) {
                 bleedxint = abs(Random() % 512);
                 bleedyint = abs(Random() % 512);
             }
@@ -832,16 +882,37 @@ void Person::DoBloodBig(float howmuch, int which)
                 // FIXME: copypaste from above
                 bloodvel = 0;
                 if (skeleton.free) {
-                    bloodvel -= DoRotation(skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
-                    bloodvel += DoRotation(jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
+                    bloodvel -= DoRotation(
+                        skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
+                    bloodvel +=
+                        DoRotation(
+                            jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
                     Sprite::MakeSprite(bloodsprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
                     Sprite::MakeSprite(bloodflamesprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
                 } else {
                     bloodvel.z = 10;
-                    bloodvel = DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
-                    bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
-                    Sprite::MakeSprite(bloodsprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
-                    Sprite::MakeSprite(bloodflamesprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
+                    bloodvel =
+                        DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
+                    bloodvel +=
+                        DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
+                    Sprite::MakeSprite(bloodsprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .05,
+                                       1);
+                    Sprite::MakeSprite(bloodflamesprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .3,
+                                       1);
                 }
             }
         }
@@ -878,7 +949,8 @@ void Person::DoBloodBig(float howmuch, int which)
         GLubyte color;
         for (i = 0; i < 512; i++) {
             for (j = 0; j < 512; j++) {
-                if (PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] <= which + 4 && PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] >= which - 4) {
+                if (PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] <= which + 4 &&
+                    PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] >= which - 4) {
                     if (i < startx) {
                         startx = i;
                     }
@@ -928,7 +1000,10 @@ void Person::DoBloodBig(float howmuch, int which)
         int where;
         for (i = startx; i < endx; i++) {
             for (j = starty; j < endy; j++) {
-                if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] <= which + 4 && PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] >= which - 4) {
+                if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                          (j * texdetailint - offsety) * 3 + 0] <= which + 4 &&
+                    PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                          (j * texdetailint - offsety) * 3 + 0] >= which - 4) {
                     color = Random() % 85 + 170;
                     where = i * skeleton.skinsize * 3 + j * 3;
                     if (skeleton.skinText[where + 0] > color / 2) {
@@ -944,7 +1019,9 @@ void Person::DoBloodBig(float howmuch, int which)
 
         bleedxint = 0;
         bleedyint = 0;
-        while (PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] > which + 4 || PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] < which - 4 || bleedxint < 10 || bleedyint < 10 || bleedxint > 500 || bleedyint > 500) {
+        while (PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] > which + 4 ||
+               PersonType::types[creature].bloodText[bleedxint * 512 * 3 + bleedyint * 3 + 0] < which - 4 ||
+               bleedxint < 10 || bleedyint < 10 || bleedxint > 500 || bleedyint > 500) {
             bleedxint = abs(Random() % 512);
             bleedyint = abs(Random() % 512);
         }
@@ -970,7 +1047,8 @@ void Person::DoBloodBig(float howmuch, int which)
     deathbleeding += bleeding;
     bloodloss += bleeding * 3;
 
-    if (!Tutorial::active && !isPlayerControlled() && bloodloss > damagetolerance * 2 / 3 && bloodloss < damagetolerance && creature == rabbittype) {
+    if (!Tutorial::active && !isPlayerControlled() && bloodloss > damagetolerance * 2 / 3 &&
+        bloodloss < damagetolerance && creature == rabbittype) {
         if (abs(Random() % 2) == 0) {
             aitype = gethelptype;
             lastseentime = 12;
@@ -1005,7 +1083,7 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
         if (!skeleton.free) {
             where = DoRotation(where, 0, -yaw, 0);
         }
-        //where=scale;
+        // where=scale;
         startpoint = where;
         startpoint.y += 100;
         endpoint = where;
@@ -1048,8 +1126,12 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
         gyy.x = skeleton.drawmodel.Triangles[whichtri].gy[0];
         gyy.y = skeleton.drawmodel.Triangles[whichtri].gy[1];
         gyy.z = skeleton.drawmodel.Triangles[whichtri].gy[2];
-        coordsx = skeleton.drawmodel.Triangles[whichtri].gx[0] * bary.x + skeleton.drawmodel.Triangles[whichtri].gx[1] * bary.y + skeleton.drawmodel.Triangles[whichtri].gx[2] * bary.z;
-        coordsy = skeleton.drawmodel.Triangles[whichtri].gy[0] * bary.x + skeleton.drawmodel.Triangles[whichtri].gy[1] * bary.y + skeleton.drawmodel.Triangles[whichtri].gy[2] * bary.z;
+        coordsx = skeleton.drawmodel.Triangles[whichtri].gx[0] * bary.x +
+                  skeleton.drawmodel.Triangles[whichtri].gx[1] * bary.y +
+                  skeleton.drawmodel.Triangles[whichtri].gx[2] * bary.z;
+        coordsy = skeleton.drawmodel.Triangles[whichtri].gy[0] * bary.x +
+                  skeleton.drawmodel.Triangles[whichtri].gy[1] * bary.y +
+                  skeleton.drawmodel.Triangles[whichtri].gy[2] * bary.z;
 
         if (bleeding <= 0 && spurt) {
             spurt = 0;
@@ -1058,16 +1140,37 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
                 // FIXME: more copypaste code
                 bloodvel = 0;
                 if (skeleton.free) {
-                    bloodvel -= DoRotation(skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
-                    bloodvel += DoRotation(jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
+                    bloodvel -= DoRotation(
+                        skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0);
+                    bloodvel +=
+                        DoRotation(
+                            jointVel(head), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
                     Sprite::MakeSprite(bloodsprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
                     Sprite::MakeSprite(bloodflamesprite, jointPos(head) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
                 } else {
                     bloodvel.z = 10;
-                    bloodvel = DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
-                    bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
-                    Sprite::MakeSprite(bloodsprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
-                    Sprite::MakeSprite(bloodflamesprite, DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .3, 1);
+                    bloodvel =
+                        DoRotation(bloodvel, ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
+                    bloodvel +=
+                        DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
+                    Sprite::MakeSprite(bloodsprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .05,
+                                       1);
+                    Sprite::MakeSprite(bloodflamesprite,
+                                       DoRotation((jointPos(head) + jointPos(neck)) / 2, 0, yaw, 0) * scale + coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .3,
+                                       1);
                 }
             }
         }
@@ -1085,7 +1188,8 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
         GLubyte color;
         for (i = 0; i < 512; i++) {
             for (j = 0; j < 512; j++) {
-                if (PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] <= which + 4 && PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] >= which - 4) {
+                if (PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] <= which + 4 &&
+                    PersonType::types[creature].bloodText[i * 512 * 3 + j * 3 + 0] >= which - 4) {
                     if (i < startx) {
                         startx = i;
                     }
@@ -1134,7 +1238,10 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
         int where;
         for (i = startx; i < endx; i++) {
             for (j = starty; j < endy; j++) {
-                if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] <= which + 4 && PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] >= which - 4) {
+                if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                          (j * texdetailint - offsety) * 3 + 0] <= which + 4 &&
+                    PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                          (j * texdetailint - offsety) * 3 + 0] >= which - 4) {
                     color = Random() % 85 + 170;
                     where = i * skeleton.skinsize * 3 + j * 3;
                     if (skeleton.skinText[where + 0] > color / 2) {
@@ -1142,7 +1249,10 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
                     }
                     skeleton.skinText[where + 1] = 0;
                     skeleton.skinText[where + 2] = 0;
-                } else if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] <= 160 + 4 && PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 + (j * texdetailint - offsety) * 3 + 0] >= 160 - 4) {
+                } else if (PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                                 (j * texdetailint - offsety) * 3 + 0] <= 160 + 4 &&
+                           PersonType::types[creature].bloodText[(i * texdetailint - offsetx) * 512 * 3 +
+                                                                 (j * texdetailint - offsety) * 3 + 0] >= 160 - 4) {
                     color = Random() % 85 + 170;
                     where = i * skeleton.skinsize * 3 + j * 3;
                     if (skeleton.skinText[where + 0] > color / 2) {
@@ -1178,7 +1288,8 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
     deathbleeding += bleeding;
     bloodloss += bleeding * 3;
 
-    if (!Tutorial::active && !isPlayerControlled() && bloodloss > damagetolerance * 2 / 3 && bloodloss < damagetolerance && creature == rabbittype) {
+    if (!Tutorial::active && !isPlayerControlled() && bloodloss > damagetolerance * 2 / 3 &&
+        bloodloss < damagetolerance && creature == rabbittype) {
         if (abs(Random() % 2) == 0) {
             aitype = gethelptype;
             lastseentime = 12;
@@ -1198,11 +1309,13 @@ bool Person::DoBloodBigWhere(float howmuch, int which, XYZ where)
  */
 void Person::Reverse()
 {
-    if (!((victim->isPlayerControlled() || hostiletime > 1 || staggerdelay <= 0) && victim->animTarget != jumpupanim && victim->animTarget != jumpdownanim && (!Tutorial::active || cananger) && hostile)) {
+    if (!((victim->isPlayerControlled() || hostiletime > 1 || staggerdelay <= 0) && victim->animTarget != jumpupanim &&
+          victim->animTarget != jumpdownanim && (!Tutorial::active || cananger) && hostile)) {
         return;
     }
 
-    if (normaldotproduct(victim->facing, victim->coords - coords) > 0 && (victim->id != 0 || difficulty >= 2) && (creature != wolftype || victim->creature == wolftype)) {
+    if (normaldotproduct(victim->facing, victim->coords - coords) > 0 && (victim->id != 0 || difficulty >= 2) &&
+        (creature != wolftype || victim->creature == wolftype)) {
         return;
     }
 
@@ -1230,7 +1343,8 @@ void Person::Reverse()
         victim->animCurrent = upunchreversalanim;
         victim->animTarget = upunchreversalanim;
     }
-    if (animTarget == staffhitanim && distsq(&victim->coords, &coords) < 2 && ((victim->id == 0 && victim->crouchkeydown) || Random() % 4 == 0)) {
+    if (animTarget == staffhitanim && distsq(&victim->coords, &coords) < 2 &&
+        ((victim->id == 0 && victim->crouchkeydown) || Random() % 4 == 0)) {
         if (victim->hasWeapon()) {
             victim->throwtogglekeydown = 1;
             XYZ tempVelocity = victim->velocity * .2;
@@ -1257,7 +1371,8 @@ void Person::Reverse()
         victim->animCurrent = staffhitreversalanim;
         victim->animTarget = staffhitreversalanim;
     }
-    if (animTarget == staffspinhitanim && distsq(&victim->coords, &coords) < 2 && ((victim->id == 0 && victim->crouchkeydown) || Random() % 2 == 0)) {
+    if (animTarget == staffspinhitanim && distsq(&victim->coords, &coords) < 2 &&
+        ((victim->id == 0 && victim->crouchkeydown) || Random() % 2 == 0)) {
         if (victim->hasWeapon()) {
             victim->throwtogglekeydown = 1;
             XYZ tempVelocity = victim->velocity * .2;
@@ -1283,7 +1398,8 @@ void Person::Reverse()
         victim->animCurrent = staffspinhitreversalanim;
         victim->animTarget = staffspinhitreversalanim;
     }
-    if (animTarget == swordslashanim && distsq(&victim->coords, &coords) < 2 && ((victim->id == 0 && victim->crouchkeydown) || Random() % 4 == 0)) {
+    if (animTarget == swordslashanim && distsq(&victim->coords, &coords) < 2 &&
+        ((victim->id == 0 && victim->crouchkeydown) || Random() % 4 == 0)) {
         if (victim->hasWeapon()) {
             victim->throwtogglekeydown = 1;
             XYZ tempVelocity = victim->velocity * .2;
@@ -1309,7 +1425,8 @@ void Person::Reverse()
         victim->animCurrent = swordslashreversalanim;
         victim->animTarget = swordslashreversalanim;
     }
-    if (animTarget == knifeslashstartanim && distsq(&victim->coords, &coords) < 2 && (victim->id == 0 || Random() % 4 == 0)) {
+    if (animTarget == knifeslashstartanim && distsq(&victim->coords, &coords) < 2 &&
+        (victim->id == 0 || Random() % 4 == 0)) {
         if (victim->hasWeapon()) {
             victim->throwtogglekeydown = 1;
             XYZ tempVelocity = victim->velocity * .2;
@@ -1335,7 +1452,8 @@ void Person::Reverse()
         victim->animCurrent = knifeslashreversalanim;
         victim->animTarget = knifeslashreversalanim;
     }
-    if (animTarget != knifeslashstartanim && animTarget != staffhitanim && animTarget != staffspinhitanim && animTarget != winduppunchanim && animTarget != wolfslapanim && animTarget != swordslashanim) {
+    if (animTarget != knifeslashstartanim && animTarget != staffhitanim && animTarget != staffspinhitanim &&
+        animTarget != winduppunchanim && animTarget != wolfslapanim && animTarget != swordslashanim) {
         victim->targettilt2 = targettilt2;
         victim->frameCurrent = frameCurrent;
         victim->frameTarget = frameTarget;
@@ -1363,7 +1481,8 @@ void Person::Reverse()
         victim->victim = this->shared_from_this();
         victim->targetyaw = targetyaw + 180;
     }
-    if ((animTarget == swordslashanim || animTarget == staffhitanim || animTarget == staffspinhitanim) && victim->hasWeapon()) {
+    if ((animTarget == swordslashanim || animTarget == staffhitanim || animTarget == staffspinhitanim) &&
+        victim->hasWeapon()) {
         animTarget = swordslashparriedanim;
         parriedrecently = .4;
         victim->parriedrecently = 0;
@@ -1450,8 +1569,10 @@ void Person::Reverse()
         }
     }
     if (hasvictim) {
-        if (animTarget == knifeslashstartanim || animTarget == swordslashanim || animTarget == staffhitanim || animTarget == staffspinhitanim) {
-            if ((animTarget != staffhitanim && animTarget != staffspinhitanim) || distsq(&coords, &victim->coords) > .2) {
+        if (animTarget == knifeslashstartanim || animTarget == swordslashanim || animTarget == staffhitanim ||
+            animTarget == staffspinhitanim) {
+            if ((animTarget != staffhitanim && animTarget != staffspinhitanim) ||
+                distsq(&coords, &victim->coords) > .2) {
                 victim->animTarget = dodgebackanim;
                 victim->frameTarget = 0;
                 victim->target = 0;
@@ -1524,7 +1645,8 @@ void Person::DoDamage(float howmuch)
     }
 
     // reset bonuses
-    if (id == 0 && (bonus == solidhit || bonus == twoxcombo || bonus == threexcombo || bonus == fourxcombo || bonus == megacombo)) {
+    if (id == 0 && (bonus == solidhit || bonus == twoxcombo || bonus == threexcombo || bonus == fourxcombo ||
+                    bonus == megacombo)) {
         bonus = 0;
     }
 
@@ -1556,7 +1678,8 @@ void Person::DoDamage(float howmuch)
     if (aitype == passivetype && damage < damagetolerance && ((!Tutorial::active || cananger) && hostile)) {
         aitype = attacktypecutoff;
     }
-    if (!Tutorial::active && !isPlayerControlled() && damage < damagetolerance && damage > damagetolerance * 2 / 3 && creature == rabbittype) {
+    if (!Tutorial::active && !isPlayerControlled() && damage < damagetolerance && damage > damagetolerance * 2 / 3 &&
+        creature == rabbittype) {
         if (abs(Random() % 2) == 0) {
             aitype = gethelptype;
             lastseentime = 12;
@@ -1575,7 +1698,11 @@ void Person::DoDamage(float howmuch)
                 flatfacing2 = skeleton.joints[i].position * scale + coords;
             } else {
                 flatvelocity2 = velocity;
-                flatfacing2 = DoRotation(DoRotation(DoRotation(skeleton.joints[i].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale + coords;
+                flatfacing2 =
+                    DoRotation(
+                        DoRotation(DoRotation(skeleton.joints[i].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) *
+                        scale +
+                    coords;
             }
             flatvelocity2.x += (float)(abs(Random() % 100) - 50) / 10;
             flatvelocity2.y += (float)(abs(Random() % 100) - 50) / 10;
@@ -1641,7 +1768,7 @@ void Person::DoHead()
 
     if (!freeze && !winfreeze) {
 
-        //head facing
+        // head facing
         targetheadyaw = (float)((int)((0 - yaw - targetheadyaw + 180) * 100) % 36000) / 100;
         targetheadpitch = (float)((int)(targetheadpitch * 100) % 36000) / 100;
 
@@ -1717,12 +1844,15 @@ void Person::DoHead()
 
         facing = 0;
         facing.z = -1;
-        if (animTarget != bounceidleanim && animTarget != fightidleanim && animTarget != wolfidle && animTarget != knifefightidleanim && animTarget != drawrightanim && animTarget != drawleftanim && animTarget != walkanim) {
+        if (animTarget != bounceidleanim && animTarget != fightidleanim && animTarget != wolfidle &&
+            animTarget != knifefightidleanim && animTarget != drawrightanim && animTarget != drawleftanim &&
+            animTarget != walkanim) {
             facing = DoRotation(facing, headpitch * .4, 0, 0);
             facing = DoRotation(facing, 0, headyaw * .4, 0);
         }
 
-        if (animTarget == bounceidleanim || animTarget == fightidleanim || animTarget == wolfidle || animTarget == knifefightidleanim || animTarget == drawrightanim || animTarget == drawleftanim) {
+        if (animTarget == bounceidleanim || animTarget == fightidleanim || animTarget == wolfidle ||
+            animTarget == knifefightidleanim || animTarget == drawrightanim || animTarget == drawleftanim) {
             facing = DoRotation(facing, headpitch * .8, 0, 0);
             facing = DoRotation(facing, 0, headyaw * .8, 0);
         }
@@ -1733,9 +1863,10 @@ void Person::DoHead()
         }
 
         skeleton.specialforward[0] = facing;
-        //skeleton.specialforward[0]=DoRotation(facing,0,yaw,0);
+        // skeleton.specialforward[0]=DoRotation(facing,0,yaw,0);
         for (unsigned i = 0; i < skeleton.muscles.size(); i++) {
-            if (skeleton.muscles[i].visible && (skeleton.muscles[i].parent1->label == head || skeleton.muscles[i].parent2->label == head)) {
+            if (skeleton.muscles[i].visible &&
+                (skeleton.muscles[i].parent1->label == head || skeleton.muscles[i].parent2->label == head)) {
                 skeleton.FindRotationMuscle(i, animTarget);
             }
         }
@@ -1799,7 +1930,8 @@ void Person::RagDoll(bool checkcollision)
         for (unsigned i = 0; i < skeleton.joints.size(); i++) {
             skeleton.joints[i].delay = 0;
             skeleton.joints[i].locked = 0;
-            skeleton.joints[i].position = DoRotation(DoRotation(DoRotation(skeleton.joints[i].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0);
+            skeleton.joints[i].position =
+                DoRotation(DoRotation(DoRotation(skeleton.joints[i].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0);
             if (!isnormal(skeleton.joints[i].position.x)) {
                 skeleton.joints[i].position = DoRotation(skeleton.joints[i].position, 0, yaw, 0);
             }
@@ -1816,7 +1948,8 @@ void Person::RagDoll(bool checkcollision)
             skeleton.joints[i].velchange = 0;
         }
         skeleton.DoConstraints(&coords, &scale);
-        if (Animation::animations[animCurrent].height == lowheight || Animation::animations[animTarget].height == lowheight) {
+        if (Animation::animations[animCurrent].height == lowheight ||
+            Animation::animations[animTarget].height == lowheight) {
             skeleton.DoConstraints(&coords, &scale);
             skeleton.DoConstraints(&coords, &scale);
             skeleton.DoConstraints(&coords, &scale);
@@ -1834,8 +1967,23 @@ void Person::RagDoll(bool checkcollision)
         speed *= speedmult;
 
         for (unsigned i = 0; i < skeleton.joints.size(); i++) {
-            if ((Animation::animations[animCurrent].attack != reversed || animCurrent == swordslashreversedanim) && animCurrent != rabbitkickanim && !isLanding() && !wasLanding() && Animation::animations[animCurrent].height == Animation::animations[animTarget].height) {
-                skeleton.joints[i].velocity = velocity / scale + facing * 5 + DoRotation(DoRotation(DoRotation((targetFrame().joints[i].position - currentFrame().joints[i].position) * speed, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0);
+            if ((Animation::animations[animCurrent].attack != reversed || animCurrent == swordslashreversedanim) &&
+                animCurrent != rabbitkickanim && !isLanding() && !wasLanding() &&
+                Animation::animations[animCurrent].height == Animation::animations[animTarget].height) {
+                skeleton.joints[i].velocity =
+                    velocity / scale + facing * 5 +
+                    DoRotation(
+                        DoRotation(
+                            DoRotation((targetFrame().joints[i].position - currentFrame().joints[i].position) * speed,
+                                       0,
+                                       0,
+                                       tilt),
+                            tilt2,
+                            0,
+                            0),
+                        0,
+                        yaw,
+                        0);
             } else {
                 skeleton.joints[i].velocity = velocity / scale + facing * 5;
             }
@@ -1874,7 +2022,12 @@ void Person::RagDoll(bool checkcollision)
                 i = terrain.patchobjects[whichpatchx][whichpatchz][l];
                 lowpoint = coords;
                 lowpoint.y += 1;
-                if (SphereCheck(&lowpoint, 3, &colpoint, &Object::objects[i]->position, &Object::objects[i]->yaw, &Object::objects[i]->model) != -1) {
+                if (SphereCheck(&lowpoint,
+                                3,
+                                &colpoint,
+                                &Object::objects[i]->position,
+                                &Object::objects[i]->yaw,
+                                &Object::objects[i]->model) != -1) {
                     coords.x = lowpoint.x;
                     coords.z = lowpoint.z;
                 }
@@ -1943,14 +2096,35 @@ void Person::FootLand(bodypart whichfoot, float opacity)
             terrainlight = terrain.getLighting(footpoint.x, footpoint.z);
             if (distsq(&footpoint, &viewer) < viewdistance * viewdistance / 4) {
                 if (environment == snowyenvironment) {
-                    Sprite::MakeSprite(cloudsprite, footpoint, footvel * .6, terrainlight.x, terrainlight.y, terrainlight.z, .5, .7 * opacity);
+                    Sprite::MakeSprite(cloudsprite,
+                                       footpoint,
+                                       footvel * .6,
+                                       terrainlight.x,
+                                       terrainlight.y,
+                                       terrainlight.z,
+                                       .5,
+                                       .7 * opacity);
                     if (detail == 2) {
                         terrain.MakeDecal(footprintdecal, footpoint, .2, 1 * opacity, yaw);
                     }
                 } else if (environment == grassyenvironment) {
-                    Sprite::MakeSprite(cloudsprite, footpoint, footvel * .6, terrainlight.x * 90 / 255, terrainlight.y * 70 / 255, terrainlight.z * 8 / 255, .5, .5 * opacity);
+                    Sprite::MakeSprite(cloudsprite,
+                                       footpoint,
+                                       footvel * .6,
+                                       terrainlight.x * 90 / 255,
+                                       terrainlight.y * 70 / 255,
+                                       terrainlight.z * 8 / 255,
+                                       .5,
+                                       .5 * opacity);
                 } else if (environment == desertenvironment) {
-                    Sprite::MakeSprite(cloudsprite, footpoint, footvel * .6, terrainlight.x * 190 / 255, terrainlight.y * 170 / 255, terrainlight.z * 108 / 255, .5, .7 * opacity);
+                    Sprite::MakeSprite(cloudsprite,
+                                       footpoint,
+                                       footvel * .6,
+                                       terrainlight.x * 190 / 255,
+                                       terrainlight.y * 170 / 255,
+                                       terrainlight.z * 108 / 255,
+                                       .5,
+                                       .7 * opacity);
                     if (detail == 2) {
                         terrain.MakeDecal(footprintdecal, footpoint, .2, .25 * opacity, yaw);
                     }
@@ -2017,14 +2191,16 @@ void Person::DoAnimations()
                 OPENAL_3D_SetAttributes(channels[whooshsound], gLoc);
                 OPENAL_SetVolume(channels[whooshsound], 64 * findLength(&velocity) / 5);
             }
-            if (((velocity.y < -15) || (crouchkeydown && velocity.y < -8)) && abs(velocity.y) * 4 > fast_sqrt(velocity.x * velocity.x * velocity.z * velocity.z)) {
+            if (((velocity.y < -15) || (crouchkeydown && velocity.y < -8)) &&
+                abs(velocity.y) * 4 > fast_sqrt(velocity.x * velocity.x * velocity.z * velocity.z)) {
                 landhard = 1;
             }
             if (!crouchkeydown && velocity.y >= -15) {
                 landhard = 0;
             }
         }
-        if ((animCurrent == jumpupanim || animTarget == jumpdownanim) /*&&velocity.y<40*/ && !isFlip() && (!isLanding() && !isLandhard()) && ((crouchkeydown && !crouchtogglekeydown))) {
+        if ((animCurrent == jumpupanim || animTarget == jumpdownanim) /*&&velocity.y<40*/ && !isFlip() &&
+            (!isLanding() && !isLandhard()) && ((crouchkeydown && !crouchtogglekeydown))) {
             XYZ targfacing;
             targfacing = 0;
             targfacing.z = 1;
@@ -2054,7 +2230,8 @@ void Person::DoAnimations()
                 feint = 0;
             }
         } else {
-            if (!crouchtogglekeydown && Animation::animations[animTarget].attack == reversed && isPlayerControlled() && (escapednum < 2 || reversaltrain)) {
+            if (!crouchtogglekeydown && Animation::animations[animTarget].attack == reversed && isPlayerControlled() &&
+                (escapednum < 2 || reversaltrain)) {
                 feint = 1;
             }
             if (!isFlip()) {
@@ -2062,7 +2239,8 @@ void Person::DoAnimations()
             }
         }
 
-        if (Animation::animations[animTarget].attack || animCurrent == getupfrombackanim || animCurrent == getupfromfrontanim) {
+        if (Animation::animations[animTarget].attack || animCurrent == getupfrombackanim ||
+            animCurrent == getupfromfrontanim) {
             if (detail) {
                 normalsupdatedelay = 0;
             }
@@ -2077,10 +2255,12 @@ void Person::DoAnimations()
             }
 
             if (animTarget == rabbittacklinganim && frameTarget == 1) {
-                if (victim->aitype == attacktypecutoff && victim->stunned <= 0 && victim->surprised <= 0 && victim->id != 0) {
+                if (victim->aitype == attacktypecutoff && victim->stunned <= 0 && victim->surprised <= 0 &&
+                    victim->id != 0) {
                     Reverse();
                 }
-                if (animTarget == rabbittacklinganim && frameTarget == 1 && !victim->isCrouch() && victim->animTarget != backhandspringanim) {
+                if (animTarget == rabbittacklinganim && frameTarget == 1 && !victim->isCrouch() &&
+                    victim->animTarget != backhandspringanim) {
                     if (normaldotproduct(victim->facing, facing) > 0) {
                         victim->animTarget = rabbittackledbackanim;
                     } else {
@@ -2099,12 +2279,13 @@ void Person::DoAnimations()
                         victim->spurt = 1;
                         victim->DoBloodBig(1 / victim->armorhead, 210);
                     }
-                    award_bonus(id, TackleBonus,
-                                victim->aitype == gethelptype ? 50 : 0);
+                    award_bonus(id, TackleBonus, victim->aitype == gethelptype ? 50 : 0);
                 }
             }
 
-            if (!drawtogglekeydown && drawkeydown && (!hasWeapon() || num_weapons == 1) && (targetFrame().label || (animTarget != animCurrent && animCurrent == rollanim)) && num_weapons > 0 && creature != wolftype) {
+            if (!drawtogglekeydown && drawkeydown && (!hasWeapon() || num_weapons == 1) &&
+                (targetFrame().label || (animTarget != animCurrent && animCurrent == rollanim)) && num_weapons > 0 &&
+                creature != wolftype) {
                 if (weapons[weaponids[0]].getType() == knife) {
                     if (!hasWeapon()) {
                         weaponactive = 0;
@@ -2116,7 +2297,7 @@ void Person::DoAnimations()
                 }
                 drawtogglekeydown = 1;
             }
-            //Footstep sounds
+            // Footstep sounds
             if (!Tutorial::active || id == 0) {
                 if ((targetFrame().label && (targetFrame().label < 5 || targetFrame().label == 8))) {
                     int whichsound = -1;
@@ -2153,7 +2334,10 @@ void Person::DoAnimations()
                             whichsound = footstepsound4;
                         }
                     }
-                    if (targetFrame().label == 4 && (!hasWeapon() || (animTarget != knifeslashstartanim && animTarget != knifethrowanim && animTarget != crouchstabanim && animTarget != swordgroundstabanim && animTarget != knifefollowanim))) {
+                    if (targetFrame().label == 4 &&
+                        (!hasWeapon() || (animTarget != knifeslashstartanim && animTarget != knifethrowanim &&
+                                          animTarget != crouchstabanim && animTarget != swordgroundstabanim &&
+                                          animTarget != knifefollowanim))) {
                         if (Animation::animations[animTarget].attack != neutral) {
                             unsigned r = abs(Random() % 3);
                             if (r == 0) {
@@ -2180,7 +2364,8 @@ void Person::DoAnimations()
                         emit_sound_at(whichsound, coords, 256.);
 
                         if (id == 0) {
-                            if (whichsound == footstepsound || whichsound == footstepsound2 || whichsound == footstepsound3 || whichsound == footstepsound4) {
+                            if (whichsound == footstepsound || whichsound == footstepsound2 ||
+                                whichsound == footstepsound3 || whichsound == footstepsound4) {
                                 if (animTarget == wolfrunninganim || animTarget == rabbitrunninganim) {
                                     addEnvSound(coords, 15);
                                 } else {
@@ -2197,10 +2382,11 @@ void Person::DoAnimations()
                 }
             }
 
-            //Combat sounds
+            // Combat sounds
             if (!Tutorial::active || id == 0) {
                 if (speechdelay <= 0) {
-                    if (animTarget != crouchstabanim && animTarget != swordgroundstabanim && animTarget != staffgroundsmashanim) {
+                    if (animTarget != crouchstabanim && animTarget != swordgroundstabanim &&
+                        animTarget != staffgroundsmashanim) {
                         if ((targetFrame().label && (targetFrame().label < 5 || targetFrame().label == 8))) {
                             int whichsound = -1;
                             if (targetFrame().label == 4 && !isPlayerControlled()) {
@@ -2251,14 +2437,16 @@ void Person::DoAnimations()
                     bool willwork = true;
                     if (weapons[i].owner != -1) {
                         if (Person::players[weapons[i].owner]->weaponstuck != -1) {
-                            if (Person::players[weapons[i].owner]->weaponids[Person::players[weapons[i].owner]->weaponstuck] == int(i)) {
+                            if (Person::players[weapons[i].owner]
+                                    ->weaponids[Person::players[weapons[i].owner]->weaponstuck] == int(i)) {
                                 if (Person::players[weapons[i].owner]->num_weapons > 1) {
                                     willwork = 0;
                                 }
                             }
                         }
                     }
-                    if ((weapons[i].owner == -1) || (hasvictim && (weapons[i].owner == int(victim->id)) && victim->skeleton.free)) {
+                    if ((weapons[i].owner == -1) ||
+                        (hasvictim && (weapons[i].owner == int(victim->id)) && victim->skeleton.free)) {
                         if (willwork && distsqflat(&coords, &weapons[i].position) < 3 && !hasWeapon()) {
                             if (distsq(&coords, &weapons[i].position) < 1 || hasvictim) {
                                 bool fleshstuck = false;
@@ -2284,7 +2472,7 @@ void Person::DoAnimations()
                                         victim->num_weapons = 1;
                                     }
 
-                                    //victim->weaponactive=-1;
+                                    // victim->weaponactive=-1;
                                     victim->skeleton.longdead = 0;
                                     victim->skeleton.free = 1;
                                     victim->skeleton.broken = 0;
@@ -2304,7 +2492,8 @@ void Person::DoAnimations()
                                     if (victim->weaponstuck != -1) {
                                         if (victim->weaponids[victim->weaponstuck] == int(i)) {
                                             if (bloodtoggle) {
-                                                Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .8, .3);
+                                                Sprite::MakeSprite(
+                                                    cloudimpactsprite, footpoint, footvel, 1, 0, 0, .8, .3);
                                             }
                                             weapons[i].bloody = 2;
                                             weapons[i].blooddrip = 5;
@@ -2348,7 +2537,8 @@ void Person::DoAnimations()
                 }
             }
 
-            if ((animCurrent == walljumprightkickanim && animTarget == walljumprightkickanim) || (animCurrent == walljumpleftkickanim && animTarget == walljumpleftkickanim)) {
+            if ((animCurrent == walljumprightkickanim && animTarget == walljumprightkickanim) ||
+                (animCurrent == walljumpleftkickanim && animTarget == walljumpleftkickanim)) {
                 XYZ rotatetarget = DoRotation(skeleton.forward, 0, yaw, 0);
                 Normalise(&rotatetarget);
                 targetyaw = -asin(0 - rotatetarget.x);
@@ -2367,11 +2557,13 @@ void Person::DoAnimations()
 
             bool dojumpattack;
             dojumpattack = 0;
-            if ((animTarget == rabbitrunninganim || animTarget == wolfrunninganim) && frameTarget == 3 && (jumpkeydown || attackkeydown || id != 0)) {
+            if ((animTarget == rabbitrunninganim || animTarget == wolfrunninganim) && frameTarget == 3 &&
+                (jumpkeydown || attackkeydown || id != 0)) {
                 dojumpattack = 1;
             }
             if (hasvictim) {
-                if (distsq(&victim->coords, &/*Person::players[i]->*/ coords) < 5 && victim->aitype == gethelptype && (attackkeydown) && !victim->skeleton.free && victim->isRun() && victim->runninghowlong >= 1) {
+                if (distsq(&victim->coords, &/*Person::players[i]->*/ coords) < 5 && victim->aitype == gethelptype &&
+                    (attackkeydown) && !victim->skeleton.free && victim->isRun() && victim->runninghowlong >= 1) {
                     dojumpattack = 1;
                 }
             }
@@ -2402,7 +2594,9 @@ void Person::DoAnimations()
                     }
                 }
                 if (closestid != -1) {
-                    if (closestdist < 5 && !Person::players[closestid]->dead && Animation::animations[Person::players[closestid]->animTarget].height != lowheight && Person::players[closestid]->animTarget != backhandspringanim) {
+                    if (closestdist < 5 && !Person::players[closestid]->dead &&
+                        Animation::animations[Person::players[closestid]->animTarget].height != lowheight &&
+                        Person::players[closestid]->animTarget != backhandspringanim) {
                         hasvictim = 1;
                         victim = Person::players[closestid];
                         coords = victim->coords;
@@ -2427,14 +2621,20 @@ void Person::DoAnimations()
                 }
             }
 
-            //Move impacts
+            // Move impacts
             float damagemult = PersonType::types[creature].power * power;
             if (hasvictim) {
                 damagemult /= victim->damagetolerance / 200;
             }
-            if ((Animation::animations[animTarget].attack == normalattack || animTarget == walljumprightkickanim || animTarget == walljumpleftkickanim) && (!feint) && (victim->skeleton.free != 2 || animTarget == killanim || animTarget == dropkickanim || animTarget == crouchstabanim || animTarget == swordgroundstabanim || animTarget == staffgroundsmashanim)) {
+            if ((Animation::animations[animTarget].attack == normalattack || animTarget == walljumprightkickanim ||
+                 animTarget == walljumpleftkickanim) &&
+                (!feint) &&
+                (victim->skeleton.free != 2 || animTarget == killanim || animTarget == dropkickanim ||
+                 animTarget == crouchstabanim || animTarget == swordgroundstabanim ||
+                 animTarget == staffgroundsmashanim)) {
                 if (animCurrent == spinkickanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != lowheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != lowheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -2472,7 +2672,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == wolfslapanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != lowheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != lowheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -2507,7 +2708,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == walljumprightkickanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != lowheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != lowheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -2544,7 +2746,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == walljumpleftkickanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != lowheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != lowheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -2581,7 +2784,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == blockhighleftstrikeanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != lowheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != lowheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -2622,7 +2826,7 @@ void Person::DoAnimations()
                             victim->skeleton.joints[i].velchange = 0;
                             victim->skeleton.joints[i].delay = 0;
                             victim->skeleton.joints[i].locked = 0;
-                            //victim->skeleton.joints[i].velocity=0;
+                            // victim->skeleton.joints[i].velocity=0;
                         }
 
                         XYZ relative;
@@ -2683,7 +2887,7 @@ void Person::DoAnimations()
 
                         for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
                             victim->skeleton.joints[i].velchange = 0;
-                            //victim->skeleton.joints[i].delay=0;
+                            // victim->skeleton.joints[i].delay=0;
                             victim->skeleton.joints[i].locked = 0;
                         }
                         XYZ relative;
@@ -2708,7 +2912,8 @@ void Person::DoAnimations()
                     }
                 }
 
-                if ((animCurrent == crouchstabanim || animCurrent == swordgroundstabanim) && currentFrame().label == 5) {
+                if ((animCurrent == crouchstabanim || animCurrent == swordgroundstabanim) &&
+                    currentFrame().label == 5) {
 
                     if (hasvictim) {
                         if (!victim->skeleton.free) {
@@ -2717,7 +2922,12 @@ void Person::DoAnimations()
                     }
 
                     if (!hasvictim) {
-                        terrain.MakeDecal(blooddecalfast, (weapons[weaponids[weaponactive]].tippoint * .8 + weapons[weaponids[weaponactive]].position * .2), .08, .6, Random() % 360);
+                        terrain.MakeDecal(blooddecalfast,
+                                          (weapons[weaponids[weaponactive]].tippoint * .8 +
+                                           weapons[weaponids[weaponactive]].position * .2),
+                                          .08,
+                                          .6,
+                                          Random() % 360);
                         emit_sound_at(knifesheathesound, coords, 128.);
                     }
 
@@ -2728,12 +2938,13 @@ void Person::DoAnimations()
                             float rotationpoint;
                             int whichtri;
                             if (weapons[weaponids[weaponactive]].getType() == knife) {
-                                where = (weapons[weaponids[weaponactive]].tippoint * .6 + weapons[weaponids[weaponactive]].position * .4);
+                                where = (weapons[weaponids[weaponactive]].tippoint * .6 +
+                                         weapons[weaponids[weaponactive]].position * .4);
                                 where -= victim->coords;
                                 if (!victim->skeleton.free) {
                                     where = DoRotation(where, 0, -victim->yaw, 0);
                                 }
-                                //where=scale;
+                                // where=scale;
                                 startpoint = where;
                                 startpoint.y += 100;
                                 endpoint = where;
@@ -2769,7 +2980,8 @@ void Person::DoAnimations()
                             }
                             movepoint = 0;
                             rotationpoint = 0;
-                            whichtri = victim->skeleton.drawmodel.LineCheck(&startpoint, &endpoint, &colpoint, &movepoint, &rotationpoint);
+                            whichtri = victim->skeleton.drawmodel.LineCheck(
+                                &startpoint, &endpoint, &colpoint, &movepoint, &rotationpoint);
 
                             if (whichtri != -1) {
                                 if (victim->dead != 2) {
@@ -2789,7 +3001,7 @@ void Person::DoAnimations()
                                 for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
                                     victim->skeleton.joints[i].velchange = 0;
                                     victim->skeleton.joints[i].locked = 0;
-                                    //victim->skeleton.joints[i].velocity=0;
+                                    // victim->skeleton.joints[i].velocity=0;
                                 }
                                 emit_sound_at(fleshstabsound, coords, 128);
                             }
@@ -2805,7 +3017,8 @@ void Person::DoAnimations()
                     }
                 }
 
-                if ((animCurrent == crouchstabanim || animCurrent == swordgroundstabanim) && currentFrame().label == 6) {
+                if ((animCurrent == crouchstabanim || animCurrent == swordgroundstabanim) &&
+                    currentFrame().label == 6) {
                     if (!hasvictim) {
                         emit_sound_at(knifedrawsound, coords, 128);
                     }
@@ -2816,7 +3029,8 @@ void Person::DoAnimations()
                         emit_sound_at(fleshstabremovesound, coords, 128.);
 
                         footvel = 0;
-                        footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 + weapons[weaponids[weaponactive]].position * .2);
+                        footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 +
+                                     weapons[weaponids[weaponactive]].position * .2);
 
                         if (weapons[weaponids[weaponactive]].getType() == sword) {
                             XYZ where, startpoint, endpoint, movepoint;
@@ -2838,11 +3052,13 @@ void Person::DoAnimations()
 
                             movepoint = 0;
                             rotationpoint = 0;
-                            whichtri = victim->skeleton.drawmodel.LineCheck(&startpoint, &endpoint, &footpoint, &movepoint, &rotationpoint);
+                            whichtri = victim->skeleton.drawmodel.LineCheck(
+                                &startpoint, &endpoint, &footpoint, &movepoint, &rotationpoint);
                             footpoint += victim->coords;
 
                             if (whichtri == -1) {
-                                footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 + weapons[weaponids[weaponactive]].position * .2);
+                                footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 +
+                                             weapons[weaponids[weaponactive]].position * .2);
                             }
                         }
                         if (weapons[weaponids[weaponactive]].getType() == staff) {
@@ -2865,11 +3081,13 @@ void Person::DoAnimations()
 
                             movepoint = 0;
                             rotationpoint = 0;
-                            whichtri = victim->skeleton.drawmodel.LineCheck(&startpoint, &endpoint, &footpoint, &movepoint, &rotationpoint);
+                            whichtri = victim->skeleton.drawmodel.LineCheck(
+                                &startpoint, &endpoint, &footpoint, &movepoint, &rotationpoint);
                             footpoint += victim->coords;
 
                             if (whichtri == -1) {
-                                footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 + weapons[weaponids[weaponactive]].position * .2);
+                                footpoint = (weapons[weaponids[weaponactive]].tippoint * .8 +
+                                             weapons[weaponids[weaponactive]].position * .2);
                             }
                         }
                         hasvictim = victim->DoBloodBigWhere(2, 220, footpoint);
@@ -2882,14 +3100,14 @@ void Person::DoAnimations()
                                 for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
                                     victim->skeleton.joints[i].velchange = 0;
                                     victim->skeleton.joints[i].locked = 0;
-                                    //victim->skeleton.joints[i].velocity=0;
+                                    // victim->skeleton.joints[i].velocity=0;
                                 }
 
                                 XYZ relative;
                                 relative = 0;
                                 relative.y = 10;
                                 Normalise(&relative);
-                                //victim->Puff(abdomen);
+                                // victim->Puff(abdomen);
                                 if (bloodtoggle) {
                                     Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .8, .3);
                                 }
@@ -2953,11 +3171,16 @@ void Person::DoAnimations()
                         if (id == 0) {
                             camerashake += .4;
                         }
-                        if (victim->damage <= victim->damagetolerance - 60 && normaldotproduct(victim->facing, victim->coords - coords) < (scale * 5) * (scale * 5) * 0 && Animation::animations[victim->animTarget].height != lowheight) {
+                        if (victim->damage <= victim->damagetolerance - 60 &&
+                            normaldotproduct(victim->facing, victim->coords - coords) < (scale * 5) * (scale * 5) * 0 &&
+                            Animation::animations[victim->animTarget].height != lowheight) {
                             if (!Tutorial::active) {
                                 emit_sound_at(thudsound, victim->coords);
                             }
-                        } else if (victim->damage <= victim->damagetolerance - 60 && normaldotproduct(victim->facing, victim->coords - coords) < (scale * 5) * (scale * 5) * 0 && Animation::animations[victim->animTarget].height == lowheight) {
+                        } else if (victim->damage <= victim->damagetolerance - 60 &&
+                                   normaldotproduct(victim->facing, victim->coords - coords) <
+                                       (scale * 5) * (scale * 5) * 0 &&
+                                   Animation::animations[victim->animTarget].height == lowheight) {
                             if (!Tutorial::active) {
                                 emit_sound_at(whooshhitsound, victim->coords);
                             }
@@ -2967,7 +3190,9 @@ void Person::DoAnimations()
                             }
                         }
 
-                        if (victim->damage > victim->damagetolerance - 60 || normaldotproduct(victim->facing, victim->coords - coords) > 0 || Animation::animations[victim->animTarget].height == lowheight) {
+                        if (victim->damage > victim->damagetolerance - 60 ||
+                            normaldotproduct(victim->facing, victim->coords - coords) > 0 ||
+                            Animation::animations[victim->animTarget].height == lowheight) {
                             victim->RagDoll(0);
                         }
                         XYZ relative;
@@ -3012,7 +3237,8 @@ void Person::DoAnimations()
                         }
 
                         if (hasWeapon()) {
-                            if (weapons[victim->weaponids[0]].getType() == staff || weapons[weaponids[0]].getType() == staff) {
+                            if (weapons[victim->weaponids[0]].getType() == staff ||
+                                weapons[weaponids[0]].getType() == staff) {
                                 if (weapons[victim->weaponids[0]].getType() == staff) {
                                     weapons[victim->weaponids[0]].damage += .2 + float(abs(Random() % 100) - 50) / 250;
                                 }
@@ -3026,7 +3252,7 @@ void Person::DoAnimations()
                             }
                         }
 
-                        //Puff(righthand);
+                        // Puff(righthand);
                     }
                 }
 
@@ -3034,7 +3260,10 @@ void Person::DoAnimations()
                     if (hasWeapon()) {
                         escapednum = 0;
                         XYZ aim;
-                        aim = victim->coords + DoRotation(victim->jointPos(abdomen), 0, victim->yaw, 0) * victim->scale + victim->velocity * findDistance(&victim->coords, &coords) / 50 - (coords + DoRotation(jointPos(righthand), 0, yaw, 0) * scale);
+                        aim = victim->coords +
+                              DoRotation(victim->jointPos(abdomen), 0, victim->yaw, 0) * victim->scale +
+                              victim->velocity * findDistance(&victim->coords, &coords) / 50 -
+                              (coords + DoRotation(jointPos(righthand), 0, yaw, 0) * scale);
                         Normalise(&aim);
                         weapons[weaponids[0]].thrown(aim * 50);
                         num_weapons--;
@@ -3047,7 +3276,8 @@ void Person::DoAnimations()
 
                 if (animCurrent == knifeslashstartanim && currentFrame().label == 5) {
                     if (hasvictim) {
-                        if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 4.5 && victim->animTarget != dodgebackanim && victim->animTarget != rollanim) {
+                        if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 4.5 &&
+                            victim->animTarget != dodgebackanim && victim->animTarget != rollanim) {
                             escapednum = 0;
                             if (!Tutorial::active) {
                                 victim->DoBloodBig(1.5 / victim->armorhigh, 225);
@@ -3057,8 +3287,10 @@ void Person::DoAnimations()
                             if (!Tutorial::active) {
                                 emit_sound_at(knifeslicesound, victim->coords);
                             }
-                            //victim->jointVel(abdomen)+=relative*damagemult*200;
-                            if (Animation::animations[victim->animTarget].attack && (!victim->isPlayerControlled() || victim->animTarget == knifeslashstartanim) && (victim->creature == rabbittype || victim->deathbleeding <= 0)) {
+                            // victim->jointVel(abdomen)+=relative*damagemult*200;
+                            if (Animation::animations[victim->animTarget].attack &&
+                                (!victim->isPlayerControlled() || victim->animTarget == knifeslashstartanim) &&
+                                (victim->creature == rabbittype || victim->deathbleeding <= 0)) {
                                 if (victim->id != 0 || difficulty == 2) {
                                     victim->frameTarget = 0;
                                     victim->animTarget = staggerbackhardanim;
@@ -3082,9 +3314,14 @@ void Person::DoAnimations()
                             XYZ footvel, footpoint;
                             footvel = 0;
                             if (skeleton.free) {
-                                footpoint = (victim->jointPos(abdomen) + victim->jointPos(neck)) / 2 * victim->scale + victim->coords;
+                                footpoint = (victim->jointPos(abdomen) + victim->jointPos(neck)) / 2 * victim->scale +
+                                            victim->coords;
                             } else {
-                                footpoint = DoRotation((victim->jointPos(abdomen) + victim->jointPos(neck)) / 2, 0, victim->yaw, 0) * victim->scale + victim->coords;
+                                footpoint =
+                                    DoRotation(
+                                        (victim->jointPos(abdomen) + victim->jointPos(neck)) / 2, 0, victim->yaw, 0) *
+                                        victim->scale +
+                                    victim->coords;
                             }
                             if (Tutorial::active) {
                                 Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 1, 1, .6, .3);
@@ -3093,8 +3330,24 @@ void Person::DoAnimations()
                                     Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .6, .3);
                                 }
                                 footvel = DoRotation(facing, 0, 90, 0) * .8;
-                                Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                                Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                                Sprite::MakeSprite(
+                                    bloodsprite,
+                                    footpoint,
+                                    DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                    1,
+                                    1,
+                                    1,
+                                    .05,
+                                    .9);
+                                Sprite::MakeSprite(
+                                    bloodsprite,
+                                    footpoint,
+                                    DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                    1,
+                                    1,
+                                    1,
+                                    .05,
+                                    .9);
                                 Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .2, 1);
                                 Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .2, 1);
                             }
@@ -3103,8 +3356,10 @@ void Person::DoAnimations()
                     }
                 }
                 if (animCurrent == swordslashanim && currentFrame().label == 5 && victim->animTarget != rollanim) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 && victim->animTarget != dodgebackanim) {
-                        if (!victim->hasWeapon() || normaldotproduct(victim->facing, victim->coords - coords) > 0 || (Random() % 2 == 0)) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 &&
+                        victim->animTarget != dodgebackanim) {
+                        if (!victim->hasWeapon() || normaldotproduct(victim->facing, victim->coords - coords) > 0 ||
+                            (Random() % 2 == 0)) {
                             award_bonus(id, Slashbonus);
                             escapednum = 0;
                             if (!Tutorial::active) {
@@ -3132,25 +3387,50 @@ void Person::DoAnimations()
                                 XYZ footvel, footpoint;
                                 footvel = 0;
                                 if (skeleton.free) {
-                                    footpoint = (victim->jointPos(abdomen) + victim->jointPos(neck)) / 2 * victim->scale + victim->coords;
+                                    footpoint =
+                                        (victim->jointPos(abdomen) + victim->jointPos(neck)) / 2 * victim->scale +
+                                        victim->coords;
                                 } else {
-                                    footpoint = DoRotation((victim->jointPos(abdomen) + victim->jointPos(neck)) / 2, 0, victim->yaw, 0) * victim->scale + victim->coords;
+                                    footpoint = DoRotation((victim->jointPos(abdomen) + victim->jointPos(neck)) / 2,
+                                                           0,
+                                                           victim->yaw,
+                                                           0) *
+                                                    victim->scale +
+                                                victim->coords;
                                 }
                                 if (bloodtoggle) {
                                     Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                                 }
                                 footvel = DoRotation(facing, 0, 90, 0) * .8;
                                 footvel.y -= .3;
-                                Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                                Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                                Sprite::MakeSprite(
+                                    bloodsprite,
+                                    footpoint,
+                                    DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                    1,
+                                    1,
+                                    1,
+                                    .05,
+                                    .9);
+                                Sprite::MakeSprite(
+                                    bloodsprite,
+                                    footpoint,
+                                    DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                    1,
+                                    1,
+                                    1,
+                                    .05,
+                                    .9);
                                 Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .3, 1);
                                 Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .3, 1);
                             }
                         } else {
                             if (victim->hasWeapon()) {
-                                if (weapons[victim->weaponids[0]].getType() == staff || weapons[weaponids[0]].getType() == staff) {
+                                if (weapons[victim->weaponids[0]].getType() == staff ||
+                                    weapons[weaponids[0]].getType() == staff) {
                                     if (weapons[victim->weaponids[0]].getType() == staff) {
-                                        weapons[victim->weaponids[0]].damage += .2 + float(abs(Random() % 100) - 50) / 250;
+                                        weapons[victim->weaponids[0]].damage +=
+                                            .2 + float(abs(Random() % 100) - 50) / 250;
                                     }
                                     if (weapons[weaponids[0]].getType() == staff) {
                                         weapons[weaponids[0]].damage += .2 + float(abs(Random() % 100) - 50) / 250;
@@ -3188,7 +3468,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == staffhitanim && currentFrame().label == 5 && victim->animTarget != rollanim) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 && victim->animTarget != dodgebackanim && victim->animTarget != sweepanim) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 &&
+                        victim->animTarget != dodgebackanim && victim->animTarget != sweepanim) {
                         if (!Tutorial::active) {
                             weapons[weaponids[0]].damage += .4 + float(abs(Random() % 100) - 50) / 250;
                             escapednum = 0;
@@ -3223,7 +3504,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == staffspinhitanim && currentFrame().label == 5 && victim->animTarget != rollanim) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 && victim->animTarget != dodgebackanim && victim->animTarget != sweepanim) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 6.5 &&
+                        victim->animTarget != dodgebackanim && victim->animTarget != sweepanim) {
                         if (!Tutorial::active) {
                             weapons[weaponids[0]].damage += .6 + float(abs(Random() % 100) - 50) / 250;
                             escapednum = 0;
@@ -3277,7 +3559,7 @@ void Person::DoAnimations()
                         for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
                             victim->skeleton.joints[i].velchange = 0;
                             victim->skeleton.joints[i].locked = 0;
-                            //victim->skeleton.joints[i].velocity=0;
+                            // victim->skeleton.joints[i].velocity=0;
                         }
 
                         victim->RagDoll(0);
@@ -3308,7 +3590,8 @@ void Person::DoAnimations()
                 }
 
                 if (animCurrent == lowkickanim && currentFrame().label == 5) {
-                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 && Animation::animations[victim->animTarget].height != highheight) {
+                    if (distsq(&coords, &victim->coords) < (scale * 5) * (scale * 5) * 3 &&
+                        Animation::animations[victim->animTarget].height != highheight) {
                         escapednum = 0;
                         if (id == 0) {
                             camerashake += .4;
@@ -3385,7 +3668,9 @@ void Person::DoAnimations()
                         relative.y = 0;
                         Normalise(&relative);
 
-                        if (Animation::animations[victim->animTarget].height == middleheight || Animation::animations[victim->animCurrent].height == middleheight || victim->damage >= victim->damagetolerance - 40) {
+                        if (Animation::animations[victim->animTarget].height == middleheight ||
+                            Animation::animations[victim->animCurrent].height == middleheight ||
+                            victim->damage >= victim->damagetolerance - 40) {
                             victim->RagDoll(0);
 
                             for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
@@ -3394,7 +3679,10 @@ void Person::DoAnimations()
                             relative = DoRotation(relative, 0, -90, 0);
                             relative.y += .1;
                             for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
-                                if (victim->skeleton.joints[i].label == leftfoot || victim->skeleton.joints[i].label == rightfoot || victim->skeleton.joints[i].label == leftankle || victim->skeleton.joints[i].label == rightankle) {
+                                if (victim->skeleton.joints[i].label == leftfoot ||
+                                    victim->skeleton.joints[i].label == rightfoot ||
+                                    victim->skeleton.joints[i].label == leftankle ||
+                                    victim->skeleton.joints[i].label == rightankle) {
                                     victim->skeleton.joints[i].velocity = relative * 80;
                                 }
                             }
@@ -3410,7 +3698,10 @@ void Person::DoAnimations()
                             }
                             relative = DoRotation(relative, 0, -90, 0);
                             for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
-                                if (victim->skeleton.joints[i].label == leftfoot || victim->skeleton.joints[i].label == rightfoot || victim->skeleton.joints[i].label == leftankle || victim->skeleton.joints[i].label == rightankle) {
+                                if (victim->skeleton.joints[i].label == leftfoot ||
+                                    victim->skeleton.joints[i].label == rightfoot ||
+                                    victim->skeleton.joints[i].label == leftankle ||
+                                    victim->skeleton.joints[i].label == rightankle) {
                                     victim->skeleton.joints[i].velocity += relative * damagemult * 80;
                                 }
                             }
@@ -3430,7 +3721,11 @@ void Person::DoAnimations()
                     }
                 }
             }
-            if (Animation::animations[animTarget].attack == reversal && (!victim->feint || (victim->lastattack == victim->lastattack2 && victim->lastattack2 == victim->lastattack3 && Random() % 2) || animTarget == knifefollowanim)) {
+            if (Animation::animations[animTarget].attack == reversal &&
+                (!victim->feint ||
+                 (victim->lastattack == victim->lastattack2 && victim->lastattack2 == victim->lastattack3 &&
+                  Random() % 2) ||
+                 animTarget == knifefollowanim)) {
                 if (animCurrent == spinkickreversalanim && currentFrame().label == 7) {
                     escapednum = 0;
                     if (id == 0) {
@@ -3463,7 +3758,9 @@ void Person::DoAnimations()
                     award_bonus(id, Reversal);
                 }
 
-                if ((animTarget == swordslashreversalanim || animTarget == knifeslashreversalanim || animTarget == staffhitreversalanim || animTarget == staffspinhitreversalanim) && Animation::animations[animTarget].frames[frameCurrent].label == 5) {
+                if ((animTarget == swordslashreversalanim || animTarget == knifeslashreversalanim ||
+                     animTarget == staffhitreversalanim || animTarget == staffspinhitreversalanim) &&
+                    Animation::animations[animTarget].frames[frameCurrent].label == 5) {
                     if (victim->hasWeapon() && victim->num_weapons > 0) {
                         if (weapons[victim->weaponids[victim->weaponactive]].owner == int(victim->id)) {
                             takeWeapon(victim->weaponids[victim->weaponactive]);
@@ -3666,7 +3963,8 @@ void Person::DoAnimations()
                     award_bonus(id, spinecrusher);
                 }
 
-                if (hasvictim && (animCurrent == knifefollowanim || animCurrent == knifesneakattackanim) && currentFrame().label == 5) {
+                if (hasvictim && (animCurrent == knifefollowanim || animCurrent == knifesneakattackanim) &&
+                    currentFrame().label == 5) {
                     if (hasWeapon() && victim->bloodloss < victim->damagetolerance) {
                         escapednum = 0;
                         if (animTarget == knifefollowanim) {
@@ -3680,8 +3978,24 @@ void Person::DoAnimations()
                                 Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                             }
                             footvel = (weapons[weaponids[0]].tippoint - weapons[weaponids[0]].position);
-                            Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                            Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                            Sprite::MakeSprite(
+                                bloodsprite,
+                                footpoint,
+                                DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                1,
+                                1,
+                                1,
+                                .05,
+                                .9);
+                            Sprite::MakeSprite(
+                                bloodsprite,
+                                footpoint,
+                                DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                1,
+                                1,
+                                1,
+                                .05,
+                                .9);
                             Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .3, 1);
                             Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .3, 1);
                             victim->DoBloodBig(200, 195);
@@ -3696,8 +4010,24 @@ void Person::DoAnimations()
                                 Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                             }
                             footvel = (weapons[weaponids[0]].tippoint - weapons[weaponids[0]].position) * -1;
-                            Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                            Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                            Sprite::MakeSprite(
+                                bloodsprite,
+                                footpoint,
+                                DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                1,
+                                1,
+                                1,
+                                .05,
+                                .9);
+                            Sprite::MakeSprite(
+                                bloodsprite,
+                                footpoint,
+                                DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                1,
+                                1,
+                                1,
+                                .05,
+                                .9);
                             Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .2, 1);
                             Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .2, 1);
                         }
@@ -3711,7 +4041,8 @@ void Person::DoAnimations()
                     }
                 }
 
-                if (hasvictim && (animCurrent == knifefollowanim || animCurrent == knifesneakattackanim) && currentFrame().label == 6) {
+                if (hasvictim && (animCurrent == knifefollowanim || animCurrent == knifesneakattackanim) &&
+                    currentFrame().label == 6) {
                     escapednum = 0;
                     victim->velocity = 0;
                     for (unsigned i = 0; i < victim->skeleton.joints.size(); i++) {
@@ -3737,8 +4068,22 @@ void Person::DoAnimations()
                             Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                         }
                         footvel = (weapons[weaponids[0]].tippoint - weapons[weaponids[0]].position) * -1;
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
                         Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .3, 1);
                         Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .3, 1);
                     }
@@ -3757,10 +4102,38 @@ void Person::DoAnimations()
                             Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                         }
                         footvel = (weapons[weaponids[0]].tippoint - weapons[weaponids[0]].position);
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                        Sprite::MakeSprite(bloodflamesprite, footpoint, DoRotation(footvel * 5, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .3, 1);
-                        Sprite::MakeSprite(bloodflamesprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .3, 1);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
+                        Sprite::MakeSprite(bloodflamesprite,
+                                           footpoint,
+                                           DoRotation(footvel * 5, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .3,
+                                           1);
+                        Sprite::MakeSprite(bloodflamesprite,
+                                           footpoint,
+                                           DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .3,
+                                           1);
                         victim->DoBloodBig(200, 180);
                         victim->DoBloodBig(200, 215);
                         victim->bloodloss += 10000;
@@ -3793,8 +4166,22 @@ void Person::DoAnimations()
                             Sprite::MakeSprite(cloudimpactsprite, footpoint, footvel, 1, 0, 0, .9, .3);
                         }
                         footvel = (weapons[weaponids[0]].tippoint - weapons[weaponids[0]].position) * -1;
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
-                        Sprite::MakeSprite(bloodsprite, footpoint, DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0), 1, 1, 1, .05, .9);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 7, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
+                        Sprite::MakeSprite(bloodsprite,
+                                           footpoint,
+                                           DoRotation(footvel * 3, (float)(Random() % 20), (float)(Random() % 20), 0),
+                                           1,
+                                           1,
+                                           1,
+                                           .05,
+                                           .9);
                         Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 5, 1, 1, 1, .3, 1);
                         Sprite::MakeSprite(bloodflamesprite, footpoint, footvel * 2, 1, 1, 1, .3, 1);
                     }
@@ -3857,7 +4244,9 @@ void Person::DoAnimations()
                     victim->velocity = 0;
                 }
 
-                if (animCurrent == sweepreversalanim && ((currentFrame().label == 9 && victim->damage < victim->damagetolerance) || (currentFrame().label == 7 && victim->damage > victim->damagetolerance))) {
+                if (animCurrent == sweepreversalanim &&
+                    ((currentFrame().label == 9 && victim->damage < victim->damagetolerance) ||
+                     (currentFrame().label == 7 && victim->damage > victim->damagetolerance))) {
                     escapednum = 0;
                     victim->RagDoll(0);
                     XYZ relative;
@@ -3873,14 +4262,19 @@ void Person::DoAnimations()
                     victim->jointVel(head) += relative * damagemult * 200;
                 }
 
-                if (hasvictim && (animTarget == spinkickreversalanim || animTarget == sweepreversalanim || animTarget == rabbitkickreversalanim || animTarget == upunchreversalanim || animTarget == jumpreversalanim || animTarget == swordslashreversalanim || animTarget == knifeslashreversalanim || animTarget == rabbittacklereversal || animTarget == wolftacklereversal || animTarget == staffhitreversalanim || animTarget == staffspinhitreversalanim)) {
+                if (hasvictim && (animTarget == spinkickreversalanim || animTarget == sweepreversalanim ||
+                                  animTarget == rabbitkickreversalanim || animTarget == upunchreversalanim ||
+                                  animTarget == jumpreversalanim || animTarget == swordslashreversalanim ||
+                                  animTarget == knifeslashreversalanim || animTarget == rabbittacklereversal ||
+                                  animTarget == wolftacklereversal || animTarget == staffhitreversalanim ||
+                                  animTarget == staffspinhitreversalanim)) {
                     if (victim->damage > victim->damagetolerance && bonus != reverseko) {
                         award_bonus(id, reverseko);
                     }
                 }
             }
 
-            //Animation end
+            // Animation end
             if (frameTarget >= int(Animation::animations[animCurrent].frames.size())) {
                 frameTarget = 0;
                 if (wasStop()) {
@@ -3970,14 +4364,16 @@ void Person::DoAnimations()
                     animTarget = getCrouch();
                     lastfeint = 0;
                 }
-                if (animTarget == walljumprightanim || animTarget == walljumpbackanim || animTarget == walljumpfrontanim) {
+                if (animTarget == walljumprightanim || animTarget == walljumpbackanim ||
+                    animTarget == walljumpfrontanim) {
                     if (attackkeydown && animTarget != walljumpfrontanim) {
                         int closest = -1;
                         float closestdist = -1;
                         float distance;
                         if (Person::players.size() > 1) {
                             for (unsigned i = 0; i < Person::players.size(); i++) {
-                                if (id != i && Person::players[i]->coords.y < coords.y && !Person::players[i]->skeleton.free) {
+                                if (id != i && Person::players[i]->coords.y < coords.y &&
+                                    !Person::players[i]->skeleton.free) {
                                     distance = distsq(&Person::players[i]->coords, &coords);
                                     if (closestdist == -1 || distance < closestdist) {
                                         closestdist = distance;
@@ -4023,7 +4419,7 @@ void Person::DoAnimations()
                     if (animTarget == walljumpfrontanim) {
                         animTarget = frontflipanim;
                         frameTarget = 2;
-                        //targetyaw-=180;
+                        // targetyaw-=180;
                         ////yaw-=180;
                         velocity = facing * 8;
                         velocity.y = 4;
@@ -4039,7 +4435,8 @@ void Person::DoAnimations()
                         float distance;
                         if (Person::players.size() > 1) {
                             for (unsigned i = 0; i < Person::players.size(); i++) {
-                                if (id != i && Person::players[i]->coords.y < coords.y && !Person::players[i]->skeleton.free) {
+                                if (id != i && Person::players[i]->coords.y < coords.y &&
+                                    !Person::players[i]->skeleton.free) {
                                     distance = distsq(&Person::players[i]->coords, &coords);
                                     if (closestdist == -1 || distance < closestdist) {
                                         closestdist = distance;
@@ -4108,7 +4505,9 @@ void Person::DoAnimations()
                     animTarget = getIdle();
                     lastfeint = 0;
                 }
-                if (Animation::animations[animTarget].attack == reversal && animCurrent != sneakattackanim && animCurrent != knifesneakattackanim && animCurrent != swordsneakattackanim && animCurrent != knifefollowanim) {
+                if (Animation::animations[animTarget].attack == reversal && animCurrent != sneakattackanim &&
+                    animCurrent != knifesneakattackanim && animCurrent != swordsneakattackanim &&
+                    animCurrent != knifefollowanim) {
                     float ycoords = oldcoords.y;
                     animTarget = getStop();
                     targetyaw += 180;
@@ -4174,7 +4573,9 @@ void Person::DoAnimations()
                         animTarget = rollanim;
                         frameTarget = 5;
                         oldcoords = coords;
-                        coords += (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) / 2 * scale;
+                        coords +=
+                            (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) /
+                            2 * scale;
                         coords.y = oldcoords.y;
                     }
                     if (animCurrent == knifeslashreversedanim) {
@@ -4183,7 +4584,9 @@ void Person::DoAnimations()
                         targetyaw += 90;
                         yaw += 90;
                         oldcoords = coords;
-                        coords += (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) / 2 * scale;
+                        coords +=
+                            (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) /
+                            2 * scale;
                         coords.y = oldcoords.y;
                     }
                 }
@@ -4196,12 +4599,14 @@ void Person::DoAnimations()
                 if (wasLandhard()) {
                     animTarget = getIdle();
                 }
-                if (animCurrent == spinkickanim || animCurrent == getupfrombackanim || animCurrent == getupfromfrontanim || animCurrent == lowkickanim) {
+                if (animCurrent == spinkickanim || animCurrent == getupfrombackanim ||
+                    animCurrent == getupfromfrontanim || animCurrent == lowkickanim) {
                     animTarget = getIdle();
                     oldcoords = coords;
-                    coords += (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) / 2 * scale;
+                    coords += (DoRotation(jointPos(leftfoot), 0, yaw, 0) + DoRotation(jointPos(rightfoot), 0, yaw, 0)) /
+                              2 * scale;
                     coords.y = oldcoords.y;
-                    //coords+=DoRotation(Animation::animations[animCurrent].offset,0,yaw,0)*scale;
+                    // coords+=DoRotation(Animation::animations[animCurrent].offset,0,yaw,0)*scale;
                     targetoffset.y = coords.y;
                     if (onterrain) {
                         targetoffset.y = terrain.getHeight(coords.x, coords.z);
@@ -4237,7 +4642,7 @@ void Person::DoAnimations()
                     if (!feint) {
                         velocity = 0;
                         velocity.y = -10;
-                        //DoDamage(100);
+                        // DoDamage(100);
                         RagDoll(0);
                         skeleton.spinny = 0;
                         SolidHitBonus(!id); // FIXME: tricky id
@@ -4262,7 +4667,7 @@ void Person::DoAnimations()
                     if (!feint) {
                         velocity = 0;
                         velocity.y = -10;
-                        //DoDamage(100);
+                        // DoDamage(100);
                         RagDoll(0);
                         skeleton.spinny = 0;
                         SolidHitBonus(!id); // FIXME: tricky id
@@ -4278,7 +4683,11 @@ void Person::DoAnimations()
                     lastfeint = 0;
                 }
 
-                if (Animation::animations[animCurrent].attack == normalattack && !victim->skeleton.free && victim->animTarget != staggerbackhighanim && victim->animTarget != staggerbackhardanim && animTarget != winduppunchblockedanim && animTarget != blockhighleftanim && animTarget != swordslashparryanim && animTarget != swordslashparriedanim && animTarget != crouchstabanim && animTarget != swordgroundstabanim) {
+                if (Animation::animations[animCurrent].attack == normalattack && !victim->skeleton.free &&
+                    victim->animTarget != staggerbackhighanim && victim->animTarget != staggerbackhardanim &&
+                    animTarget != winduppunchblockedanim && animTarget != blockhighleftanim &&
+                    animTarget != swordslashparryanim && animTarget != swordslashparriedanim &&
+                    animTarget != crouchstabanim && animTarget != swordgroundstabanim) {
                     animTarget = getupfromfrontanim;
                     lastfeint = 0;
                 } else if (Animation::animations[animCurrent].attack == normalattack) {
@@ -4288,7 +4697,9 @@ void Person::DoAnimations()
                 if (animCurrent == blockhighleftanim && !isPlayerControlled()) {
                     animTarget = blockhighleftstrikeanim;
                 }
-                if (animCurrent == knifeslashstartanim || animCurrent == knifethrowanim || animCurrent == swordslashanim || animCurrent == staffhitanim || animCurrent == staffgroundsmashanim || animCurrent == staffspinhitanim) {
+                if (animCurrent == knifeslashstartanim || animCurrent == knifethrowanim ||
+                    animCurrent == swordslashanim || animCurrent == staffhitanim ||
+                    animCurrent == staffgroundsmashanim || animCurrent == staffspinhitanim) {
                     animTarget = getIdle();
                     lastfeint = 0;
                 }
@@ -4310,7 +4721,8 @@ void Person::DoAnimations()
         }
         if (!skeleton.free) {
             oldtarget = target;
-            if (!transspeed && Animation::animations[animTarget].attack != 2 && Animation::animations[animTarget].attack != 3) {
+            if (!transspeed && Animation::animations[animTarget].attack != 2 &&
+                Animation::animations[animTarget].attack != 3) {
                 if (!isRun() || !wasRun()) {
                     if (targetFrame().speed > currentFrame().speed) {
                         target += multiplier * targetFrame().speed * speed * 2;
@@ -4326,7 +4738,8 @@ void Person::DoAnimations()
                         tempspeed = 10 * speedmult;
                     }
                     /* FIXME - mixed of target and current here, is that intended? */
-                    target += multiplier * Animation::animations[animTarget].frames[frameCurrent].speed * speed * 1.7 * tempspeed / (speed * 45 * scale);
+                    target += multiplier * Animation::animations[animTarget].frames[frameCurrent].speed * speed * 1.7 *
+                              tempspeed / (speed * 45 * scale);
                 }
             } else if (transspeed) {
                 target += multiplier * transspeed * speed * 2;
@@ -4363,8 +4776,9 @@ void Person::DoAnimations()
                 targetrot = 0;
             }
 
-            if (animCurrent != oldanimCurrent || animTarget != oldanimTarget || ((frameCurrent != oldframeCurrent || frameTarget != oldframeTarget) && !calcrot)) {
-                //Old rotates
+            if (animCurrent != oldanimCurrent || animTarget != oldanimTarget ||
+                ((frameCurrent != oldframeCurrent || frameTarget != oldframeTarget) && !calcrot)) {
+                // Old rotates
                 for (unsigned i = 0; i < skeleton.joints.size(); i++) {
                     skeleton.joints[i].position = currentFrame().joints[i].position;
                 }
@@ -4379,18 +4793,21 @@ void Person::DoAnimations()
                 for (unsigned i = 0; i < skeleton.muscles.size(); i++) {
                     if (skeleton.muscles[i].visible) {
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].oldrotate1 = (float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100;
+                            skeleton.muscles[i].oldrotate1 =
+                                (float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100;
                         }
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].oldrotate2 = (float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100;
+                            skeleton.muscles[i].oldrotate2 =
+                                (float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100;
                         }
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].oldrotate3 = (float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100;
+                            skeleton.muscles[i].oldrotate3 =
+                                (float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100;
                         }
                     }
                 }
 
-                //New rotates
+                // New rotates
                 for (unsigned i = 0; i < skeleton.joints.size(); i++) {
                     skeleton.joints[i].position = targetFrame().joints[i].position;
                 }
@@ -4405,13 +4822,16 @@ void Person::DoAnimations()
                 for (unsigned i = 0; i < skeleton.muscles.size(); i++) {
                     if (skeleton.muscles[i].visible) {
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].newrotate1 = (float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100;
+                            skeleton.muscles[i].newrotate1 =
+                                (float)((int)(skeleton.muscles[i].rotate1 * 100) % 36000) / 100;
                         }
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].newrotate2 = (float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100;
+                            skeleton.muscles[i].newrotate2 =
+                                (float)((int)(skeleton.muscles[i].rotate2 * 100) % 36000) / 100;
                         }
                         if (isnormal((float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100)) {
-                            skeleton.muscles[i].newrotate3 = (float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100;
+                            skeleton.muscles[i].newrotate3 =
+                                (float)((int)(skeleton.muscles[i].rotate3 * 100) % 36000) / 100;
                         }
                         if (skeleton.muscles[i].newrotate3 > skeleton.muscles[i].oldrotate3 + 180) {
                             skeleton.muscles[i].newrotate3 -= 360;
@@ -4441,15 +4861,22 @@ void Person::DoAnimations()
             oldframeCurrent = frameCurrent;
 
             for (unsigned i = 0; i < skeleton.joints.size(); i++) {
-                skeleton.joints[i].velocity = (currentFrame().joints[i].position * (1 - target) + targetFrame().joints[i].position * target - skeleton.joints[i].position) / multiplier;
-                skeleton.joints[i].position = currentFrame().joints[i].position * (1 - target) + targetFrame().joints[i].position * target;
+                skeleton.joints[i].velocity =
+                    (currentFrame().joints[i].position * (1 - target) + targetFrame().joints[i].position * target -
+                     skeleton.joints[i].position) /
+                    multiplier;
+                skeleton.joints[i].position =
+                    currentFrame().joints[i].position * (1 - target) + targetFrame().joints[i].position * target;
             }
             offset = currentoffset * (1 - target) + targetoffset * target;
             for (unsigned i = 0; i < skeleton.muscles.size(); i++) {
                 if (skeleton.muscles[i].visible) {
-                    skeleton.muscles[i].rotate1 = skeleton.muscles[i].oldrotate1 * (1 - target) + skeleton.muscles[i].newrotate1 * target;
-                    skeleton.muscles[i].rotate2 = skeleton.muscles[i].oldrotate2 * (1 - target) + skeleton.muscles[i].newrotate2 * target;
-                    skeleton.muscles[i].rotate3 = skeleton.muscles[i].oldrotate3 * (1 - target) + skeleton.muscles[i].newrotate3 * target;
+                    skeleton.muscles[i].rotate1 =
+                        skeleton.muscles[i].oldrotate1 * (1 - target) + skeleton.muscles[i].newrotate1 * target;
+                    skeleton.muscles[i].rotate2 =
+                        skeleton.muscles[i].oldrotate2 * (1 - target) + skeleton.muscles[i].newrotate2 * target;
+                    skeleton.muscles[i].rotate3 =
+                        skeleton.muscles[i].oldrotate3 * (1 - target) + skeleton.muscles[i].newrotate3 * target;
                 }
             }
         }
@@ -4542,7 +4969,11 @@ void Person::DoStuff()
         superruntoggle = 0;
         if (aitype != passivetype) {
             superruntoggle = 1;
-            if (aitype == attacktypecutoff && (Person::players[0]->isIdle() || Person::players[0]->isCrouch() || Person::players[0]->skeleton.free || Person::players[0]->animTarget == getupfrombackanim || Person::players[0]->animTarget == getupfromfrontanim || Person::players[0]->animTarget == sneakanim) && distsq(&coords, &Person::players[0]->coords) < 16) {
+            if (aitype == attacktypecutoff &&
+                (Person::players[0]->isIdle() || Person::players[0]->isCrouch() || Person::players[0]->skeleton.free ||
+                 Person::players[0]->animTarget == getupfrombackanim ||
+                 Person::players[0]->animTarget == getupfromfrontanim || Person::players[0]->animTarget == sneakanim) &&
+                distsq(&coords, &Person::players[0]->coords) < 16) {
                 superruntoggle = 0;
             }
         }
@@ -4587,10 +5018,15 @@ void Person::DoStuff()
             flatvelocity = skeleton.joints[howmany].velocity * scale / 2;
             flatfacing = skeleton.joints[howmany].position * scale + coords;
         } else {
-            flatfacing = DoRotation(DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale + coords;
+            flatfacing =
+                DoRotation(
+                    DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) *
+                    scale +
+                coords;
             flatvelocity = (coords - oldcoords) / multiplier / 2;
         }
-        Sprite::MakeSprite(flamesprite, flatfacing, flatvelocity, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
+        Sprite::MakeSprite(
+            flamesprite, flatfacing, flatvelocity, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, 1);
     }
 
     while (flamedelay < 0 && !onfire && Tutorial::active && id != 0) {
@@ -4601,9 +5037,14 @@ void Person::DoStuff()
             flatfacing = skeleton.joints[howmany].position * scale + coords;
         } else {
             flatvelocity = (coords - oldcoords) / multiplier / 2;
-            flatfacing = DoRotation(DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale + coords;
+            flatfacing =
+                DoRotation(
+                    DoRotation(DoRotation(skeleton.joints[howmany].position, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) *
+                    scale +
+                coords;
         }
-        Sprite::MakeSprite(breathsprite, flatfacing, flatvelocity, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, .3);
+        Sprite::MakeSprite(
+            breathsprite, flatfacing, flatvelocity, 1, 1, 1, .6 + (float)abs(Random() % 100) / 200 - .25, .3);
     }
 
     if (bleeding > 0) {
@@ -4624,14 +5065,36 @@ void Person::DoStuff()
             spurt = 0;
             bloodvel = 0;
             if (skeleton.free) {
-                bloodvel -= DoRotation(skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 40, ((float)(Random() % 100)) / 40, 0);
-                bloodvel += DoRotation(jointVel(head), ((float)(Random() % 100)) / 40, yaw + ((float)(Random() % 100)) / 40, 0) * scale;
-                Sprite::MakeSprite(bloodsprite, (jointPos(neck) + (jointPos(neck) - jointPos(head)) / 5) * scale + coords, bloodvel, 1, 1, 1, .05, .9);
+                bloodvel -= DoRotation(
+                    skeleton.forward * 10 * scale, ((float)(Random() % 100)) / 40, ((float)(Random() % 100)) / 40, 0);
+                bloodvel +=
+                    DoRotation(
+                        jointVel(head), ((float)(Random() % 100)) / 40, yaw + ((float)(Random() % 100)) / 40, 0) *
+                    scale;
+                Sprite::MakeSprite(bloodsprite,
+                                   (jointPos(neck) + (jointPos(neck) - jointPos(head)) / 5) * scale + coords,
+                                   bloodvel,
+                                   1,
+                                   1,
+                                   1,
+                                   .05,
+                                   .9);
             } else {
                 bloodvel.z = 5 * neckspurtamount;
-                bloodvel = DoRotation(bloodvel, ((float)(Random() % 100)) / 40, yaw + ((float)(Random() % 100)) / 40, 0) * scale;
-                bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 40, ((float)(Random() % 100)) / 40, 0) * scale;
-                Sprite::MakeSprite(bloodsprite, DoRotation(jointPos(neck) + (jointPos(neck) - jointPos(head)) / 5, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, .9);
+                bloodvel =
+                    DoRotation(bloodvel, ((float)(Random() % 100)) / 40, yaw + ((float)(Random() % 100)) / 40, 0) *
+                    scale;
+                bloodvel +=
+                    DoRotation(velocity, ((float)(Random() % 100)) / 40, ((float)(Random() % 100)) / 40, 0) * scale;
+                Sprite::MakeSprite(
+                    bloodsprite,
+                    DoRotation(jointPos(neck) + (jointPos(neck) - jointPos(head)) / 5, 0, yaw, 0) * scale + coords,
+                    bloodvel,
+                    1,
+                    1,
+                    1,
+                    .05,
+                    .9);
             }
             neckspurtparticledelay = .05;
         }
@@ -4652,11 +5115,23 @@ void Person::DoStuff()
             if (bloodtoggle) {
                 bloodvel = 0;
                 if (skeleton.free) {
-                    bloodvel += DoRotation(jointVel(abdomen), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) * scale;
+                    bloodvel +=
+                        DoRotation(
+                            jointVel(abdomen), ((float)(Random() % 100)) / 4, yaw + ((float)(Random() % 100)) / 4, 0) *
+                        scale;
                     Sprite::MakeSprite(bloodsprite, jointPos(abdomen) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
                 } else {
-                    bloodvel += DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
-                    Sprite::MakeSprite(bloodsprite, DoRotation((jointPos(abdomen) + jointPos(abdomen)) / 2, 0, yaw, 0) * scale + coords, bloodvel, 1, 1, 1, .05, 1);
+                    bloodvel +=
+                        DoRotation(velocity, ((float)(Random() % 100)) / 4, ((float)(Random() % 100)) / 4, 0) * scale;
+                    Sprite::MakeSprite(bloodsprite,
+                                       DoRotation((jointPos(abdomen) + jointPos(abdomen)) / 2, 0, yaw, 0) * scale +
+                                           coords,
+                                       bloodvel,
+                                       1,
+                                       1,
+                                       1,
+                                       .05,
+                                       1);
                 }
             }
         }
@@ -4711,8 +5186,8 @@ void Person::DoStuff()
 
         startx = 0;
         starty = 0;
-        startx = bleedy; //abs(Random()%(skeleton.skinsize-bloodsize-1));
-        starty = bleedx; //abs(Random()%(skeleton.skinsize-bloodsize-1));
+        startx = bleedy; // abs(Random()%(skeleton.skinsize-bloodsize-1));
+        starty = bleedx; // abs(Random()%(skeleton.skinsize-bloodsize-1));
         endx = startx + bloodsize;
         endy = starty + bloodsize;
 
@@ -4970,7 +5445,8 @@ void Person::DoStuff()
     if (creature == wolftype) {
         twitchdelay2 -= multiplier * 1.5;
         if (tailmorphend != 0) {
-            if ((isRun() || animTarget == jumpupanim || animTarget == jumpdownanim || animTarget == backflipanim) && !skeleton.free) {
+            if ((isRun() || animTarget == jumpupanim || animTarget == jumpdownanim || animTarget == backflipanim) &&
+                !skeleton.free) {
                 tailmorphness = 0;
                 targettailmorphness = 1;
                 tailmorphend = 0;
@@ -5020,7 +5496,7 @@ void Person::DoStuff()
 
     if (dead == 1 || howactive == typesleeping) {
         unconscioustime += multiplier;
-        //If unconscious, close eyes and mouth
+        // If unconscious, close eyes and mouth
         if (righthandmorphend != 0) {
             righthandmorphness = 0;
         }
@@ -5058,7 +5534,7 @@ void Person::DoStuff()
     }
 
     if (dead == 2 || howactive > typesleeping) {
-        //If dead, open mouth and hands
+        // If dead, open mouth and hands
         if (righthandmorphend != 0) {
             righthandmorphness = 0;
         }
@@ -5176,7 +5652,8 @@ void Person::DoStuff()
             award_bonus(0, Wolfbonus);
         }
 
-        if (unconscioustime < .1 && (bonus != spinecrusher || bonustime > 1) && (bonus != FinishedBonus || bonustime > 1) && bloodloss < damagetolerance) {
+        if (unconscioustime < .1 && (bonus != spinecrusher || bonustime > 1) &&
+            (bonus != FinishedBonus || bonustime > 1) && bloodloss < damagetolerance) {
             award_bonus(id, touchofdeath);
         }
         if (id != 0 && unconscioustime > .1) {
@@ -5196,7 +5673,7 @@ void Person::DoStuff()
         }
 
         if (!dead) {
-            //If knocked over, open hands and close mouth
+            // If knocked over, open hands and close mouth
             if (righthandmorphend != 0) {
                 righthandmorphness = 0;
             }
@@ -5221,7 +5698,8 @@ void Person::DoStuff()
         skeleton.DoGravity(&scale);
         float damageamount;
         damageamount = skeleton.DoConstraints(&coords, &scale) * 5;
-        if (damage > damagetolerance - damageamount && !dead && (bonus != spinecrusher || bonustime > 1) && (bonus != style || bonustime > 1) && (bonus != cannon || bonustime > 1)) {
+        if (damage > damagetolerance - damageamount && !dead && (bonus != spinecrusher || bonustime > 1) &&
+            (bonus != style || bonustime > 1) && (bonus != cannon || bonustime > 1)) {
             award_bonus(id, deepimpact);
         }
         DoDamage(damageamount / ((protectionhigh + protectionhead + protectionlow) / 3));
@@ -5269,7 +5747,8 @@ void Person::DoStuff()
                         terrain.MakeDecal(blooddecal, headpoint, .2 * 1.2, .5, 0);
                         for (unsigned int l = 0; l < terrain.patchobjects[whichpatchx][whichpatchz].size(); l++) {
                             unsigned int j = terrain.patchobjects[whichpatchx][whichpatchz][l];
-                            XYZ point = DoRotation(headpoint - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                            XYZ point =
+                                DoRotation(headpoint - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
                             float size = .2 * 1.2;
                             float opacity = .6;
                             float yaw = 0;
@@ -5288,7 +5767,8 @@ void Person::DoStuff()
                         terrain.MakeDecal(blooddecalslow, headpoint, .8, .5, 0);
                         for (unsigned int l = 0; l < terrain.patchobjects[whichpatchx][whichpatchz].size(); l++) {
                             unsigned int j = terrain.patchobjects[whichpatchx][whichpatchz][l];
-                            XYZ point = DoRotation(headpoint - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
+                            XYZ point =
+                                DoRotation(headpoint - Object::objects[j]->position, 0, -Object::objects[j]->yaw, 0);
                             float size = .8;
                             float opacity = .6;
                             float yaw = 0;
@@ -5313,10 +5793,15 @@ void Person::DoStuff()
                 canrecover = 0;
             }
             for (unsigned int i = 0; i < Object::objects.size(); i++) {
-                if (Object::objects[i]->type != treeleavestype && Object::objects[i]->type != bushtype && Object::objects[i]->type != firetype) {
+                if (Object::objects[i]->type != treeleavestype && Object::objects[i]->type != bushtype &&
+                    Object::objects[i]->type != firetype) {
                     colviewer = startpoint;
                     coltarget = endpoint;
-                    if (Object::objects[i]->model.LineCheck(&colviewer, &coltarget, &colpoint, &Object::objects[i]->position, &Object::objects[i]->yaw) != -1) {
+                    if (Object::objects[i]->model.LineCheck(&colviewer,
+                                                            &coltarget,
+                                                            &colpoint,
+                                                            &Object::objects[i]->position,
+                                                            &Object::objects[i]->yaw) != -1) {
                         canrecover = 0;
                     }
                 }
@@ -5361,7 +5846,8 @@ void Person::DoStuff()
 
                 for (unsigned i = 0; i < skeleton.joints.size(); i++) {
                     tempanimation.frames[0].joints[i].position = skeleton.joints[i].position;
-                    tempanimation.frames[0].joints[i].position = DoRotation(tempanimation.frames[0].joints[i].position, 0, -yaw, 0);
+                    tempanimation.frames[0].joints[i].position =
+                        DoRotation(tempanimation.frames[0].joints[i].position, 0, -yaw, 0);
                 }
             }
         }
@@ -5415,7 +5901,9 @@ void Person::DoStuff()
                     targettilt2 = 0;
                 }
 
-                if ((Random() % 8 == 0 && id != 0 && creature == rabbittype) || (Random() % 2 == 0 && id != 0 && creature == wolftype) || (id == 0 && crouchkeydown && (forwardkeydown || backkeydown || leftkeydown || rightkeydown))) {
+                if ((Random() % 8 == 0 && id != 0 && creature == rabbittype) ||
+                    (Random() % 2 == 0 && id != 0 && creature == wolftype) ||
+                    (id == 0 && crouchkeydown && (forwardkeydown || backkeydown || leftkeydown || rightkeydown))) {
                     animTarget = rollanim;
                     targetyaw = lookyaw;
                     if (id == 0) {
@@ -5460,7 +5948,8 @@ void Person::DoStuff()
 
                 for (unsigned i = 0; i < skeleton.joints.size(); i++) {
                     tempanimation.frames[0].joints[i].position = skeleton.joints[i].position;
-                    tempanimation.frames[0].joints[i].position = DoRotation(tempanimation.frames[0].joints[i].position, 0, -yaw, 0);
+                    tempanimation.frames[0].joints[i].position =
+                        DoRotation(tempanimation.frames[0].joints[i].position, 0, -yaw, 0);
                 }
             }
         }
@@ -5472,7 +5961,8 @@ void Person::DoStuff()
                 hasstaff = 1;
             }
         }
-        if (!skeleton.freefall && freefall && ((jumpkeydown && jumpkeydowntime < .2) || (hasstaff && rabbitkickragdoll)) && !dead) {
+        if (!skeleton.freefall && freefall &&
+            ((jumpkeydown && jumpkeydowntime < .2) || (hasstaff && rabbitkickragdoll)) && !dead) {
             if (velocity.y > -30) {
                 XYZ tempvelocity;
                 tempvelocity = velocity;
@@ -5482,7 +5972,7 @@ void Person::DoStuff()
                 if (velocity.z < 0) {
                     targetyaw = 180 - targetyaw;
                 }
-                //targetyaw+=180;
+                // targetyaw+=180;
 
                 skeleton.free = 0;
                 if (dotproduct(&skeleton.forward, &tempvelocity) < 0) {
@@ -5519,7 +6009,10 @@ void Person::DoStuff()
         if (findLengthfast(&velocity) > .1) {
             for (unsigned int i = 0; i < Object::objects.size(); i++) {
                 if (Object::objects[i]->type == firetype) {
-                    if (distsqflat(&coords, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 12 && distsq(&coords, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 49) {
+                    if (distsqflat(&coords, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 12 &&
+                        distsq(&coords, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 49) {
                         if (onfire) {
                             if (!Object::objects[i]->onfire) {
                                 emit_sound_at(firestartsound, Object::objects[i]->position);
@@ -5534,7 +6027,10 @@ void Person::DoStuff()
                     }
                 }
                 if (Object::objects[i]->type == bushtype) {
-                    if (distsqflat(&coords, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 12 && distsq(&coords, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 49) {
+                    if (distsqflat(&coords, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 12 &&
+                        distsq(&coords, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 49) {
                         if (onfire) {
                             if (!Object::objects[i]->onfire) {
                                 emit_sound_at(firestartsound, Object::objects[i]->position);
@@ -5575,7 +6071,14 @@ void Person::DoStuff()
                                         pos.x += float(abs(Random() % 100) - 50) / 200;
                                         pos.y += float(abs(Random() % 100) - 50) / 200;
                                         pos.z += float(abs(Random() % 100) - 50) / 200;
-                                        Sprite::MakeSprite(splintersprite, pos, tempvel * .5 + velocity * float(abs(Random() % 100)) / 100, 165 / 255 + float(abs(Random() % 100) - 50) / 400, 0, 0, .2 + float(abs(Random() % 100) - 50) / 1300, 1);
+                                        Sprite::MakeSprite(splintersprite,
+                                                           pos,
+                                                           tempvel * .5 + velocity * float(abs(Random() % 100)) / 100,
+                                                           165 / 255 + float(abs(Random() % 100) - 50) / 400,
+                                                           0,
+                                                           0,
+                                                           .2 + float(abs(Random() % 100) - 50) / 1300,
+                                                           1);
                                         Sprite::setLastSpriteSpecial(1);
                                     }
                                 }
@@ -5592,7 +6095,15 @@ void Person::DoStuff()
                                         pos.x += float(abs(Random() % 100) - 50) / 200;
                                         pos.y += float(abs(Random() % 100) - 50) / 200;
                                         pos.z += float(abs(Random() % 100) - 50) / 200;
-                                        Sprite::MakeSprite(splintersprite, pos, tempvel * .3 + velocity * float(abs(Random() % 100)) / 100 / 2, 1, 1, 1, .1, 1);
+                                        Sprite::MakeSprite(splintersprite,
+                                                           pos,
+                                                           tempvel * .3 +
+                                                               velocity * float(abs(Random() % 100)) / 100 / 2,
+                                                           1,
+                                                           1,
+                                                           1,
+                                                           .1,
+                                                           1);
                                         Sprite::setLastSpriteSpecial(2);
                                     }
                                 }
@@ -5613,7 +6124,11 @@ void Person::DoStuff()
                         tempcoord = DoRotation(tempcoord, -Object::objects[i]->pitch, 0, 0);
                         tempcoord += Object::objects[i]->position;
                     }
-                    if (distsqflat(&tempcoord, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 8 && distsq(&tempcoord, &Object::objects[i]->position) < Object::objects[i]->scale * Object::objects[i]->scale * 300 && tempcoord.y > Object::objects[i]->position.y + 3 * Object::objects[i]->scale) {
+                    if (distsqflat(&tempcoord, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 8 &&
+                        distsq(&tempcoord, &Object::objects[i]->position) <
+                            Object::objects[i]->scale * Object::objects[i]->scale * 300 &&
+                        tempcoord.y > Object::objects[i]->position.y + 3 * Object::objects[i]->scale) {
                         if (Object::objects[i]->messedwith <= 0) {
                             XYZ tempvel;
                             XYZ pos;
@@ -5643,7 +6158,14 @@ void Person::DoStuff()
                                         pos.x += float(abs(Random() % 100) - 50) / 150;
                                         pos.y += float(abs(Random() % 100) - 50) / 150;
                                         pos.z += float(abs(Random() % 100) - 50) / 150;
-                                        Sprite::MakeSprite(splintersprite, pos, tempvel * .5 + velocity * float(abs(Random() % 100)) / 100, 165 / 255 + float(abs(Random() % 100) - 50) / 400, 0, 0, .2 + float(abs(Random() % 100) - 50) / 1300, 1);
+                                        Sprite::MakeSprite(splintersprite,
+                                                           pos,
+                                                           tempvel * .5 + velocity * float(abs(Random() % 100)) / 100,
+                                                           165 / 255 + float(abs(Random() % 100) - 50) / 400,
+                                                           0,
+                                                           0,
+                                                           .2 + float(abs(Random() % 100) - 50) / 1300,
+                                                           1);
                                         Sprite::setLastSpriteSpecial(1);
                                     }
                                 }
@@ -5661,7 +6183,15 @@ void Person::DoStuff()
                                         pos.x += float(abs(Random() % 100) - 50) / 150;
                                         pos.y += float(abs(Random() % 100) - 50) / 150;
                                         pos.z += float(abs(Random() % 100) - 50) / 150;
-                                        Sprite::MakeSprite(splintersprite, pos, tempvel * .3 + velocity * float(abs(Random() % 100)) / 100 / 2, 1, 1, 1, .1, 1);
+                                        Sprite::MakeSprite(splintersprite,
+                                                           pos,
+                                                           tempvel * .3 +
+                                                               velocity * float(abs(Random() % 100)) / 100 / 2,
+                                                           1,
+                                                           1,
+                                                           1,
+                                                           .1,
+                                                           1);
                                         Sprite::setLastSpriteSpecial(2);
                                     }
                                 }
@@ -5739,8 +6269,11 @@ void Person::DoStuff()
             targetyaw = 0;
         }
 
-        if (animTarget == bounceidleanim || animTarget == wolfidle || animTarget == walkanim || animTarget == drawrightanim || animTarget == crouchdrawrightanim || animTarget == drawleftanim || animTarget == fightidleanim || animTarget == fightsidestep || animTarget == hanganim || isCrouch() || animTarget == backhandspringanim) {
-            //open hands and close mouth
+        if (animTarget == bounceidleanim || animTarget == wolfidle || animTarget == walkanim ||
+            animTarget == drawrightanim || animTarget == crouchdrawrightanim || animTarget == drawleftanim ||
+            animTarget == fightidleanim || animTarget == fightsidestep || animTarget == hanganim || isCrouch() ||
+            animTarget == backhandspringanim) {
+            // open hands and close mouth
             if (righthandmorphend != 0 && righthandmorphness == targetrighthandmorphness) {
                 righthandmorphness = 0;
                 righthandmorphend = 0;
@@ -5753,15 +6286,21 @@ void Person::DoStuff()
                 targetlefthandmorphness = 1;
             }
 
-            if (headmorphend != 3 && headmorphend != 5 && headmorphstart != 3 && headmorphstart != 5 && headmorphend != 0 && headmorphness == targetheadmorphness) {
+            if (headmorphend != 3 && headmorphend != 5 && headmorphstart != 3 && headmorphstart != 5 &&
+                headmorphend != 0 && headmorphness == targetheadmorphness) {
                 headmorphness = 0;
                 headmorphend = 0;
                 targetheadmorphness = 1;
             }
         }
 
-        if (animTarget == rollanim || animTarget == dodgebackanim || animTarget == removeknifeanim || animTarget == knifefightidleanim || animTarget == swordfightidleanim || animTarget == blockhighleftstrikeanim || animTarget == crouchremoveknifeanim || animTarget == sneakanim || animTarget == sweepanim || animTarget == spinkickreversedanim || animTarget == jumpdownanim || isWallJump() || isFlip() || animTarget == climbanim || isRun() || animTarget == getupfrombackanim || animTarget == getupfromfrontanim) {
-            //open hands and mouth
+        if (animTarget == rollanim || animTarget == dodgebackanim || animTarget == removeknifeanim ||
+            animTarget == knifefightidleanim || animTarget == swordfightidleanim ||
+            animTarget == blockhighleftstrikeanim || animTarget == crouchremoveknifeanim || animTarget == sneakanim ||
+            animTarget == sweepanim || animTarget == spinkickreversedanim || animTarget == jumpdownanim ||
+            isWallJump() || isFlip() || animTarget == climbanim || isRun() || animTarget == getupfrombackanim ||
+            animTarget == getupfromfrontanim) {
+            // open hands and mouth
             if (righthandmorphend != 0 && righthandmorphness == targetrighthandmorphness) {
                 righthandmorphness = 0;
                 righthandmorphend = 0;
@@ -5781,8 +6320,9 @@ void Person::DoStuff()
             }
         }
 
-        if (animTarget == jumpupanim || animTarget == crouchstabanim || animTarget == swordgroundstabanim || animTarget == swordfightidlebothanim || animTarget == blockhighleftanim) {
-            //close hands and mouth
+        if (animTarget == jumpupanim || animTarget == crouchstabanim || animTarget == swordgroundstabanim ||
+            animTarget == swordfightidlebothanim || animTarget == blockhighleftanim) {
+            // close hands and mouth
             if (righthandmorphend != 1 && righthandmorphness == targetrighthandmorphness) {
                 righthandmorphness = 0;
                 righthandmorphend = 1;
@@ -5802,46 +6342,26 @@ void Person::DoStuff()
             }
         }
 
-        if (animTarget == spinkickanim ||
-            animTarget == staffspinhitreversalanim ||
-            animTarget == staffspinhitreversedanim ||
-            animTarget == staffhitreversalanim ||
-            animTarget == staffhitreversedanim ||
-            animTarget == hurtidleanim ||
-            animTarget == winduppunchanim ||
-            animTarget == swordslashreversalanim ||
-            animTarget == swordslashreversedanim ||
-            animTarget == knifeslashreversalanim ||
-            animTarget == knifeslashreversedanim ||
-            animTarget == knifethrowanim ||
-            animTarget == knifefollowanim ||
-            animTarget == knifefollowedanim ||
-            animTarget == killanim ||
-            animTarget == dropkickanim ||
-            animTarget == upunchanim ||
-            animTarget == knifeslashstartanim ||
-            animTarget == swordslashanim ||
-            animTarget == staffhitanim ||
-            animTarget == staffspinhitanim ||
-            animTarget == staffgroundsmashanim ||
-            animTarget == spinkickreversalanim ||
-            animTarget == sweepreversalanim ||
-            animTarget == lowkickanim ||
-            animTarget == sweepreversedanim ||
-            animTarget == rabbitkickreversalanim ||
-            animTarget == rabbitkickreversedanim ||
-            animTarget == jumpreversalanim ||
-            animTarget == jumpreversedanim) {
-            //close hands and yell
-            if (righthandmorphend != 1 &&
-                righthandmorphness == targetrighthandmorphness) {
+        if (animTarget == spinkickanim || animTarget == staffspinhitreversalanim ||
+            animTarget == staffspinhitreversedanim || animTarget == staffhitreversalanim ||
+            animTarget == staffhitreversedanim || animTarget == hurtidleanim || animTarget == winduppunchanim ||
+            animTarget == swordslashreversalanim || animTarget == swordslashreversedanim ||
+            animTarget == knifeslashreversalanim || animTarget == knifeslashreversedanim ||
+            animTarget == knifethrowanim || animTarget == knifefollowanim || animTarget == knifefollowedanim ||
+            animTarget == killanim || animTarget == dropkickanim || animTarget == upunchanim ||
+            animTarget == knifeslashstartanim || animTarget == swordslashanim || animTarget == staffhitanim ||
+            animTarget == staffspinhitanim || animTarget == staffgroundsmashanim ||
+            animTarget == spinkickreversalanim || animTarget == sweepreversalanim || animTarget == lowkickanim ||
+            animTarget == sweepreversedanim || animTarget == rabbitkickreversalanim ||
+            animTarget == rabbitkickreversedanim || animTarget == jumpreversalanim || animTarget == jumpreversedanim) {
+            // close hands and yell
+            if (righthandmorphend != 1 && righthandmorphness == targetrighthandmorphness) {
                 righthandmorphness = 0;
                 righthandmorphend = 1;
                 targetrighthandmorphness = 1;
             }
 
-            if (lefthandmorphend != 1 &&
-                lefthandmorphness == targetlefthandmorphness) {
+            if (lefthandmorphend != 1 && lefthandmorphness == targetlefthandmorphness) {
                 lefthandmorphness = 0;
                 lefthandmorphend = 1;
                 targetlefthandmorphness = 1;
@@ -5858,17 +6378,19 @@ void Person::DoStuff()
         behind = 0;
         if (hasvictim) {
             if ((victim != this->shared_from_this()) && !victim->dead && (victim->aitype != passivetype) &&
-                (victim->aitype != searchtype) && (aitype != passivetype) &&
-                (aitype != searchtype) && (victim->id < Person::players.size())) {
+                (victim->aitype != searchtype) && (aitype != passivetype) && (aitype != searchtype) &&
+                (victim->id < Person::players.size())) {
                 behind = (normaldotproduct(facing, coords - victim->coords) > 0);
             }
         }
 
         if (!dead && animTarget != hurtidleanim) {
-            if (behind || animTarget == killanim || animTarget == knifethrowanim || animTarget == knifefollowanim || animTarget == spinkickreversalanim || animTarget == rabbitkickreversedanim || animTarget == jumpreversedanim) {
+            if (behind || animTarget == killanim || animTarget == knifethrowanim || animTarget == knifefollowanim ||
+                animTarget == spinkickreversalanim || animTarget == rabbitkickreversedanim ||
+                animTarget == jumpreversedanim) {
                 if (headmorphend != 4 || headmorphness == targetheadmorphness) {
                     headmorphend = 4;
-                    //headmorphness=1;
+                    // headmorphness=1;
                     targetheadmorphness = 1;
                 }
             }
@@ -5903,8 +6425,7 @@ void Person::DoStuff()
         ReflectVector(&facing, terrainnormal);
         Normalise(&facing);
 
-        if (isRun() ||
-            animTarget == sneakanim || animTarget == rollanim || animTarget == walkanim) {
+        if (isRun() || animTarget == sneakanim || animTarget == rollanim || animTarget == walkanim) {
             if (onterrain) {
                 targettilt2 = -facing.y * 20;
             } else {
@@ -5912,14 +6433,16 @@ void Person::DoStuff()
             }
         }
         onterrain = 0;
-        if (!isRun() && !Animation::animations[animTarget].attack && animTarget != getupfromfrontanim && animTarget != getupfrombackanim && animTarget != sneakanim) {
+        if (!isRun() && !Animation::animations[animTarget].attack && animTarget != getupfromfrontanim &&
+            animTarget != getupfrombackanim && animTarget != sneakanim) {
             targettilt2 = 0;
         }
         if (animTarget == jumpupanim || animTarget == jumpdownanim || isFlip()) {
             flatvelocity = velocity;
             flatvelocity.y = 0;
             flatvelspeed = findLength(&flatvelocity);
-            targettilt = flatvelspeed * fast_sqrt(abs(velocity.y) * .7) * normaldotproduct(DoRotation(flatfacing, 0, -90, 0), flatvelocity);
+            targettilt = flatvelspeed * fast_sqrt(abs(velocity.y) * .7) *
+                         normaldotproduct(DoRotation(flatfacing, 0, -90, 0), flatvelocity);
             targettilt2 = flatvelspeed * fast_sqrt(abs(velocity.y) * .7) * normaldotproduct(flatfacing, flatvelocity);
             if (velocity.y < 0) {
                 targettilt2 *= -1;
@@ -5948,7 +6471,8 @@ void Person::DoStuff()
         } else if (tilt2 < targettilt2) {
             tilt2 += multiplier * 400;
         }
-        if (!Animation::animations[animTarget].attack && animTarget != getupfrombackanim && animTarget != getupfromfrontanim) {
+        if (!Animation::animations[animTarget].attack && animTarget != getupfrombackanim &&
+            animTarget != getupfromfrontanim) {
             if (tilt2 > 25) {
                 tilt2 = 25;
             }
@@ -5964,7 +6488,7 @@ void Person::DoStuff()
             targettilt2 = 0;
         }
 
-        //Running velocity
+        // Running velocity
         if (animTarget == rabbittackleanim) {
             velocity += facing * multiplier * speed * 700 * scale;
             velspeed = findLength(&velocity);
@@ -6037,7 +6561,8 @@ void Person::DoStuff()
             velocity = flatfacing * velspeed;
         }
 
-        if ((animTarget == fightidleanim || animTarget == knifefightidleanim) && (animCurrent == bounceidleanim || animCurrent == hurtidleanim)) {
+        if ((animTarget == fightidleanim || animTarget == knifefightidleanim) &&
+            (animCurrent == bounceidleanim || animCurrent == hurtidleanim)) {
             velocity += facing * multiplier * speed * 700 * scale;
             velspeed = findLength(&velocity);
             if (velspeed > speed * 2 * scale) {
@@ -6051,7 +6576,8 @@ void Person::DoStuff()
             velocity = flatfacing * velspeed;
         }
 
-        if ((animTarget == bounceidleanim || animCurrent == hurtidleanim) && (animCurrent == fightidleanim || animCurrent == knifefightidleanim)) {
+        if ((animTarget == bounceidleanim || animCurrent == hurtidleanim) &&
+            (animCurrent == fightidleanim || animCurrent == knifefightidleanim)) {
             velocity -= facing * multiplier * speed * 700 * scale;
             velspeed = findLength(&velocity);
             if (velspeed > speed * 2 * scale) {
@@ -6083,13 +6609,14 @@ void Person::DoStuff()
             coords -= facing * multiplier * speed * 16 * scale;
             velocity = 0;
         }
-        if (animTarget == staggerbackhardanim && Animation::animations[staggerbackhardanim].frames[frameTarget].label != 6) {
+        if (animTarget == staggerbackhardanim &&
+            Animation::animations[staggerbackhardanim].frames[frameTarget].label != 6) {
             coords -= facing * multiplier * speed * 20 * scale;
             velocity = 0;
         }
 
         if (animTarget == backhandspringanim) {
-            //coords-=facing*multiplier*50*scale;
+            // coords-=facing*multiplier*50*scale;
             velocity += facing * multiplier * speed * 700 * scale * -1;
             velspeed = findLength(&velocity);
             if (velspeed > speed * 50 * scale) {
@@ -6103,7 +6630,7 @@ void Person::DoStuff()
             velocity = flatfacing * velspeed * -1;
         }
         if (animTarget == dodgebackanim) {
-            //coords-=facing*multiplier*50*scale;
+            // coords-=facing*multiplier*50*scale;
             velocity += facing * multiplier * speed * 700 * scale * -1;
             velspeed = findLength(&velocity);
             if (velspeed > speed * 60 * scale) {
@@ -6129,7 +6656,8 @@ void Person::DoStuff()
             coords += velocity * multiplier;
         }
 
-        if (coords.y < terrain.getHeight(coords.x, coords.z) && (animTarget == jumpdownanim || animTarget == jumpupanim || isFlip())) {
+        if (coords.y < terrain.getHeight(coords.x, coords.z) &&
+            (animTarget == jumpdownanim || animTarget == jumpupanim || isFlip())) {
             if (isFlip() && targetFrame().label == 7) {
                 RagDoll(0);
             }
@@ -6160,15 +6688,21 @@ void Person::DoStuff()
             }
         }
 
-        if (animTarget != jumpupanim && animTarget != jumpdownanim && !isFlip() && animTarget != climbanim && animTarget != hanganim && !isWallJump()) {
+        if (animTarget != jumpupanim && animTarget != jumpdownanim && !isFlip() && animTarget != climbanim &&
+            animTarget != hanganim && !isWallJump()) {
             coords.y += gravity * multiplier * 2;
         }
-        if (animTarget != jumpupanim && animTarget != jumpdownanim && !isFlip() && coords.y < terrain.getHeight(coords.x, coords.z)) {
+        if (animTarget != jumpupanim && animTarget != jumpdownanim && !isFlip() &&
+            coords.y < terrain.getHeight(coords.x, coords.z)) {
             coords.y = terrain.getHeight(coords.x, coords.z);
             onterrain = 1;
         }
 
-        if (isIdle() || animTarget == drawrightanim || animTarget == drawleftanim || animTarget == crouchdrawrightanim || animTarget == crouchstabanim || animTarget == swordgroundstabanim || isStop() || animTarget == removeknifeanim || animTarget == crouchremoveknifeanim || isLanding() || isCrouch() || Animation::animations[animTarget].attack || (animTarget == rollanim && targetFrame().label == 6)) {
+        if (isIdle() || animTarget == drawrightanim || animTarget == drawleftanim ||
+            animTarget == crouchdrawrightanim || animTarget == crouchstabanim || animTarget == swordgroundstabanim ||
+            isStop() || animTarget == removeknifeanim || animTarget == crouchremoveknifeanim || isLanding() ||
+            isCrouch() || Animation::animations[animTarget].attack ||
+            (animTarget == rollanim && targetFrame().label == 6)) {
             velspeed = findLength(&velocity);
             velocity.y = 0;
             if (velspeed < multiplier * 300 * scale) {
@@ -6206,7 +6740,8 @@ void Person::DoStuff()
         if (skiddingdelay < 0) {
             skiddingdelay += multiplier;
         }
-        if (skiddingdelay > .02 && !forwardkeydown && !backkeydown && !leftkeydown && !rightkeydown && !jumpkeydown && isLanding() && !landhard) {
+        if (skiddingdelay > .02 && !forwardkeydown && !backkeydown && !leftkeydown && !rightkeydown && !jumpkeydown &&
+            isLanding() && !landhard) {
             skiddingdelay = -1;
             if (!onterrain || environment == grassyenvironment) {
                 emit_sound_at(skidsound, coords, 128 * velspeed / 10);
@@ -6215,7 +6750,8 @@ void Person::DoStuff()
             }
         }
 
-        if (Animation::animations[animTarget].attack == normalattack && animTarget != rabbitkickanim && !victim->skeleton.free) {
+        if (Animation::animations[animTarget].attack == normalattack && animTarget != rabbitkickanim &&
+            !victim->skeleton.free) {
             terrainnormal = victim->coords - coords;
             Normalise(&terrainnormal);
             targetyaw = -asin(0 - terrainnormal.x);
@@ -6239,7 +6775,8 @@ void Person::DoStuff()
     midterrain = 0;
     midterrain.x = terrain.size * terrain.scale / 2;
     midterrain.z = terrain.size * terrain.scale / 2;
-    if (distsqflat(&coords, &midterrain) > (terrain.size * terrain.scale / 2 - viewdistance) * (terrain.size * terrain.scale / 2 - viewdistance)) {
+    if (distsqflat(&coords, &midterrain) >
+        (terrain.size * terrain.scale / 2 - viewdistance) * (terrain.size * terrain.scale / 2 - viewdistance)) {
         XYZ tempposit;
         tempposit = coords - midterrain;
         tempposit.y = 0;
@@ -6271,7 +6808,8 @@ void IKHelper(Person* p, float interp)
     change = p->jointPos(leftankle) - p->jointPos(leftfoot);
     change2 = p->jointPos(leftknee) - p->jointPos(leftfoot);
     // jointPos(leftfoot) = interpolate(worldToLocal(point), jointPos(leftfoot), interp)
-    p->jointPos(leftfoot) = DoRotation((point - p->coords) / p->scale, 0, -p->yaw, 0) * interp + p->jointPos(leftfoot) * (1 - interp);
+    p->jointPos(leftfoot) =
+        DoRotation((point - p->coords) / p->scale, 0, -p->yaw, 0) * interp + p->jointPos(leftfoot) * (1 - interp);
     // move ankle along with foot
     p->jointPos(leftankle) = p->jointPos(leftfoot) + change;
     // average knee pos between old and new pos
@@ -6283,7 +6821,8 @@ void IKHelper(Person* p, float interp)
     point.y = heightright;
     change = p->jointPos(rightankle) - p->jointPos(rightfoot);
     change2 = p->jointPos(rightknee) - p->jointPos(rightfoot);
-    p->jointPos(rightfoot) = DoRotation((point - p->coords) / p->scale, 0, -p->yaw, 0) * interp + p->jointPos(rightfoot) * (1 - interp);
+    p->jointPos(rightfoot) =
+        DoRotation((point - p->coords) / p->scale, 0, -p->yaw, 0) * interp + p->jointPos(rightfoot) * (1 - interp);
     p->jointPos(rightankle) = p->jointPos(rightfoot) + change;
     p->jointPos(rightknee) = (p->jointPos(rightfoot) + change2) / 2 + (p->jointPos(rightknee)) / 2;
 
@@ -6298,7 +6837,9 @@ void IKHelper(Person* p, float interp)
 int Person::DrawSkeleton()
 {
     int oldplayerdetail;
-    if ((frustum.SphereInFrustum(coords.x, coords.y + scale * 3, coords.z, scale * 8) && distsq(&viewer, &coords) < viewdistance * viewdistance) || skeleton.free == 3) {
+    if ((frustum.SphereInFrustum(coords.x, coords.y + scale * 3, coords.z, scale * 8) &&
+         distsq(&viewer, &coords) < viewdistance * viewdistance) ||
+        skeleton.free == 3) {
         if (onterrain && (isIdle() || isCrouch() || wasIdle() || wasCrouch()) && !skeleton.free) {
             calcrot = 1;
         }
@@ -6360,8 +6901,12 @@ int Person::DrawSkeleton()
         if ((dead != 2 || skeleton.free != 2) && updatedelay <= 0) {
             if (!isSleeping() && !isSitting()) {
                 // TODO: give these meaningful names
-                const bool cond1 = (isIdle() || isCrouch() || isLanding() || isLandhard() || animTarget == drawrightanim || animTarget == drawleftanim || animTarget == crouchdrawrightanim);
-                const bool cond2 = (wasIdle() || wasCrouch() || wasLanding() || wasLandhard() || animCurrent == drawrightanim || animCurrent == drawleftanim || animCurrent == crouchdrawrightanim);
+                const bool cond1 =
+                    (isIdle() || isCrouch() || isLanding() || isLandhard() || animTarget == drawrightanim ||
+                     animTarget == drawleftanim || animTarget == crouchdrawrightanim);
+                const bool cond2 =
+                    (wasIdle() || wasCrouch() || wasLanding() || wasLandhard() || animCurrent == drawrightanim ||
+                     animCurrent == drawleftanim || animCurrent == crouchdrawrightanim);
 
                 if (onterrain && (cond1 && cond2) && !skeleton.free) {
                     IKHelper(this, 1);
@@ -6385,7 +6930,12 @@ int Person::DrawSkeleton()
                 }
             }
 
-            if (!skeleton.free && (!Animation::animations[animTarget].attack && animTarget != getupfrombackanim && ((animTarget != rollanim && !isFlip()) || targetFrame().label == 6) && animTarget != getupfromfrontanim && animTarget != wolfrunninganim && animTarget != rabbitrunninganim && animTarget != backhandspringanim && animTarget != walljumpfrontanim && animTarget != hurtidleanim && !isLandhard() && !isSleeping())) {
+            if (!skeleton.free &&
+                (!Animation::animations[animTarget].attack && animTarget != getupfrombackanim &&
+                 ((animTarget != rollanim && !isFlip()) || targetFrame().label == 6) &&
+                 animTarget != getupfromfrontanim && animTarget != wolfrunninganim && animTarget != rabbitrunninganim &&
+                 animTarget != backhandspringanim && animTarget != walljumpfrontanim && animTarget != hurtidleanim &&
+                 !isLandhard() && !isSleeping())) {
                 DoHead();
             } else {
                 targetheadyaw = -targetyaw;
@@ -6411,7 +6961,8 @@ int Person::DrawSkeleton()
                 const int p1 = skeleton.muscles[i].parent1->label;
                 const int p2 = skeleton.muscles[i].parent2->label;
 
-                if ((skeleton.muscles[i].vertices.size() > 0 && playerdetail) || (skeleton.muscles[i].verticeslow.size() > 0 && !playerdetail)) {
+                if ((skeleton.muscles[i].vertices.size() > 0 && playerdetail) ||
+                    (skeleton.muscles[i].verticeslow.size() > 0 && !playerdetail)) {
                     morphness = 0;
                     start = 0;
                     endthing = 0;
@@ -6477,12 +7028,14 @@ int Person::DrawSkeleton()
                                              (v0.y * (1 - morphness) + v1.y * morphness) * getProportionXYZ(1).y,
                                              (v0.z * (1 - morphness) + v1.z * morphness) * getProportionXYZ(1).z);
                             }
-                            if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist || p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
+                            if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist ||
+                                p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
                                 glTranslatef((v0.x * (1 - morphness) + v1.x * morphness) * getProportionXYZ(2).x,
                                              (v0.y * (1 - morphness) + v1.y * morphness) * getProportionXYZ(2).y,
                                              (v0.z * (1 - morphness) + v1.z * morphness) * getProportionXYZ(2).z);
                             }
-                            if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle || p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
+                            if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle ||
+                                p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
                                 glTranslatef((v0.x * (1 - morphness) + v1.x * morphness) * getProportionXYZ(3).x,
                                              (v0.y * (1 - morphness) + v1.y * morphness) * getProportionXYZ(3).y,
                                              (v0.z * (1 - morphness) + v1.z * morphness) * getProportionXYZ(3).z);
@@ -6509,12 +7062,14 @@ int Person::DrawSkeleton()
                                              v0.y * getProportionXYZ(1).y,
                                              v0.z * getProportionXYZ(1).z);
                             }
-                            if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist || p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
+                            if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist ||
+                                p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
                                 glTranslatef(v0.x * getProportionXYZ(2).x,
                                              v0.y * getProportionXYZ(2).y,
                                              v0.z * getProportionXYZ(2).z);
                             }
-                            if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle || p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
+                            if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle ||
+                                p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
                                 glTranslatef(v0.x * getProportionXYZ(3).x,
                                              v0.y * getProportionXYZ(3).y,
                                              v0.z * getProportionXYZ(3).z);
@@ -6565,12 +7120,14 @@ int Person::DrawSkeleton()
                                          v0.y * getProportionXYZ(1).y,
                                          v0.z * getProportionXYZ(1).z);
                         }
-                        if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist || p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
+                        if (p1 == lefthand || p1 == righthand || p1 == leftwrist || p1 == rightwrist ||
+                            p1 == leftelbow || p1 == rightelbow || p2 == leftelbow || p2 == rightelbow) {
                             glTranslatef(v0.x * getProportionXYZ(2).x,
                                          v0.y * getProportionXYZ(2).y,
                                          v0.z * getProportionXYZ(2).z);
                         }
-                        if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle || p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
+                        if (p1 == leftfoot || p1 == rightfoot || p1 == leftankle || p1 == rightankle ||
+                            p1 == leftknee || p1 == rightknee || p2 == leftknee || p2 == rightknee) {
                             glTranslatef(v0.x * getProportionXYZ(3).x,
                                          v0.y * getProportionXYZ(3).y,
                                          v0.z * getProportionXYZ(3).z);
@@ -6590,7 +7147,10 @@ int Person::DrawSkeleton()
                 }
                 updatedelay = 1 + (float)(Random() % 100) / 1000;
             }
-            if (skeleton.free != 2 && (skeleton.free == 1 || skeleton.free == 3 || id == 0 || (normalsupdatedelay <= 0) || animTarget == getupfromfrontanim || animTarget == getupfrombackanim || animCurrent == getupfromfrontanim || animCurrent == getupfrombackanim)) {
+            if (skeleton.free != 2 &&
+                (skeleton.free == 1 || skeleton.free == 3 || id == 0 || (normalsupdatedelay <= 0) ||
+                 animTarget == getupfromfrontanim || animTarget == getupfrombackanim ||
+                 animCurrent == getupfromfrontanim || animCurrent == getupfrombackanim)) {
                 normalsupdatedelay = 1;
                 if (playerdetail || skeleton.free == 3) {
                     skeleton.drawmodel.CalculateNormals(0);
@@ -6670,7 +7230,9 @@ int Person::DrawSkeleton()
 
         terrainlight = terrain.getLighting(coords.x, coords.z);
         distance = distsq(&viewer, &coords);
-        distance = (viewdistance * viewdistance - (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) / viewdistance / viewdistance;
+        distance = (viewdistance * viewdistance -
+                    (distance - (viewdistance * viewdistance * fadestart)) * (1 / (1 - fadestart))) /
+                   viewdistance / viewdistance;
         if (distance > 1) {
             distance = 1;
         }
@@ -6683,7 +7245,10 @@ int Person::DrawSkeleton()
                 terrainheight = 1.7;
             }
 
-            glColor4f((1 - (1 - terrainlight.x) / terrainheight) - burnt, (1 - (1 - terrainlight.y) / terrainheight) - burnt, (1 - (1 - terrainlight.z) / terrainheight) - burnt, distance);
+            glColor4f((1 - (1 - terrainlight.x) / terrainheight) - burnt,
+                      (1 - (1 - terrainlight.y) / terrainheight) - burnt,
+                      (1 - (1 - terrainlight.z) / terrainheight) - burnt,
+                      distance);
             glDisable(GL_BLEND);
             glAlphaFunc(GL_GREATER, 0.0001);
             glEnable(GL_TEXTURE_2D);
@@ -6700,7 +7265,8 @@ int Person::DrawSkeleton()
                 glEnable(GL_LIGHTING);
                 glEnable(GL_BLEND);
                 if (canattack && cananger) {
-                    if (Animation::animations[animTarget].attack == normalattack || Animation::animations[animTarget].attack == reversed) {
+                    if (Animation::animations[animTarget].attack == normalattack ||
+                        Animation::animations[animTarget].attack == reversed) {
                         glDisable(GL_TEXTURE_2D);
                         glColor4f(1, 0, 0, 0.8);
                     }
@@ -6727,7 +7293,8 @@ int Person::DrawSkeleton()
                 }
             }
 
-            if (!(Animation::animations[animTarget].attack == normalattack || Animation::animations[animTarget].attack == reversed)) {
+            if (!(Animation::animations[animTarget].attack == normalattack ||
+                  Animation::animations[animTarget].attack == reversed)) {
                 if (Tutorial::active && id != 0) {
                     glPopMatrix();
                     glMatrixMode(GL_MODELVIEW);
@@ -6737,7 +7304,8 @@ int Person::DrawSkeleton()
                     glEnable(GL_LIGHTING);
                     glEnable(GL_BLEND);
                     if (canattack && cananger) {
-                        if (Animation::animations[animTarget].attack == normalattack || Animation::animations[animTarget].attack == reversed) {
+                        if (Animation::animations[animTarget].attack == normalattack ||
+                            Animation::animations[animTarget].attack == reversed) {
                             glDisable(GL_TEXTURE_2D);
                             glColor4f(1, 0, 0, 0.8);
                         }
@@ -6790,56 +7358,82 @@ int Person::DrawSkeleton()
                 if (weaponactive == k) {
                     if (weapons[i].getType() != staff) {
                         for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                            if ((skeleton.muscles[j].parent1->label == righthand || skeleton.muscles[j].parent2->label == righthand) && skeleton.muscles[j].vertices.size() > 0) {
+                            if ((skeleton.muscles[j].parent1->label == righthand ||
+                                 skeleton.muscles[j].parent2->label == righthand) &&
+                                skeleton.muscles[j].vertices.size() > 0) {
                                 weaponattachmuscle = j;
                             }
                         }
                         for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                            if ((skeleton.muscles[j].parent1->label == rightwrist || skeleton.muscles[j].parent2->label == rightwrist) && (skeleton.muscles[j].parent1->label != righthand && skeleton.muscles[j].parent2->label != righthand) && skeleton.muscles[j].vertices.size() > 0) {
+                            if ((skeleton.muscles[j].parent1->label == rightwrist ||
+                                 skeleton.muscles[j].parent2->label == rightwrist) &&
+                                (skeleton.muscles[j].parent1->label != righthand &&
+                                 skeleton.muscles[j].parent2->label != righthand) &&
+                                skeleton.muscles[j].vertices.size() > 0) {
                                 weaponrotatemuscle = j;
                             }
                         }
-                        weaponpoint = (skeleton.muscles[weaponattachmuscle].parent1->position + skeleton.muscles[weaponattachmuscle].parent2->position) / 2;
+                        weaponpoint = (skeleton.muscles[weaponattachmuscle].parent1->position +
+                                       skeleton.muscles[weaponattachmuscle].parent2->position) /
+                                      2;
                         if (creature == wolftype) {
                             weaponpoint = (jointPos(rightwrist) * .7 + jointPos(righthand) * .3);
                         }
                     }
                     if (weapons[i].getType() == staff) {
                         for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                            if ((skeleton.muscles[j].parent1->label == righthand || skeleton.muscles[j].parent2->label == righthand) && skeleton.muscles[j].vertices.size() > 0) {
+                            if ((skeleton.muscles[j].parent1->label == righthand ||
+                                 skeleton.muscles[j].parent2->label == righthand) &&
+                                skeleton.muscles[j].vertices.size() > 0) {
                                 weaponattachmuscle = j;
                             }
                         }
                         for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                            if ((skeleton.muscles[j].parent1->label == rightelbow || skeleton.muscles[j].parent2->label == rightelbow) && (skeleton.muscles[j].parent1->label != rightshoulder && skeleton.muscles[j].parent2->label != rightshoulder) && skeleton.muscles[j].vertices.size() > 0) {
+                            if ((skeleton.muscles[j].parent1->label == rightelbow ||
+                                 skeleton.muscles[j].parent2->label == rightelbow) &&
+                                (skeleton.muscles[j].parent1->label != rightshoulder &&
+                                 skeleton.muscles[j].parent2->label != rightshoulder) &&
+                                skeleton.muscles[j].vertices.size() > 0) {
                                 weaponrotatemuscle = j;
                             }
                         }
-                        //weaponpoint=jointPos(rightwrist);
-                        weaponpoint = (skeleton.muscles[weaponattachmuscle].parent1->position + skeleton.muscles[weaponattachmuscle].parent2->position) / 2;
-                        //weaponpoint+=skeleton.specialforward[1]*.1+(jointPos(rightwrist)-jointPos(rightelbow));
+                        // weaponpoint=jointPos(rightwrist);
+                        weaponpoint = (skeleton.muscles[weaponattachmuscle].parent1->position +
+                                       skeleton.muscles[weaponattachmuscle].parent2->position) /
+                                      2;
+                        // weaponpoint+=skeleton.specialforward[1]*.1+(jointPos(rightwrist)-jointPos(rightelbow));
                         XYZ tempnormthing, vec1, vec2;
                         vec1 = (jointPos(rightwrist) - jointPos(rightelbow));
                         vec2 = (jointPos(rightwrist) - jointPos(rightshoulder));
                         CrossProduct(&vec1, &vec2, &tempnormthing);
                         Normalise(&tempnormthing);
-                        if (animTarget != staffhitanim && animCurrent != staffhitanim && animTarget != staffgroundsmashanim && animCurrent != staffgroundsmashanim && animTarget != staffspinhitanim && animCurrent != staffspinhitanim) {
-                            weaponpoint += tempnormthing * .1 - skeleton.specialforward[1] * .3 + (jointPos(rightwrist) - jointPos(rightelbow));
+                        if (animTarget != staffhitanim && animCurrent != staffhitanim &&
+                            animTarget != staffgroundsmashanim && animCurrent != staffgroundsmashanim &&
+                            animTarget != staffspinhitanim && animCurrent != staffspinhitanim) {
+                            weaponpoint += tempnormthing * .1 - skeleton.specialforward[1] * .3 +
+                                           (jointPos(rightwrist) - jointPos(rightelbow));
                         }
                     }
                 }
                 if (weaponactive != k && weaponstuck != k) {
                     if (weapons[i].getType() == knife) {
-                        weaponpoint = jointPos(abdomen) + (jointPos(righthip) - jointPos(lefthip)) * .1 + (jointPos(rightshoulder) - jointPos(leftshoulder)) * .35;
+                        weaponpoint = jointPos(abdomen) + (jointPos(righthip) - jointPos(lefthip)) * .1 +
+                                      (jointPos(rightshoulder) - jointPos(leftshoulder)) * .35;
                     }
                     if (weapons[i].getType() == sword) {
-                        weaponpoint = jointPos(abdomen) + (jointPos(lefthip) - jointPos(righthip)) * .09 + (jointPos(leftshoulder) - jointPos(rightshoulder)) * .33;
+                        weaponpoint = jointPos(abdomen) + (jointPos(lefthip) - jointPos(righthip)) * .09 +
+                                      (jointPos(leftshoulder) - jointPos(rightshoulder)) * .33;
                     }
                     if (weapons[i].getType() == staff) {
-                        weaponpoint = jointPos(abdomen) + (jointPos(lefthip) - jointPos(righthip)) * .09 + (jointPos(leftshoulder) - jointPos(rightshoulder)) * .33;
+                        weaponpoint = jointPos(abdomen) + (jointPos(lefthip) - jointPos(righthip)) * .09 +
+                                      (jointPos(leftshoulder) - jointPos(rightshoulder)) * .33;
                     }
                     for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                        if ((skeleton.muscles[j].parent1->label == abdomen || skeleton.muscles[j].parent2->label == abdomen) && (skeleton.muscles[j].parent1->label == neck || skeleton.muscles[j].parent2->label == neck) && skeleton.muscles[j].vertices.size() > 0) {
+                        if ((skeleton.muscles[j].parent1->label == abdomen ||
+                             skeleton.muscles[j].parent2->label == abdomen) &&
+                            (skeleton.muscles[j].parent1->label == neck ||
+                             skeleton.muscles[j].parent2->label == neck) &&
+                            skeleton.muscles[j].vertices.size() > 0) {
                             weaponrotatemuscle = j;
                         }
                     }
@@ -6851,7 +7445,11 @@ int Person::DrawSkeleton()
                         weaponpoint = jointPos(abdomen) * .5 + jointPos(neck) * .5 + skeleton.forward * .8;
                     }
                     for (unsigned j = 0; j < skeleton.muscles.size(); j++) {
-                        if ((skeleton.muscles[j].parent1->label == abdomen || skeleton.muscles[j].parent2->label == abdomen) && (skeleton.muscles[j].parent1->label == neck || skeleton.muscles[j].parent2->label == neck) && skeleton.muscles[j].vertices.size() > 0) {
+                        if ((skeleton.muscles[j].parent1->label == abdomen ||
+                             skeleton.muscles[j].parent2->label == abdomen) &&
+                            (skeleton.muscles[j].parent1->label == neck ||
+                             skeleton.muscles[j].parent2->label == neck) &&
+                            skeleton.muscles[j].vertices.size() > 0) {
                             weaponrotatemuscle = j;
                         }
                     }
@@ -6862,7 +7460,9 @@ int Person::DrawSkeleton()
                     weapons[i].bigtilt = 0;
                     weapons[i].bigtilt2 = 0;
                 } else {
-                    weapons[i].position = DoRotation(DoRotation(DoRotation(weaponpoint, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale + coords + currentoffset * (1 - target) * scale + targetoffset * target * scale;
+                    weapons[i].position =
+                        DoRotation(DoRotation(DoRotation(weaponpoint, 0, 0, tilt), tilt2, 0, 0), 0, yaw, 0) * scale +
+                        coords + currentoffset * (1 - target) * scale + targetoffset * target * scale;
                     weapons[i].bigrotation = yaw;
                     weapons[i].bigtilt = tilt;
                     weapons[i].bigtilt2 = tilt2;
@@ -6880,18 +7480,21 @@ int Person::DrawSkeleton()
                         if (animTarget == hurtidleanim) {
                             weapons[i].smallrotation2 = 50;
                         }
-                        if ((animCurrent == crouchstabanim && animTarget == crouchstabanim) || (animCurrent == backhandspringanim && animTarget == backhandspringanim)) {
+                        if ((animCurrent == crouchstabanim && animTarget == crouchstabanim) ||
+                            (animCurrent == backhandspringanim && animTarget == backhandspringanim)) {
                             XYZ temppoint1, temppoint2;
                             float distance;
 
                             temppoint1 = jointPos(righthand);
-                            temppoint2 = currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
+                            temppoint2 =
+                                currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
                             distance = findDistance(&temppoint1, &temppoint2);
                             weapons[i].rotation2 = asin((temppoint1.y - temppoint2.y) / distance);
                             weapons[i].rotation2 *= 360 / 6.28;
                             temppoint1.y = 0;
                             temppoint2.y = 0;
-                            weapons[i].rotation1 = acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
+                            weapons[i].rotation1 =
+                                acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
                             weapons[i].rotation1 *= 360 / 6.28;
                             weapons[i].rotation3 = 0;
                             weapons[i].smallrotation = -90;
@@ -6900,18 +7503,21 @@ int Person::DrawSkeleton()
                                 weapons[i].rotation1 = 360 - weapons[i].rotation1;
                             }
                         }
-                        if ((animCurrent == knifeslashreversalanim && animTarget == knifeslashreversalanim) || (animCurrent == knifeslashreversedanim && animTarget == knifeslashreversedanim)) {
+                        if ((animCurrent == knifeslashreversalanim && animTarget == knifeslashreversalanim) ||
+                            (animCurrent == knifeslashreversedanim && animTarget == knifeslashreversedanim)) {
                             XYZ temppoint1, temppoint2;
                             float distance;
 
                             temppoint1 = jointPos(righthand);
-                            temppoint2 = currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
+                            temppoint2 =
+                                currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
                             distance = findDistance(&temppoint1, &temppoint2);
                             weapons[i].rotation2 = asin((temppoint1.y - temppoint2.y) / distance);
                             weapons[i].rotation2 *= 360 / 6.28;
                             temppoint1.y = 0;
                             temppoint2.y = 0;
-                            weapons[i].rotation1 = acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
+                            weapons[i].rotation1 =
+                                acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
                             weapons[i].rotation1 *= 360 / 6.28;
                             weapons[i].rotation3 = 0;
                             weapons[i].smallrotation = 90;
@@ -6922,7 +7528,7 @@ int Person::DrawSkeleton()
                         }
                         if (animTarget == knifethrowanim) {
                             weapons[i].smallrotation = 90;
-                            //weapons[i].smallrotation2=-90;
+                            // weapons[i].smallrotation2=-90;
                             weapons[i].smallrotation2 = 0;
                             weapons[i].rotation1 = 0;
                             weapons[i].rotation2 = 0;
@@ -6945,18 +7551,33 @@ int Person::DrawSkeleton()
                             weapons[i].rotation2 = 0;
                             weapons[i].rotation3 = 0;
                         }
-                        if ((animTarget == swordgroundstabanim && animCurrent == swordgroundstabanim) || (animTarget == swordsneakattackanim && animCurrent == swordsneakattackanim) || (animTarget == swordslashparryanim && animCurrent == swordslashparryanim) || (animTarget == swordslashparriedanim && animCurrent == swordslashparriedanim) || (animTarget == swordslashreversalanim && animCurrent == swordslashreversalanim) || (animTarget == swordslashreversedanim && animCurrent == swordslashreversedanim) || (animTarget == knifeslashreversalanim && animCurrent == knifeslashreversalanim) || (animTarget == knifeslashreversedanim && animCurrent == knifeslashreversedanim) || (animTarget == swordslashanim && animCurrent == swordslashanim) || (animTarget == drawleftanim && animCurrent == drawleftanim) || (animCurrent == backhandspringanim && animTarget == backhandspringanim)) {
+                        if ((animTarget == swordgroundstabanim && animCurrent == swordgroundstabanim) ||
+                            (animTarget == swordsneakattackanim && animCurrent == swordsneakattackanim) ||
+                            (animTarget == swordslashparryanim && animCurrent == swordslashparryanim) ||
+                            (animTarget == swordslashparriedanim && animCurrent == swordslashparriedanim) ||
+                            (animTarget == swordslashreversalanim && animCurrent == swordslashreversalanim) ||
+                            (animTarget == swordslashreversedanim && animCurrent == swordslashreversedanim) ||
+                            (animTarget == knifeslashreversalanim && animCurrent == knifeslashreversalanim) ||
+                            (animTarget == knifeslashreversedanim && animCurrent == knifeslashreversedanim) ||
+                            (animTarget == swordslashanim && animCurrent == swordslashanim) ||
+                            (animTarget == drawleftanim && animCurrent == drawleftanim) ||
+                            (animCurrent == backhandspringanim && animTarget == backhandspringanim)) {
                             XYZ temppoint1, temppoint2;
                             float distance;
 
-                            temppoint1 = currentFrame().joints[skeleton.jointlabels[righthand]].position * (1 - target) + targetFrame().joints[skeleton.jointlabels[righthand]].position * (target); //jointPos(righthand);
-                            temppoint2 = currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
+                            temppoint1 =
+                                currentFrame().joints[skeleton.jointlabels[righthand]].position * (1 - target) +
+                                targetFrame().joints[skeleton.jointlabels[righthand]].position *
+                                    (target); // jointPos(righthand);
+                            temppoint2 =
+                                currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
                             distance = findDistance(&temppoint1, &temppoint2);
                             weapons[i].rotation2 = asin((temppoint1.y - temppoint2.y) / distance);
                             weapons[i].rotation2 *= 360 / 6.28;
                             temppoint1.y = 0;
                             temppoint2.y = 0;
-                            weapons[i].rotation1 = acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
+                            weapons[i].rotation1 =
+                                acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
                             weapons[i].rotation1 *= 360 / 6.28;
                             weapons[i].rotation3 = 0;
                             weapons[i].smallrotation = 90;
@@ -6969,18 +7590,27 @@ int Person::DrawSkeleton()
                     if (weapons[i].getType() == staff) {
                         weapons[i].smallrotation = 100;
                         weapons[i].smallrotation2 = 0;
-                        if ((animTarget == staffhitanim && animCurrent == staffhitanim) || (animTarget == staffhitreversedanim && animCurrent == staffhitreversedanim) || (animTarget == staffspinhitreversedanim && animCurrent == staffspinhitreversedanim) || (animTarget == staffgroundsmashanim && animCurrent == staffgroundsmashanim) || (animTarget == staffspinhitanim && animCurrent == staffspinhitanim)) {
+                        if ((animTarget == staffhitanim && animCurrent == staffhitanim) ||
+                            (animTarget == staffhitreversedanim && animCurrent == staffhitreversedanim) ||
+                            (animTarget == staffspinhitreversedanim && animCurrent == staffspinhitreversedanim) ||
+                            (animTarget == staffgroundsmashanim && animCurrent == staffgroundsmashanim) ||
+                            (animTarget == staffspinhitanim && animCurrent == staffspinhitanim)) {
                             XYZ temppoint1, temppoint2;
                             float distance;
 
-                            temppoint1 = currentFrame().joints[skeleton.jointlabels[righthand]].position * (1 - target) + targetFrame().joints[skeleton.jointlabels[righthand]].position * (target); //jointPos(righthand);
-                            temppoint2 = currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
+                            temppoint1 =
+                                currentFrame().joints[skeleton.jointlabels[righthand]].position * (1 - target) +
+                                targetFrame().joints[skeleton.jointlabels[righthand]].position *
+                                    (target); // jointPos(righthand);
+                            temppoint2 =
+                                currentFrame().weapontarget * (1 - target) + targetFrame().weapontarget * (target);
                             distance = findDistance(&temppoint1, &temppoint2);
                             weapons[i].rotation2 = asin((temppoint1.y - temppoint2.y) / distance);
                             weapons[i].rotation2 *= 360 / 6.28;
                             temppoint1.y = 0;
                             temppoint2.y = 0;
-                            weapons[i].rotation1 = acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
+                            weapons[i].rotation1 =
+                                acos((temppoint1.z - temppoint2.z) / findDistance(&temppoint1, &temppoint2));
                             weapons[i].rotation1 *= 360 / 6.28;
                             weapons[i].rotation3 = 0;
                             weapons[i].smallrotation = 90;
@@ -7021,7 +7651,9 @@ int Person::DrawSkeleton()
     if (skeleton.free) {
         calcrot = 1;
     }
-    if (Animation::animations[animTarget].attack || isRun() || animTarget == staggerbackhardanim || isFlip() || animTarget == climbanim || animTarget == sneakanim || animTarget == rollanim || animTarget == walkanim || animTarget == backhandspringanim || isWallJump()) {
+    if (Animation::animations[animTarget].attack || isRun() || animTarget == staggerbackhardanim || isFlip() ||
+        animTarget == climbanim || animTarget == sneakanim || animTarget == rollanim || animTarget == walkanim ||
+        animTarget == backhandspringanim || isWallJump()) {
         calcrot = 1;
     }
     if (animCurrent != animTarget) {
@@ -7051,7 +7683,8 @@ int Person::SphereCheck(XYZ* p1, float radius, XYZ* p, XYZ* move, float* rotate,
 
     oldp1 = *p1;
     *p1 = *p1 - *move;
-    if (distsq(p1, &model->boundingspherecenter) > radius * radius + model->boundingsphereradius * model->boundingsphereradius) {
+    if (distsq(p1, &model->boundingspherecenter) >
+        radius * radius + model->boundingsphereradius * model->boundingsphereradius) {
         return -1;
     }
     if (*rotate) {
@@ -7061,36 +7694,54 @@ int Person::SphereCheck(XYZ* p1, float radius, XYZ* p, XYZ* move, float* rotate,
         for (unsigned int j = 0; j < model->Triangles.size(); j++) {
             if (model->Triangles[j].facenormal.y <= slopethreshold) {
                 intersecting = 0;
-                distance = abs((model->Triangles[j].facenormal.x * p1->x) + (model->Triangles[j].facenormal.y * p1->y) + (model->Triangles[j].facenormal.z * p1->z) - ((model->Triangles[j].facenormal.x * model->vertex[model->Triangles[j].vertex[0]].x) + (model->Triangles[j].facenormal.y * model->vertex[model->Triangles[j].vertex[0]].y) + (model->Triangles[j].facenormal.z * model->vertex[model->Triangles[j].vertex[0]].z)));
+                distance = abs((model->Triangles[j].facenormal.x * p1->x) + (model->Triangles[j].facenormal.y * p1->y) +
+                               (model->Triangles[j].facenormal.z * p1->z) -
+                               ((model->Triangles[j].facenormal.x * model->vertex[model->Triangles[j].vertex[0]].x) +
+                                (model->Triangles[j].facenormal.y * model->vertex[model->Triangles[j].vertex[0]].y) +
+                                (model->Triangles[j].facenormal.z * model->vertex[model->Triangles[j].vertex[0]].z)));
                 if (distance < radius) {
                     point = *p1 - model->Triangles[j].facenormal * distance;
-                    if (PointInTriangle(&point, model->Triangles[j].facenormal, &model->vertex[model->Triangles[j].vertex[0]], &model->vertex[model->Triangles[j].vertex[1]], &model->vertex[model->Triangles[j].vertex[2]])) {
+                    if (PointInTriangle(&point,
+                                        model->Triangles[j].facenormal,
+                                        &model->vertex[model->Triangles[j].vertex[0]],
+                                        &model->vertex[model->Triangles[j].vertex[1]],
+                                        &model->vertex[model->Triangles[j].vertex[2]])) {
                         intersecting = 1;
                     }
                     if (!intersecting) {
                         intersecting = sphere_line_intersection(&model->vertex[model->Triangles[j].vertex[0]],
                                                                 &model->vertex[model->Triangles[j].vertex[1]],
-                                                                p1, &radius);
+                                                                p1,
+                                                                &radius);
                     }
                     if (!intersecting) {
                         intersecting = sphere_line_intersection(&model->vertex[model->Triangles[j].vertex[1]],
                                                                 &model->vertex[model->Triangles[j].vertex[2]],
-                                                                p1, &radius);
+                                                                p1,
+                                                                &radius);
                     }
                     if (!intersecting) {
                         intersecting = sphere_line_intersection(&model->vertex[model->Triangles[j].vertex[0]],
                                                                 &model->vertex[model->Triangles[j].vertex[2]],
-                                                                p1, &radius);
+                                                                p1,
+                                                                &radius);
                     }
                     end = *p1 - point;
                     if (dotproduct(&model->Triangles[j].facenormal, &end) > 0 && intersecting) {
                         start = *p1;
                         end = *p1;
                         end.y -= radius;
-                        if (LineFacetd(&start, &end, &model->vertex[model->Triangles[j].vertex[0]], &model->vertex[model->Triangles[j].vertex[1]], &model->vertex[model->Triangles[j].vertex[2]], &model->Triangles[j].facenormal, &point)) {
+                        if (LineFacetd(&start,
+                                       &end,
+                                       &model->vertex[model->Triangles[j].vertex[0]],
+                                       &model->vertex[model->Triangles[j].vertex[1]],
+                                       &model->vertex[model->Triangles[j].vertex[2]],
+                                       &model->Triangles[j].facenormal,
+                                       &point)) {
                             p1->y = point.y + radius;
                             if ((animTarget == jumpdownanim || isFlip())) {
-                                if (isFlip() && (frameTarget < 5 || targetFrame().label == 7 || targetFrame().label == 4)) {
+                                if (isFlip() &&
+                                    (frameTarget < 5 || targetFrame().label == 7 || targetFrame().label == 4)) {
                                     RagDoll(0);
                                 }
 
@@ -7137,26 +7788,39 @@ int Person::SphereCheck(XYZ* p1, float radius, XYZ* p, XYZ* move, float* rotate,
                 XYZ& v0 = model->vertex[model->Triangles[j].vertex[0]];
                 XYZ& v1 = model->vertex[model->Triangles[j].vertex[1]];
                 XYZ& v2 = model->vertex[model->Triangles[j].vertex[2]];
-                distance = abs((model->Triangles[j].facenormal.x * start.x) + (model->Triangles[j].facenormal.y * start.y) + (model->Triangles[j].facenormal.z * start.z) - ((model->Triangles[j].facenormal.x * v0.x) + (model->Triangles[j].facenormal.y * v0.y) + (model->Triangles[j].facenormal.z * v0.z)));
+                distance =
+                    abs((model->Triangles[j].facenormal.x * start.x) + (model->Triangles[j].facenormal.y * start.y) +
+                        (model->Triangles[j].facenormal.z * start.z) -
+                        ((model->Triangles[j].facenormal.x * v0.x) + (model->Triangles[j].facenormal.y * v0.y) +
+                         (model->Triangles[j].facenormal.z * v0.z)));
                 if (distance < radius * .5) {
                     point = start - model->Triangles[j].facenormal * distance;
                     if (PointInTriangle(&point, model->Triangles[j].facenormal, &v0, &v1, &v2)) {
                         intersecting = 1;
                     }
                     if (!intersecting) {
-                        intersecting = sphere_line_intersection(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, p1->x, p1->y, p1->z, radius / 2);
+                        intersecting = sphere_line_intersection(
+                            v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, p1->x, p1->y, p1->z, radius / 2);
                     }
                     if (!intersecting) {
-                        intersecting = sphere_line_intersection(v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, p1->x, p1->y, p1->z, radius / 2);
+                        intersecting = sphere_line_intersection(
+                            v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, p1->x, p1->y, p1->z, radius / 2);
                     }
                     if (!intersecting) {
-                        intersecting = sphere_line_intersection(v0.x, v0.y, v0.z, v2.x, v2.y, v2.z, p1->x, p1->y, p1->z, radius / 2);
+                        intersecting = sphere_line_intersection(
+                            v0.x, v0.y, v0.z, v2.x, v2.y, v2.z, p1->x, p1->y, p1->z, radius / 2);
                     }
                     end = *p1 - point;
                     if (dotproduct(&model->Triangles[j].facenormal, &end) > 0 && intersecting) {
                         if ((animTarget == jumpdownanim || animTarget == jumpupanim || isFlip())) {
                             start = velocity;
-                            velocity -= DoRotation(model->Triangles[j].facenormal, 0, *rotate, 0) * findLength(&velocity) * abs(normaldotproduct(velocity, DoRotation(model->Triangles[j].facenormal, 0, *rotate, 0))); //(distance-radius*.5)/multiplier;
+                            velocity -= DoRotation(model->Triangles[j].facenormal, 0, *rotate, 0) *
+                                        findLength(&velocity) *
+                                        abs(normaldotproduct(velocity,
+                                                             DoRotation(model->Triangles[j].facenormal,
+                                                                        0,
+                                                                        *rotate,
+                                                                        0))); //(distance-radius*.5)/multiplier;
                             if (findLengthfast(&start) < findLengthfast(&velocity)) {
                                 velocity = start;
                             }
@@ -7264,12 +7928,12 @@ bool Person::addClothes(const int& clothesId)
 
     GLubyte* array = &skeleton.skinText[0];
 
-    //Load Image
+    // Load Image
     ImageRec texture;
     bool opened = load_image(Folders::getResourcePath(fileName).c_str(), texture);
 
     float alphanum;
-    //Is it valid?
+    // Is it valid?
     if (opened) {
         float tintr = clothestintr[clothesId];
         float tintg = clothestintg[clothesId];
@@ -7315,7 +7979,8 @@ bool Person::addClothes(const int& clothesId)
                 if ((i % 4) == 2) {
                     texture.data[i] *= tintb;
                 }
-                array[tempnum] = (float)array[tempnum] * (1 - alphanum / 255) + (float)texture.data[i] * (alphanum / 255);
+                array[tempnum] =
+                    (float)array[tempnum] * (1 - alphanum / 255) + (float)texture.data[i] * (alphanum / 255);
                 tempnum++;
             }
         }
@@ -7329,19 +7994,18 @@ void Person::doAI()
 {
     if (!isPlayerControlled() && !Dialog::inDialog()) {
         jumpclimb = 0;
-        //disable movement in editor
+        // disable movement in editor
         if (Game::editorenabled) {
             stunned = 1;
         }
 
         pause = 0;
-        if (distsqflat(&Person::players[0]->coords, &coords) < 30 &&
-            Person::players[0]->coords.y > coords.y + 2 &&
+        if (distsqflat(&Person::players[0]->coords, &coords) < 30 && Person::players[0]->coords.y > coords.y + 2 &&
             !Person::players[0]->onterrain) {
             pause = 1;
         }
 
-        //pathfinding
+        // pathfinding
         if (aitype == pathfindtype) {
             if (finalpathfindpoint == -1) {
                 float closestdistance;
@@ -7360,10 +8024,16 @@ void Person::doAI()
                 finalpathfindpoint = closest;
                 for (int j = 0; j < Game::numpathpoints; j++) {
                     for (int k = 0; k < Game::numpathpointconnect[j]; k++) {
-                        DistancePointLine(&finalfinaltarget, &Game::pathpoint[j], &Game::pathpoint[Game::pathpointconnect[j][k]], &tempdist, &colpoint);
+                        DistancePointLine(&finalfinaltarget,
+                                          &Game::pathpoint[j],
+                                          &Game::pathpoint[Game::pathpointconnect[j][k]],
+                                          &tempdist,
+                                          &colpoint);
                         if (sq(tempdist) < closestdistance) {
-                            if (findDistance(&colpoint, &Game::pathpoint[j]) + findDistance(&colpoint, &Game::pathpoint[Game::pathpointconnect[j][k]]) <
-                                findDistance(&Game::pathpoint[j], &Game::pathpoint[Game::pathpointconnect[j][k]]) + .1) {
+                            if (findDistance(&colpoint, &Game::pathpoint[j]) +
+                                    findDistance(&colpoint, &Game::pathpoint[Game::pathpointconnect[j][k]]) <
+                                findDistance(&Game::pathpoint[j], &Game::pathpoint[Game::pathpointconnect[j][k]]) +
+                                    .1) {
                                 closestdistance = sq(tempdist);
                                 closest = j;
                                 finaltarget = colpoint;
@@ -7393,10 +8063,17 @@ void Person::doAI()
                     for (int j = 0; j < Game::numpathpoints; j++) {
                         if (j != lastpathfindpoint) {
                             for (int k = 0; k < Game::numpathpointconnect[j]; k++) {
-                                DistancePointLine(&coords, &Game::pathpoint[j], &Game::pathpoint[Game::pathpointconnect[j][k]], &tempdist, &colpoint);
+                                DistancePointLine(&coords,
+                                                  &Game::pathpoint[j],
+                                                  &Game::pathpoint[Game::pathpointconnect[j][k]],
+                                                  &tempdist,
+                                                  &colpoint);
                                 if (sq(tempdist) < closestdistance) {
-                                    if (findDistance(&colpoint, &Game::pathpoint[j]) + findDistance(&colpoint, &Game::pathpoint[Game::pathpointconnect[j][k]]) <
-                                        findDistance(&Game::pathpoint[j], &Game::pathpoint[Game::pathpointconnect[j][k]]) + .1) {
+                                    if (findDistance(&colpoint, &Game::pathpoint[j]) +
+                                            findDistance(&colpoint, &Game::pathpoint[Game::pathpointconnect[j][k]]) <
+                                        findDistance(&Game::pathpoint[j],
+                                                     &Game::pathpoint[Game::pathpointconnect[j][k]]) +
+                                            .1) {
                                         closestdistance = sq(tempdist);
                                         closest = j;
                                     }
@@ -7407,9 +8084,7 @@ void Person::doAI()
                     targetpathfindpoint = closest;
                 } else {
                     for (int j = 0; j < Game::numpathpoints; j++) {
-                        if (j != lastpathfindpoint &&
-                            j != lastpathfindpoint2 &&
-                            j != lastpathfindpoint3 &&
+                        if (j != lastpathfindpoint && j != lastpathfindpoint2 && j != lastpathfindpoint3 &&
                             j != lastpathfindpoint4) {
                             bool connected = 0;
                             if (Game::numpathpointconnect[j]) {
@@ -7445,7 +8120,7 @@ void Person::doAI()
             targetyaw = roughDirectionTo(coords, Game::pathpoint[targetpathfindpoint]);
             lookyaw = targetyaw;
 
-            //reached target point
+            // reached target point
             if (distsqflat(&coords, &Game::pathpoint[targetpathfindpoint]) < .6) {
                 lastpathfindpoint4 = lastpathfindpoint3;
                 lastpathfindpoint3 = lastpathfindpoint2;
@@ -7462,10 +8137,8 @@ void Person::doAI()
                 }
                 targetpathfindpoint = -1;
             }
-            if (distsqflat(&coords, &finalfinaltarget) <
-                    distsqflat(&coords, &finaltarget) ||
-                distsqflat(&coords, &finaltarget) < .6 * sq(scale * 5) ||
-                lastpathfindpoint == finalpathfindpoint) {
+            if (distsqflat(&coords, &finalfinaltarget) < distsqflat(&coords, &finaltarget) ||
+                distsqflat(&coords, &finaltarget) < .6 * sq(scale * 5) || lastpathfindpoint == finalpathfindpoint) {
                 aitype = passivetype;
             }
 
@@ -7488,14 +8161,10 @@ void Person::doAI()
                 jumpkeydown = 1;
             }
 
-            if ((!Tutorial::active || cananger) &&
-                hostile &&
-                !Person::players[0]->dead &&
-                distsq(&coords, &Person::players[0]->coords) < 400 &&
-                occluded < 25) {
+            if ((!Tutorial::active || cananger) && hostile && !Person::players[0]->dead &&
+                distsq(&coords, &Person::players[0]->coords) < 400 && occluded < 25) {
                 if (distsq(&coords, &Person::players[0]->coords) < 12 &&
-                    Animation::animations[Person::players[0]->animTarget].height != lowheight &&
-                    !Game::editorenabled &&
+                    Animation::animations[Person::players[0]->animTarget].height != lowheight && !Game::editorenabled &&
                     (Person::players[0]->coords.y < coords.y + 5 || Person::players[0]->onterrain)) {
                     aitype = attacktypecutoff;
                 }
@@ -7509,13 +8178,24 @@ void Person::doAI()
                     losupdatedelay = .2;
                     for (unsigned j = 0; j < Person::players.size(); j++) {
                         if (j == 0 || Person::players[j]->skeleton.free || Person::players[j]->aitype != passivetype) {
-                            if (abs(Random() % 2) || Animation::animations[Person::players[j]->animTarget].height != lowheight || j != 0) {
+                            if (abs(Random() % 2) ||
+                                Animation::animations[Person::players[j]->animTarget].height != lowheight || j != 0) {
                                 if (distsq(&coords, &Person::players[j]->coords) < 400) {
                                     if (normaldotproduct(facing, Person::players[j]->coords - coords) > 0) {
-                                        if (Person::players[j]->coords.y < coords.y + 5 || Person::players[j]->onterrain) {
-                                            if ((!Person::players[j]->isWallJump() && -1 == Object::checkcollide(DoRotation(jointPos(head), 0, yaw, 0) * scale + coords, DoRotation(Person::players[j]->jointPos(head), 0, Person::players[j]->yaw, 0) * Person::players[j]->scale + Person::players[j]->coords)) ||
+                                        if (Person::players[j]->coords.y < coords.y + 5 ||
+                                            Person::players[j]->onterrain) {
+                                            if ((!Person::players[j]->isWallJump() &&
+                                                 -1 == Object::checkcollide(
+                                                           DoRotation(jointPos(head), 0, yaw, 0) * scale + coords,
+                                                           DoRotation(Person::players[j]->jointPos(head),
+                                                                      0,
+                                                                      Person::players[j]->yaw,
+                                                                      0) *
+                                                                   Person::players[j]->scale +
+                                                               Person::players[j]->coords)) ||
                                                 (Person::players[j]->animTarget == hanganim &&
-                                                 normaldotproduct(Person::players[j]->facing, coords - Person::players[j]->coords) < 0)) {
+                                                 normaldotproduct(Person::players[j]->facing,
+                                                                  coords - Person::players[j]->coords) < 0)) {
                                                 aitype = searchtype;
                                                 lastchecktime = 12;
                                                 lastseen = Person::players[j]->coords;
@@ -7604,13 +8284,14 @@ void Person::doAI()
                 jumpkeydown = 1;
             }
 
-            //hearing sounds
+            // hearing sounds
             if (!Game::editorenabled) {
                 if (howactive <= typesleeping) {
                     if (numenvsounds > 0 && (!Tutorial::active || cananger) && hostile) {
                         for (int j = 0; j < numenvsounds; j++) {
                             float vol = howactive == typesleeping ? envsoundvol[j] - 14 : envsoundvol[j];
-                            if (vol > 0 && distsq(&coords, &envsound[j]) < 2 * (vol + vol * (creature == rabbittype) * 3)) {
+                            if (vol > 0 &&
+                                distsq(&coords, &envsound[j]) < 2 * (vol + vol * (creature == rabbittype) * 3)) {
                                 aitype = attacktypecutoff;
                             }
                         }
@@ -7625,21 +8306,19 @@ void Person::doAI()
                 }
             }
 
-            if (howactive < typesleeping &&
-                ((!Tutorial::active || cananger) && hostile) &&
-                !Person::players[0]->dead &&
-                distsq(&coords, &Person::players[0]->coords) < 400 &&
-                occluded < 25) {
+            if (howactive < typesleeping && ((!Tutorial::active || cananger) && hostile) && !Person::players[0]->dead &&
+                distsq(&coords, &Person::players[0]->coords) < 400 && occluded < 25) {
                 if (distsq(&coords, &Person::players[0]->coords) < 12 &&
                     Animation::animations[Person::players[0]->animTarget].height != lowheight && !Game::editorenabled) {
                     aitype = attacktypecutoff;
                 }
                 if (distsq(&coords, &Person::players[0]->coords) < 30 &&
-                    Animation::animations[Person::players[0]->animTarget].height == highheight && !Game::editorenabled) {
+                    Animation::animations[Person::players[0]->animTarget].height == highheight &&
+                    !Game::editorenabled) {
                     aitype = attacktypecutoff;
                 }
 
-                //wolf smell
+                // wolf smell
                 if (creature == wolftype) {
                     XYZ windsmell;
                     for (unsigned j = 0; j < Person::players.size(); j++) {
@@ -7672,21 +8351,26 @@ void Person::doAI()
                     losupdatedelay = .2;
                     for (unsigned j = 0; j < Person::players.size(); j++) {
                         if (j == 0 || Person::players[j]->skeleton.free || Person::players[j]->aitype != passivetype) {
-                            if (abs(Random() % 2) || Animation::animations[Person::players[j]->animTarget].height != lowheight || j != 0) {
+                            if (abs(Random() % 2) ||
+                                Animation::animations[Person::players[j]->animTarget].height != lowheight || j != 0) {
                                 if (distsq(&coords, &Person::players[j]->coords) < 400) {
                                     if (normaldotproduct(facing, Person::players[j]->coords - coords) > 0) {
-                                        if ((-1 == Object::checkcollide(
-                                                       DoRotation(jointPos(head), 0, yaw, 0) *
-                                                               scale +
-                                                           coords,
-                                                       DoRotation(Person::players[j]->jointPos(head), 0, Person::players[j]->yaw, 0) *
-                                                               Person::players[j]->scale +
-                                                           Person::players[j]->coords) &&
+                                        if ((-1 == Object::checkcollide(DoRotation(jointPos(head), 0, yaw, 0) * scale +
+                                                                            coords,
+                                                                        DoRotation(Person::players[j]->jointPos(head),
+                                                                                   0,
+                                                                                   Person::players[j]->yaw,
+                                                                                   0) *
+                                                                                Person::players[j]->scale +
+                                                                            Person::players[j]->coords) &&
                                              !Person::players[j]->isWallJump()) ||
                                             (Person::players[j]->animTarget == hanganim &&
-                                             normaldotproduct(Person::players[j]->facing, coords - Person::players[j]->coords) < 0)) {
+                                             normaldotproduct(Person::players[j]->facing,
+                                                              coords - Person::players[j]->coords) < 0)) {
                                             lastseentime -= .2;
-                                            if (j == 0 && Animation::animations[Person::players[j]->animTarget].height == lowheight) {
+                                            if (j == 0 &&
+                                                Animation::animations[Person::players[j]->animTarget].height ==
+                                                    lowheight) {
                                                 lastseentime -= .4;
                                             } else {
                                                 lastseentime -= .6;
@@ -7705,7 +8389,7 @@ void Person::doAI()
                     }
                 }
             }
-            //alerted surprise
+            // alerted surprise
             if (aitype == attacktypecutoff && Game::musictype != 2) {
                 if (creature != wolftype) {
                     stunned = .6;
@@ -7719,7 +8403,7 @@ void Person::doAI()
             }
         }
 
-        //search for player
+        // search for player
         int j;
         if (aitype == searchtype) {
             aiupdatedelay -= multiplier;
@@ -7744,7 +8428,7 @@ void Person::doAI()
                         setTargetAnimation(getStop());
                         targetyaw += 180;
                         stunned = .5;
-                        //aitype=passivetype;
+                        // aitype=passivetype;
                         aitype = pathfindtype;
                         finalfinaltarget = waypoints[waypoint];
                         finalpathfindpoint = -1;
@@ -7758,7 +8442,7 @@ void Person::doAI()
                     }
                 }
             }
-            //check out last seen location
+            // check out last seen location
             if (aiupdatedelay < 0) {
                 targetyaw = roughDirectionTo(coords, lastseen);
                 lookyaw = targetyaw;
@@ -7807,34 +8491,33 @@ void Person::doAI()
 
             if (numenvsounds > 0 && ((!Tutorial::active || cananger) && hostile)) {
                 for (int k = 0; k < numenvsounds; k++) {
-                    if (distsq(&coords, &envsound[k]) < 2 * (envsoundvol[k] + envsoundvol[k] * (creature == rabbittype) * 3)) {
+                    if (distsq(&coords, &envsound[k]) <
+                        2 * (envsoundvol[k] + envsoundvol[k] * (creature == rabbittype) * 3)) {
                         aitype = attacktypecutoff;
                     }
                 }
             }
 
-            if (!Person::players[0]->dead &&
-                losupdatedelay < 0 &&
-                !Game::editorenabled &&
-                occluded < 2 &&
+            if (!Person::players[0]->dead && losupdatedelay < 0 && !Game::editorenabled && occluded < 2 &&
                 ((!Tutorial::active || cananger) && hostile)) {
                 losupdatedelay = .2;
-                if (distsq(&coords, &Person::players[0]->coords) < 4 && Animation::animations[animTarget].height != lowheight) {
+                if (distsq(&coords, &Person::players[0]->coords) < 4 &&
+                    Animation::animations[animTarget].height != lowheight) {
                     aitype = attacktypecutoff;
                     lastseentime = 1;
                 }
                 if (abs(Random() % 2) || Animation::animations[animTarget].height != lowheight) {
-                    //TODO: factor out canSeePlayer()
+                    // TODO: factor out canSeePlayer()
                     if (distsq(&coords, &Person::players[0]->coords) < 400) {
                         if (normaldotproduct(facing, Person::players[0]->coords - coords) > 0) {
                             if ((Object::checkcollide(
-                                     DoRotation(jointPos(head), 0, yaw, 0) *
-                                             scale +
-                                         coords,
+                                     DoRotation(jointPos(head), 0, yaw, 0) * scale + coords,
                                      DoRotation(Person::players[0]->jointPos(head), 0, Person::players[0]->yaw, 0) *
                                              Person::players[0]->scale +
                                          Person::players[0]->coords) == -1) ||
-                                (Person::players[0]->animTarget == hanganim && normaldotproduct(Person::players[0]->facing, coords - Person::players[0]->coords) < 0)) {
+                                (Person::players[0]->animTarget == hanganim &&
+                                 normaldotproduct(Person::players[0]->facing, coords - Person::players[0]->coords) <
+                                     0)) {
                                 /* //TODO: changed j to 0 on a whim, make sure this is correct
                                 (Person::players[j]->animTarget==hanganim&&normaldotproduct(
                                     Person::players[j]->facing,coords-Person::players[j]->coords)<0)
@@ -7846,9 +8529,9 @@ void Person::doAI()
                     }
                 }
             }
-            //player escaped
+            // player escaped
             if (lastseentime < 0) {
-                //aitype=passivetype;
+                // aitype=passivetype;
                 numescaped++;
                 aitype = pathfindtype;
                 finalfinaltarget = waypoints[waypoint];
@@ -7865,7 +8548,7 @@ void Person::doAI()
             runninghowlong = 0;
         }
 
-        //get help from buddies
+        // get help from buddies
         if (aitype == gethelptype) {
             runninghowlong += multiplier;
             aiupdatedelay -= multiplier;
@@ -7873,15 +8556,14 @@ void Person::doAI()
             if (aiupdatedelay < 0 || ally == 0) {
                 aiupdatedelay = .2;
 
-                //find closest ally
-                //TODO: factor out closest search somehow
+                // find closest ally
+                // TODO: factor out closest search somehow
                 if (!ally) {
                     int closest = -1;
                     float closestdist = -1;
                     for (unsigned k = 0; k < Person::players.size(); k++) {
                         if ((k != id) && (k != 0) && !Person::players[k]->dead &&
-                            (Person::players[k]->howactive < typedead1) &&
-                            !Person::players[k]->skeleton.free &&
+                            (Person::players[k]->howactive < typedead1) && !Person::players[k]->skeleton.free &&
                             (Person::players[k]->aitype == passivetype)) {
                             float distance = distsq(&coords, &Person::players[k]->coords);
                             if (closestdist == -1 || distance < closestdist) {
@@ -7909,16 +8591,14 @@ void Person::doAI()
                     lastseentime -= .1;
                 }
 
-                //no available ally, run back to player
-                if (ally <= 0 ||
-                    Person::players[ally]->skeleton.free ||
-                    Person::players[ally]->aitype != passivetype ||
+                // no available ally, run back to player
+                if (ally <= 0 || Person::players[ally]->skeleton.free || Person::players[ally]->aitype != passivetype ||
                     lastseentime <= 0) {
                     aitype = searchtype;
                     lastseentime = 12;
                 }
 
-                //seek out ally
+                // seek out ally
                 if (ally > 0) {
                     targetyaw = roughDirectionTo(coords, Person::players[ally]->coords);
                     lookyaw = targetyaw;
@@ -7969,7 +8649,7 @@ void Person::doAI()
             }
         }
 
-        //retreiving a weapon on the ground
+        // retreiving a weapon on the ground
         if (aitype == getweapontype) {
             aiupdatedelay -= multiplier;
             lastchecktime -= multiplier;
@@ -7977,7 +8657,7 @@ void Person::doAI()
             if (aiupdatedelay < 0) {
                 aiupdatedelay = .2;
 
-                //ALLY IS WEPON
+                // ALLY IS WEPON
                 if (ally < 0) {
                     int closest = -1;
                     float closestdist = -1;
@@ -8007,12 +8687,11 @@ void Person::doAI()
                 }
                 if (!Person::players[0]->dead) {
                     if (ally >= 0) {
-                        if (weapons[ally].owner != -1 ||
-                            distsq(&coords, &weapons[ally].position) > 16) {
+                        if (weapons[ally].owner != -1 || distsq(&coords, &weapons[ally].position) > 16) {
                             aitype = attacktypecutoff;
                             lastseentime = 1;
                         }
-                        //TODO: factor these out as moveToward()
+                        // TODO: factor these out as moveToward()
                         targetyaw = roughDirectionTo(coords, weapons[ally].position);
                         lookyaw = targetyaw;
                         aiupdatedelay = .05;
@@ -8044,8 +8723,7 @@ void Person::doAI()
                 attackkeydown = 0;
                 throwkeydown = 1;
                 crouchkeydown = 0;
-                if (animTarget != crouchremoveknifeanim &&
-                    animTarget != removeknifeanim) {
+                if (animTarget != crouchremoveknifeanim && animTarget != removeknifeanim) {
                     throwtogglekeydown = 0;
                 }
                 drawkeydown = 0;
@@ -8060,14 +8738,13 @@ void Person::doAI()
 
         if (aitype == attacktypecutoff) {
             aiupdatedelay -= multiplier;
-            //dodge or reverse rabbit kicks, knife throws, flips
+            // dodge or reverse rabbit kicks, knife throws, flips
             if (damage < damagetolerance * 2 / 3) {
                 if ((Person::players[0]->animTarget == rabbitkickanim ||
                      Person::players[0]->animTarget == knifethrowanim ||
                      (Person::players[0]->isFlip() &&
                       normaldotproduct(Person::players[0]->facing, Person::players[0]->coords - coords) < 0)) &&
-                    !Person::players[0]->skeleton.free &&
-                    (aiupdatedelay < .1)) {
+                    !Person::players[0]->skeleton.free && (aiupdatedelay < .1)) {
                     attackkeydown = 0;
                     if (isIdle()) {
                         crouchkeydown = 1;
@@ -8092,9 +8769,8 @@ void Person::doAI()
                     aiupdatedelay = .02;
                 }
             }
-            //get confused by flips
-            if (Person::players[0]->isFlip() &&
-                !Person::players[0]->skeleton.free &&
+            // get confused by flips
+            if (Person::players[0]->isFlip() && !Person::players[0]->skeleton.free &&
                 Person::players[0]->animTarget != walljumprightkickanim &&
                 Person::players[0]->animTarget != walljumpleftkickanim) {
                 if (distsq(&Person::players[0]->coords, &coords) < 25) {
@@ -8103,15 +8779,12 @@ void Person::doAI()
                     }
                 }
             }
-            //go for weapon on the ground
+            // go for weapon on the ground
             if (wentforweapon < 3) {
                 for (unsigned k = 0; k < weapons.size(); k++) {
                     if (creature != wolftype) {
-                        if (num_weapons == 0 &&
-                            weapons[k].owner == -1 &&
-                            weapons[k].velocity.x == 0 &&
-                            weapons[k].velocity.z == 0 &&
-                            weapons[k].velocity.y == 0) {
+                        if (num_weapons == 0 && weapons[k].owner == -1 && weapons[k].velocity.x == 0 &&
+                            weapons[k].velocity.z == 0 && weapons[k].velocity.y == 0) {
                             if (distsq(&coords, &weapons[k].position) < 16) {
                                 wentforweapon++;
                                 lastchecktime = 6;
@@ -8122,21 +8795,18 @@ void Person::doAI()
                     }
                 }
             }
-            //dodge/reverse walljump kicks
+            // dodge/reverse walljump kicks
             if (damage < damagetolerance / 2) {
                 if (Animation::animations[animTarget].height != highheight) {
                     if (damage < damagetolerance * .5 &&
                         ((Person::players[0]->animTarget == walljumprightkickanim ||
                           Person::players[0]->animTarget == walljumpleftkickanim) &&
-                         ((aiupdatedelay < .15 &&
-                           difficulty == 2) ||
-                          (aiupdatedelay < .08 &&
-                           difficulty != 2)))) {
+                         ((aiupdatedelay < .15 && difficulty == 2) || (aiupdatedelay < .08 && difficulty != 2)))) {
                         crouchkeydown = 1;
                     }
                 }
             }
-            //walked off a ledge (?)
+            // walked off a ledge (?)
             if (isRun() && !onground) {
                 if (coords.y > terrain.getHeight(coords.x, coords.z) + 10) {
                     XYZ test2 = coords + facing;
@@ -8165,7 +8835,7 @@ void Person::doAI()
                     }
                 }
             }
-            //lose sight of player in the air (?)
+            // lose sight of player in the air (?)
             if (Person::players[0]->coords.y > coords.y + 5 &&
                 Animation::animations[Person::players[0]->animTarget].height != highheight &&
                 !Person::players[0]->onterrain) {
@@ -8178,34 +8848,30 @@ void Person::doAI()
                 lastpathfindpoint3 = -1;
                 lastpathfindpoint4 = -1;
             }
-            //it's time to think (?)
-            if (aiupdatedelay < 0 &&
-                !Animation::animations[animTarget].attack &&
-                animTarget != staggerbackhighanim &&
-                animTarget != staggerbackhardanim &&
-                animTarget != backhandspringanim &&
-                animTarget != dodgebackanim) {
-                //draw weapon
+            // it's time to think (?)
+            if (aiupdatedelay < 0 && !Animation::animations[animTarget].attack && animTarget != staggerbackhighanim &&
+                animTarget != staggerbackhardanim && animTarget != backhandspringanim && animTarget != dodgebackanim) {
+                // draw weapon
                 if (!hasWeapon() && num_weapons > 0) {
                     drawkeydown = Random() % 2;
                 } else {
                     drawkeydown = 0;
                 }
                 rabbitkickenabled = Random() % 2;
-                //chase player
+                // chase player
                 XYZ rotatetarget = Person::players[0]->coords + Person::players[0]->velocity;
                 XYZ targetpoint = Person::players[0]->coords;
                 float vellength = findLength(&velocity);
-                if (vellength != 0 &&
-                    distsq(&Person::players[0]->coords, &coords) < distsq(&rotatetarget, &coords)) {
-                    targetpoint += Person::players[0]->velocity *
-                                   findDistance(&Person::players[0]->coords, &coords) / vellength;
+                if (vellength != 0 && distsq(&Person::players[0]->coords, &coords) < distsq(&rotatetarget, &coords)) {
+                    targetpoint +=
+                        Person::players[0]->velocity * findDistance(&Person::players[0]->coords, &coords) / vellength;
                 }
                 targetyaw = roughDirectionTo(coords, targetpoint);
                 lookyaw = targetyaw;
                 aiupdatedelay = .2 + fabs((float)(Random() % 100) / 1000);
 
-                if (distsq(&coords, &Person::players[0]->coords) > 5 && (!Person::players[0]->hasWeapon() || hasWeapon())) {
+                if (distsq(&coords, &Person::players[0]->coords) > 5 &&
+                    (!Person::players[0]->hasWeapon() || hasWeapon())) {
                     forwardkeydown = 1;
                 } else if ((distsq(&coords, &Person::players[0]->coords) > 16 ||
                             distsq(&coords, &Person::players[0]->coords) < 9) &&
@@ -8216,7 +8882,7 @@ void Person::doAI()
                 } else {
                     forwardkeydown = 0;
                 }
-                //chill out around the corpse
+                // chill out around the corpse
                 if (Person::players[0]->dead) {
                     forwardkeydown = 0;
                     if (Random() % 10 == 0) {
@@ -8242,7 +8908,7 @@ void Person::doAI()
                 if (avoidcollided > .8 && !jumpkeydown && collided < .8) {
                     targetyaw += 90 * (whichdirection * 2 - 1);
                 }
-                //attack!!!
+                // attack!!!
                 if (Random() % 2 == 0 || hasWeapon() || creature == wolftype) {
                     attackkeydown = 1;
                 } else {
@@ -8252,26 +8918,18 @@ void Person::doAI()
                     attackkeydown = 0;
                 }
 
-                //TODO: wat
-                if (!isPlayerControlled() &&
-                    (isIdle() ||
-                     isCrouch() ||
-                     isRun())) {
+                // TODO: wat
+                if (!isPlayerControlled() && (isIdle() || isCrouch() || isRun())) {
                     int target = -2;
                     for (unsigned j = 0; j < Person::players.size(); j++) {
-                        if (j != id && !Person::players[j]->skeleton.free &&
-                            Person::players[j]->hasvictim &&
-                            ((Tutorial::active && reversaltrain) ||
-                             (Random() % 2 == 0 && difficulty == 2) ||
-                             (Random() % 4 == 0 && difficulty == 1) ||
-                             (Random() % 8 == 0 && difficulty == 0) ||
+                        if (j != id && !Person::players[j]->skeleton.free && Person::players[j]->hasvictim &&
+                            ((Tutorial::active && reversaltrain) || (Random() % 2 == 0 && difficulty == 2) ||
+                             (Random() % 4 == 0 && difficulty == 1) || (Random() % 8 == 0 && difficulty == 0) ||
                              (Person::players[j]->lastattack2 == Person::players[j]->animTarget &&
-                                 Person::players[j]->lastattack3 == Person::players[j]->animTarget &&
-                                 (Random() % 2 == 0 || difficulty == 2)) ||
-                             ((isIdle() || isRun()) &&
-                                 Person::players[j]->hasWeapon()) ||
-                             (Person::players[j]->animTarget == swordslashanim &&
-                                 hasWeapon()) ||
+                              Person::players[j]->lastattack3 == Person::players[j]->animTarget &&
+                              (Random() % 2 == 0 || difficulty == 2)) ||
+                             ((isIdle() || isRun()) && Person::players[j]->hasWeapon()) ||
+                             (Person::players[j]->animTarget == swordslashanim && hasWeapon()) ||
                              Person::players[j]->animTarget == staffhitanim ||
                              Person::players[j]->animTarget == staffspinhitanim)) {
                             if (distsq(&Person::players[j]->coords, &Person::players[j]->victim->coords) < 4 &&
@@ -8285,8 +8943,7 @@ void Person::doAI()
                                  Person::players[j]->animTarget == wolfslapanim ||
                                  Person::players[j]->animTarget == knifeslashstartanim ||
                                  (Person::players[j]->animTarget == swordslashanim &&
-                                     (distsq(&Person::players[j]->coords, &coords) < 2 ||
-                                      hasWeapon())))) {
+                                  (distsq(&Person::players[j]->coords, &coords) < 2 || hasWeapon())))) {
                                 if (target >= 0) {
                                     target = -1;
                                 } else {
@@ -8304,12 +8961,10 @@ void Person::doAI()
                     jumpkeydown = 0;
                 }
                 if ((collided > .8 && jumppower >= 5) ||
-                    (distsq(&coords, &Person::players[0]->coords) > 400 &&
-                        onterrain &&
-                        creature == rabbittype)) {
+                    (distsq(&coords, &Person::players[0]->coords) > 400 && onterrain && creature == rabbittype)) {
                     jumpkeydown = 1;
                 }
-                //TODO: why are we controlling the human?
+                // TODO: why are we controlling the human?
                 if (normaldotproduct(facing, Person::players[0]->coords - coords) > 0) {
                     Person::players[0]->jumpkeydown = 0;
                 }
@@ -8336,9 +8991,7 @@ void Person::doAI()
                         if (!pause) {
                             lastseentime -= .2;
                         }
-                        if (lastseentime <= 0 &&
-                            (creature != wolftype ||
-                             weaponstuck == -1)) {
+                        if (lastseentime <= 0 && (creature != wolftype || weaponstuck == -1)) {
                             aitype = searchtype;
                             lastchecktime = 12;
                             lastseen = Person::players[0]->coords;
@@ -8351,9 +9004,9 @@ void Person::doAI()
             }
         }
         if (Animation::animations[Person::players[0]->animTarget].height == highheight &&
-            (aitype == attacktypecutoff ||
-             aitype == searchtype)) {
-            if (Person::players[0]->coords.y > terrain.getHeight(Person::players[0]->coords.x, Person::players[0]->coords.z) + 10) {
+            (aitype == attacktypecutoff || aitype == searchtype)) {
+            if (Person::players[0]->coords.y >
+                terrain.getHeight(Person::players[0]->coords.x, Person::players[0]->coords.z) + 10) {
                 XYZ test = Person::players[0]->coords;
                 test.y -= 40;
                 if (-1 == Object::checkcollide(Person::players[0]->coords, test)) {
@@ -8361,10 +9014,8 @@ void Person::doAI()
                 }
             }
         }
-        //stunned
-        if ((aitype == passivetype && !(numwaypoints > 1)) ||
-            stunned > 0 ||
-            (pause && damage > superpermanentdamage)) {
+        // stunned
+        if ((aitype == passivetype && !(numwaypoints > 1)) || stunned > 0 || (pause && damage > superpermanentdamage)) {
             if (pause) {
                 lastseentime = 1;
             }
@@ -8409,9 +9060,10 @@ void Person::doAI()
 
 bool Person::catchKnife()
 {
-    return
-        ((PersonType::types[creature].knifeCatchingType == 0) && (Random() % 2 != 0) && (!hasWeapon()) && (aitype == attacktypecutoff)) ||
-        ((PersonType::types[creature].knifeCatchingType == 1) && (Random() % 3 != 0) && (!hasWeapon()) && (isIdle() || isRun() || animTarget == walkanim));
+    return ((PersonType::types[creature].knifeCatchingType == 0) && (Random() % 2 != 0) && (!hasWeapon()) &&
+            (aitype == attacktypecutoff)) ||
+           ((PersonType::types[creature].knifeCatchingType == 1) && (Random() % 3 != 0) && (!hasWeapon()) &&
+            (isIdle() || isRun() || animTarget == walkanim));
 }
 
 Person::Person(Json::Value value, int /*mapvers*/, unsigned i)
@@ -8419,26 +9071,26 @@ Person::Person(Json::Value value, int /*mapvers*/, unsigned i)
 {
     id = i;
 
-    whichskin   = value["whichskin"].asInt();
-    creature    = value["creature"].asInt();
-    coords      = value["coords"];
-    yaw         = value["yaw"].asFloat();
-    power       = value["power"].asFloat();
-    speedmult   = value["speedmult"].asFloat();
+    whichskin = value["whichskin"].asInt();
+    creature = value["creature"].asInt();
+    coords = value["coords"];
+    yaw = value["yaw"].asFloat();
+    power = value["power"].asFloat();
+    speedmult = value["speedmult"].asFloat();
 
-    numwaypoints    = value["waypoints"].size();
-    num_weapons     = value["weapons"].size();
+    numwaypoints = value["waypoints"].size();
+    num_weapons = value["weapons"].size();
 
     if (id == 0) {
         targetyaw = value["targetyaw"].asFloat();
     } else {
-        targetyaw   = yaw;
-        howactive   = value["howactive"].asInt();
-        immobile    = value["immobile"].asBool();
+        targetyaw = yaw;
+        howactive = value["howactive"].asInt();
+        immobile = value["immobile"].asBool();
         if (value["waypoints"].size() < 30) {
             for (unsigned k = 0; k < value["waypoints"].size(); k++) {
                 waypointtype[k] = value["waypoints"][k]["type"].asInt();
-                waypoints[k]    = value["waypoints"][k]["pos"];
+                waypoints[k] = value["waypoints"][k]["pos"];
             }
             waypoint = value["waypoint"].asInt();
             if (waypoint > int(value["waypoints"].size())) {
@@ -8466,15 +9118,15 @@ Person::Person(Json::Value value, int /*mapvers*/, unsigned i)
         weapons.push_back(Weapon(value["weapons"][j].asInt(), id));
     }
 
-    armorhead       = value["armor"]["head"].asFloat();
-    armorhigh       = value["armor"]["high"].asFloat();
-    armorlow        = value["armor"]["low"].asFloat();
-    protectionhead  = value["protection"]["head"].asFloat();
-    protectionhigh  = value["protection"]["high"].asFloat();
-    protectionlow   = value["protection"]["low"].asFloat();
-    metalhead       = value["metal"]["head"].asFloat();
-    metalhigh       = value["metal"]["high"].asFloat();
-    metallow        = value["metal"]["low"].asFloat();
+    armorhead = value["armor"]["head"].asFloat();
+    armorhigh = value["armor"]["high"].asFloat();
+    armorlow = value["armor"]["low"].asFloat();
+    protectionhead = value["protection"]["head"].asFloat();
+    protectionhigh = value["protection"]["high"].asFloat();
+    protectionlow = value["protection"]["low"].asFloat();
+    metalhead = value["metal"]["head"].asFloat();
+    metalhigh = value["metal"]["high"].asFloat();
+    metallow = value["metal"]["low"].asFloat();
 
     for (unsigned k = 0; k < value["clothes"].size(); k++) {
         clothes.push_back(value["clothes"][k]["path"].asString());
@@ -8495,25 +9147,26 @@ Person::Person(Json::Value value, int /*mapvers*/, unsigned i)
     realoldcoords = coords;
 }
 
-Person::operator Json::Value() {
+Person::operator Json::Value()
+{
     Json::Value person;
 
     person["whichskin"] = whichskin;
-    person["creature"]  = creature;
-    person["coords"]    = coords;
-    person["yaw"]       = yaw;
-    person["power"]     = power;
+    person["creature"] = creature;
+    person["coords"] = coords;
+    person["yaw"] = yaw;
+    person["power"] = power;
     person["speedmult"] = speedmult;
 
     if (aitype == playercontrolled) {
         person["targetyaw"] = targetyaw;
     } else {
         person["howactive"] = howactive;
-        person["immobile"]  = immobile;
+        person["immobile"] = immobile;
         if (numwaypoints < 30) {
             for (int k = 0; k < numwaypoints; k++) {
-                person["waypoints"][k]["type"]   = waypointtype[k];
-                person["waypoints"][k]["pos"]    = waypoints[k];
+                person["waypoints"][k]["type"] = waypointtype[k];
+                person["waypoints"][k]["pos"] = waypoints[k];
             }
             person["waypoint"] = waypoint;
         } else {
@@ -8524,9 +9177,9 @@ Person::operator Json::Value() {
         }
 
         // Not sure why scale and proportion are not saved for main player
-        person["scale"]     = scale;
+        person["scale"] = scale;
         for (int k = 0; k < 4; k++) {
-            person["proportions"][k]  = getProportion(k);
+            person["proportions"][k] = getProportion(k);
         }
     }
 
@@ -8534,21 +9187,21 @@ Person::operator Json::Value() {
         person["weapons"][k] = weapons[weaponids[k]].getType();
     }
 
-    person["armor"]["head"]         = armorhead;
-    person["armor"]["high"]         = armorhigh;
-    person["armor"]["low"]          = armorlow;
-    person["protection"]["head"]    = protectionhead;
-    person["protection"]["high"]    = protectionhigh;
-    person["protection"]["low"]     = protectionlow;
-    person["metal"]["head"]         = metalhead;
-    person["metal"]["high"]         = metalhigh;
-    person["metal"]["low"]          = metallow;
+    person["armor"]["head"] = armorhead;
+    person["armor"]["high"] = armorhigh;
+    person["armor"]["low"] = armorlow;
+    person["protection"]["head"] = protectionhead;
+    person["protection"]["high"] = protectionhigh;
+    person["protection"]["low"] = protectionlow;
+    person["metal"]["head"] = metalhead;
+    person["metal"]["high"] = metalhigh;
+    person["metal"]["low"] = metallow;
 
     for (unsigned k = 0; k < clothes.size(); k++) {
-        person["clothes"][k]["path"]    = clothes[k];
-        person["clothes"][k]["tintr"]   = clothestintr[k];
-        person["clothes"][k]["tintg"]   = clothestintg[k];
-        person["clothes"][k]["tintb"]   = clothestintb[k];
+        person["clothes"][k]["path"] = clothes[k];
+        person["clothes"][k]["tintr"] = clothestintr[k];
+        person["clothes"][k]["tintg"] = clothestintg[k];
+        person["clothes"][k]["tintb"] = clothestintb[k];
     }
 
     return person;
