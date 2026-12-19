@@ -41,6 +41,9 @@ by the OSS Lugaru project up to its version 1.2 are in
   report to every run (#48).
 - The window opens on the display with the most pixels instead of always
   on the first one; `--display N` chooses the display, counted from 1 (#68).
+- The options menu chooses the display for the next start, automatic or a
+  connected one by number and name; it is stored in `config.txt`, and
+  `--display` takes precedence (#70).
 
 ### Changed
 

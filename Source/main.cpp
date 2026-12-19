@@ -37,7 +37,6 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
-#include <vector>
 
 using namespace Game;
 
@@ -141,26 +140,20 @@ bool SetUp()
         }
     }
 
-    std::vector<Resolution> desktopSizes;
-    for (int displayIdx = 0; displayIdx < SDL_GetNumVideoDisplays(); ++displayIdx) {
-        SDL_DisplayMode mode;
-        // A display without a known desktop mode counts as 0x0, so it is not chosen as the largest
-        Resolution size{ 0, 0 };
-        if (SDL_GetDesktopDisplayMode(displayIdx, &mode) == 0) {
-            size = { mode.w, mode.h };
-        }
-        desktopSizes.push_back(size);
-    }
-    std::optional<int> requestedDisplay;
+    // The display setting of the config is needed to choose the display
+    const bool settingsLoaded = LoadSettings();
+
+    std::optional<int> commandLineDisplay;
     if (commandLineOptions[DISPLAY]) {
-        requestedDisplay = displayIndexFromNumber(commandLineOptions[DISPLAY].last()->arg);
+        commandLineDisplay = displayIndexFromNumber(commandLineOptions[DISPLAY].last()->arg);
     }
-    const int display = chooseDisplay(desktopSizes, requestedDisplay);
-    if (requestedDisplay && *requestedDisplay != display) {
-        std::println(stderr, "Display {} is not connected, using display {}", *requestedDisplay + 1, display + 1);
+    const std::optional<int> requested = requestedDisplay(commandLineDisplay, displaynumber);
+    const int display = chooseDisplay(connectedDesktopSizes(), requested);
+    if (requested && *requested != display) {
+        std::println(stderr, "Display {} is not connected, using display {}", *requested + 1, display + 1);
     }
 
-    if (!LoadSettings()) {
+    if (!settingsLoaded) {
         fprintf(stderr, "Failed to load config, creating default\n");
         SDL_DisplayMode desktop;
         if (SDL_GetDesktopDisplayMode(display, &desktop) == 0) {

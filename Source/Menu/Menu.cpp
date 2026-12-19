@@ -23,6 +23,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Audio/openal_wrapper.hpp"
 #include "Graphic/gamegl.hpp"
 #include "Level/Campaign.hpp"
+#include "User/ScreenSize.hpp"
 #include "User/Settings.hpp"
 #include "Utils/Input.hpp"
 #include "Version.hpp"
@@ -47,6 +48,9 @@ extern int whichchoice;
 extern int leveltheme;
 
 int entername = 0;
+
+// Right of the detail button, below the fullscreen button
+static constexpr int kDisplayButtonX = 10 + 400;
 std::string newusername = "";
 unsigned newuserselected = 0;
 float newuserblinkdelay = 0;
@@ -326,6 +330,29 @@ void Menu::drawItems()
     }
 }
 
+// "Display: 2: <name>" or "Display: Automatic (2: <name>)"
+static std::string displayLabel(bool withName)
+{
+    const int index =
+        newdisplaynumber == 0 ? chooseDisplay(connectedDesktopSizes(), std::nullopt) : newdisplaynumber - 1;
+    std::string display = to_string(index + 1);
+    const char* name = SDL_GetDisplayName(index);
+    if (withName && name != nullptr) {
+        display += std::string(": ") + name;
+    }
+    return "Display: " + (newdisplaynumber == 0 ? "Automatic (" + display + ")" : display);
+}
+
+static std::string displayLabelFitting(float availableWidth)
+{
+    std::string label = displayLabel(true);
+    // Menu text is 10 units wide per character
+    if (label.length() * 10 > availableWidth) {
+        label = displayLabel(false);
+    }
+    return label;
+}
+
 void Menu::updateSettingsMenu()
 {
     std::string sbuf = std::string("Resolution: ") + to_string(newscreenwidth) + "*" + to_string(newscreenheight);
@@ -335,6 +362,7 @@ void Menu::updateSettingsMenu()
     }
     setText(0, sbuf);
     setText(14, fullscreen ? "Fullscreen: On" : "Fullscreen: Off");
+    setText(3, displayLabelFitting(gridWidth() - kDisplayButtonX));
     if (newdetail == 0) {
         setText(1, "Detail: Low");
     }
@@ -360,7 +388,8 @@ void Menu::updateSettingsMenu()
     setText(10, std::string("Mouse Speed: ") + to_string(int(usermousesensitivity * 5)));
     setText(11, std::string("Volume: ") + to_string(int(volume * 100)) + "%");
     setText(13, showdamagebar ? "Damage Bar: On" : "Damage Bar: Off");
-    if ((newdetail == detail) && (newscreenheight == (int)screenheight) && (newscreenwidth == (int)screenwidth)) {
+    if ((newdetail == detail) && (newscreenheight == (int)screenheight) && (newscreenwidth == (int)screenwidth) &&
+        (newdisplaynumber == displaynumber)) {
         setText(8, "Back");
     } else {
         setText(8, "Back (some changes take effect next time Lugaru is opened)");
@@ -432,6 +461,7 @@ void Menu::Load()
             addButton(0, "", 10 + 20, 440);
             addButton(14, "", 10 + 400, 440);
             addButton(1, "", 10 + 60, 405);
+            addButton(3, "", kDisplayButtonX, 405);
             addButton(2, "", 10 + 70, 370);
             addButton(4, "", 10, 335);
             addButton(5, "", 10 + 60, 300);
@@ -725,6 +755,9 @@ void Menu::Tick()
                         if (bloodtoggle > 2) {
                             bloodtoggle = 0;
                         }
+                        break;
+                    case 3:
+                        newdisplaynumber = nextDisplayNumber(newdisplaynumber, SDL_GetNumVideoDisplays());
                         break;
                     case 4:
                         ismotionblur = !ismotionblur;
