@@ -26,6 +26,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 #include "Platform/Platform.hpp"
 #include "User/ScreenSize.hpp"
 #include "User/Settings.hpp"
+#include "Utils/Input.hpp"
 #include "Version.hpp"
 
 #include <fstream>
@@ -289,10 +290,8 @@ bool SetUp()
         SDL_GL_SetSwapInterval(1);
     }
 
+    // The game draws its own cursor; DoMouse switches relative mouse mode between menus and game
     SDL_ShowCursor(0);
-    if (!commandLineOptions[NOMOUSEGRAB].last()->type()) {
-        SDL_SetRelativeMouseMode(SDL_TRUE);
-    }
 
     initGL();
 
@@ -318,14 +317,38 @@ bool SetUp()
     return true;
 }
 
+// Sets relative mouse mode when the game enters or leaves the menus, so Ctrl+G can still change it in between
+static void UpdateMouseMode()
+{
+    static std::optional<bool> wasInMenu;
+    const bool inMenu = (mainmenu != 0);
+    if (wasInMenu == inMenu) {
+        return;
+    }
+    const bool fromGame = wasInMenu.has_value();
+    wasInMenu = inMenu;
+
+    const bool mouseGrab = !commandLineOptions[NOMOUSEGRAB].last()->type();
+    SDL_SetRelativeMouseMode(Input::relativeMouseMode(inMenu, mouseGrab) ? SDL_TRUE : SDL_FALSE);
+    if (inMenu && fromGame) {
+        // Puts the system pointer where the drawn cursor was, so the cursor does not jump
+        SDL_WarpMouseInWindow(sdlwindow, mousecoordh, mousecoordv);
+    }
+}
+
 static void DoMouse()
 {
+    UpdateMouseMode();
 
     if (mainmenu || ((abs(deltah) < 10 * realmultiplier * 1000) && (abs(deltav) < 10 * realmultiplier * 1000))) {
         deltah *= usermousesensitivity;
         deltav *= usermousesensitivity;
-        mousecoordh += deltah;
-        mousecoordv += deltav;
+        if (mainmenu) {
+            SDL_GetMouseState(&mousecoordh, &mousecoordv);
+        } else {
+            mousecoordh += deltah;
+            mousecoordv += deltav;
+        }
         if (mousecoordh < 0) {
             mousecoordh = 0;
         } else if (mousecoordh >= kContextWidth) {

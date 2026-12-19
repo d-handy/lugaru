@@ -41,6 +41,10 @@ public:
     static bool isKeyPressed(int k);
     static const char* keyToChar(unsigned short which);
     static bool MouseClicked();
+
+    // Relative mouse mode delivers raw motion without the pointer acceleration of the desktop: right for the camera,
+    // but in menus the drawn cursor follows the system pointer instead, so it moves like on the desktop.
+    static bool relativeMouseMode(bool inMenu, bool mouseGrab);
 };
 
 #endif

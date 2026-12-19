@@ -4,6 +4,7 @@ add_executable(lugaru_tests
     User/ScreenSizeTest.cpp
     User/SettingsTest.cpp
     Utils/BinIOTest.cpp
+    Utils/InputTest.cpp
 )
 target_link_libraries(lugaru_tests PRIVATE lugaru_core GTest::gtest_main)
 

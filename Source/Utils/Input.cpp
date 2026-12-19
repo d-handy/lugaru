@@ -78,3 +78,8 @@ bool Input::MouseClicked()
 {
     return isKeyPressed(MOUSEBUTTON_LEFT);
 }
+
+bool Input::relativeMouseMode(bool inMenu, bool mouseGrab)
+{
+    return mouseGrab && !inMenu;
+}
