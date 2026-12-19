@@ -22,13 +22,24 @@ available via your package manager (dnf, urpmi, apt, brew, etc.):
 
 Both GCC and Clang are supported as compilers. Define the `CC` and `CXX` env
 variables according to the compiler you want to use, if not the default one.
-Then build with:
+Then build with one of the presets from `CMakePresets.json`:
 
 ```
-mkdir build && cd build
-cmake ..
-make
+cmake --preset debug
+cmake --build --preset debug
+./build/debug/lugaru
 ```
+
+Each preset builds into `build/<preset>`. `cmake --list-presets` lists them:
+
+| Preset | Purpose |
+|---|---|
+| `debug` | Development build without optimization |
+| `release` | Optimized build with debug info |
+| `asan` | Debug build with AddressSanitizer and UndefinedBehaviorSanitizer |
+| `ci-gcc`, `ci-clang` | The CI builds: warnings are errors |
+
+Personal presets go into `CMakeUserPresets.json`, which is not tracked.
 
 The resulting `lugaru` binary will expect to find the `Data/` folder next to
 it, so either copy `build/lugaru` in the main directory, or create a symbolic
@@ -40,8 +51,14 @@ The build must not produce compiler warnings. Set `LUGARU_WARNINGS_AS_ERRORS`
 to make them fail the build:
 
 ```
-cmake -B build -DLUGARU_WARNINGS_AS_ERRORS=ON
+cmake --preset debug -DLUGARU_WARNINGS_AS_ERRORS=ON
 ```
+
+### Sanitizers
+
+`LUGARU_SANITIZE` takes a list of sanitizers for `-fsanitize=`. The `asan`
+preset sets it to `address,undefined`; reports appear on stderr while the
+game runs.
 
 ### Packaging
 

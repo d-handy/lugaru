@@ -23,6 +23,10 @@ by the OSS Lugaru project up to its version 1.2 are in
 - A banner with the new menu artwork at the top of the README (#32).
 - The CMake option `LUGARU_WARNINGS_AS_ERRORS` turns compiler warnings into
   errors (#40).
+- CMake presets `debug`, `release`, `asan`, `ci-gcc` and `ci-clang`; each
+  builds into `build/<preset>` (#42).
+- The CMake option `LUGARU_SANITIZE` builds with the given sanitizers, e.g.
+  `address,undefined` (#42).
 
 ### Changed
 

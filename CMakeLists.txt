@@ -235,6 +235,13 @@ if(LUGARU_WARNINGS_AS_ERRORS)
     target_compile_options(lugaru PRIVATE -Werror)
 endif()
 
+set(LUGARU_SANITIZE "" CACHE STRING "Sanitizers to build with, e.g. address,undefined")
+if(LUGARU_SANITIZE)
+    # Frame pointers give the sanitizer reports complete stack traces
+    target_compile_options(lugaru PRIVATE -fsanitize=${LUGARU_SANITIZE} -fno-omit-frame-pointer)
+    target_link_options(lugaru PRIVATE -fsanitize=${LUGARU_SANITIZE})
+endif()
+
 if(WIN32 AND MINGW)
     # Recent mingw requires this, see https://sourceforge.net/p/mingw-w64/bugs/818/
     target_compile_options(lugaru PRIVATE -fstack-protector)
