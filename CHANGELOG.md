@@ -10,6 +10,12 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ## [Unreleased]
 
+### Fixed
+
+- Removing an expired decal no longer reads past the end of the decal list.
+  A debug build could abort during a level with a `std::vector` assertion
+  (#99).
+
 ## [0.2.0] - 2026-12-19
 
 Tests, CI checks and code metrics, a new main menu, the choice of the

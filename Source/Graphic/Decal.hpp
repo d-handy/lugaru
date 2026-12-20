@@ -26,6 +26,8 @@ class Model;
 
 #include "Math/XYZ.hpp"
 
+#include <vector>
+
 enum decal_type
 {
     shadowdecal = 0,
@@ -71,5 +73,10 @@ public:
           int i,
           int which);
 };
+
+// Advance the age of every decal by one frame and remove the expired ones.
+// Models and the terrain keep different kinds of decals, so their rules differ.
+void ageModelDecals(std::vector<Decal>& decals, float multiplier);
+void ageTerrainDecals(std::vector<Decal>& decals, float multiplier);
 
 #endif
