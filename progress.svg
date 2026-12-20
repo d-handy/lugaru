@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 256" width="964" height="256" role="img">
+<title>Code metrics of every merge on master since the fork</title>
+<style>
+.label{fill:#5A5650;font:600 11px 'Fira Sans',sans-serif;letter-spacing:.24em}
+.value{fill:#040404;font:600 30px 'Fira Sans',sans-serif}
+.axis{fill:#5A5650;font:600 10px 'Fira Sans',sans-serif}
+.grid{stroke:#040404;stroke-opacity:.15}
+.marker{stroke:#5A5650;stroke-dasharray:3 3}
+.line{fill:none;stroke:#C8401C;stroke-width:2;stroke-linejoin:round}
+.dot{fill:#C8401C}
+@media (prefers-color-scheme:dark){
+.label,.axis{fill:#8C8880}
+.value{fill:#E8E0D4}
+.grid{stroke:#E8E0D4}
+.marker{stroke:#8C8880}
+.line{stroke:#FC683C}
+.dot{fill:#FC683C}
+}
+</style>
+<text class="label" x="0" y="16">TESTS</text>
+<text class="value" x="0" y="54">64</text>
+<line class="grid" x1="0" y1="76" x2="210" y2="76"/>
+<line class="grid" x1="0" y1="210" x2="210" y2="210"/>
+<text class="axis" x="210" y="71" text-anchor="end">100</text>
+<text class="axis" x="210" y="223" text-anchor="end">0</text>
+<line class="marker" x1="0.0" y1="76" x2="0.0" y2="210"/>
+<text class="axis" x="0.0" y="238" text-anchor="start">upstream</text>
+<line class="marker" x1="31.3" y1="76" x2="31.3" y2="210"/>
+<text class="axis" x="31.3" y="251" text-anchor="middle">v0.1.0</text>
+<line class="marker" x1="187.7" y1="76" x2="187.7" y2="210"/>
+<text class="axis" x="187.7" y="238" text-anchor="middle">v0.2.0</text>
+<polyline class="line" points="0.0,210.0 4.5,210.0 8.9,210.0 13.4,210.0 17.9,210.0 22.3,210.0 26.8,210.0 31.3,210.0 35.7,210.0 40.2,210.0 44.7,210.0 49.1,210.0 53.6,210.0 58.1,210.0 62.6,210.0 67.0,210.0 71.5,210.0 76.0,210.0 80.4,210.0 84.9,210.0 89.4,210.0 93.8,210.0 98.3,210.0 102.8,210.0 107.2,210.0 111.7,210.0 116.2,210.0 120.6,210.0 125.1,199.3 129.6,199.3 134.0,188.6 138.5,179.2 143.0,173.8 147.4,173.8 151.9,168.5 156.4,156.4 160.9,152.4 165.3,152.4 169.8,152.4 174.3,152.4 178.7,145.7 183.2,145.7 187.7,145.7 192.1,145.7 196.6,136.3 201.1,136.3 205.5,126.9 210.0,124.2"/>
+<circle class="dot" cx="210.0" cy="124.2" r="3"/>
+<text class="label" x="250" y="16">EXTERN</text>
+<text class="value" x="250" y="54">529</text>
+<line class="grid" x1="250" y1="76" x2="460" y2="76"/>
+<line class="grid" x1="250" y1="210" x2="460" y2="210"/>
+<text class="axis" x="460" y="71" text-anchor="end">1,000</text>
+<text class="axis" x="460" y="223" text-anchor="end">0</text>
+<line class="marker" x1="250.0" y1="76" x2="250.0" y2="210"/>
+<text class="axis" x="250.0" y="238" text-anchor="start">upstream</text>
+<line class="marker" x1="281.3" y1="76" x2="281.3" y2="210"/>
+<text class="axis" x="281.3" y="251" text-anchor="middle">v0.1.0</text>
+<line class="marker" x1="437.7" y1="76" x2="437.7" y2="210"/>
+<text class="axis" x="437.7" y="238" text-anchor="middle">v0.2.0</text>
+<polyline class="line" points="250.0,139.4 254.5,139.4 258.9,139.4 263.4,139.4 267.9,139.4 272.3,139.4 276.8,139.4 281.3,139.4 285.7,139.4 290.2,139.4 294.7,139.4 299.1,139.4 303.6,139.4 308.1,139.4 312.6,139.4 317.0,139.2 321.5,139.2 326.0,139.2 330.4,139.2 334.9,139.2 339.4,139.2 343.8,139.2 348.3,139.2 352.8,139.2 357.2,139.2 361.7,139.2 366.2,139.2 370.6,139.2 375.1,139.2 379.6,139.2 384.0,139.5 388.5,139.5 393.0,139.4 397.4,139.5 401.9,139.5 406.4,139.2 410.9,139.2 415.3,139.2 419.8,139.2 424.3,139.2 428.7,139.1 433.2,139.1 437.7,139.1 442.1,139.1 446.6,139.1 451.1,139.1 455.5,139.1 460.0,139.1"/>
+<circle class="dot" cx="460.0" cy="139.1" r="3"/>
+<text class="label" x="500" y="16">NEW, DELETE, MALLOC, FREE</text>
+<text class="value" x="500" y="54">76</text>
+<line class="grid" x1="500" y1="76" x2="710" y2="76"/>
+<line class="grid" x1="500" y1="210" x2="710" y2="210"/>
+<text class="axis" x="710" y="71" text-anchor="end">100</text>
+<text class="axis" x="710" y="223" text-anchor="end">0</text>
+<line class="marker" x1="500.0" y1="76" x2="500.0" y2="210"/>
+<text class="axis" x="500.0" y="238" text-anchor="start">upstream</text>
+<line class="marker" x1="531.3" y1="76" x2="531.3" y2="210"/>
+<text class="axis" x="531.3" y="251" text-anchor="middle">v0.1.0</text>
+<line class="marker" x1="687.7" y1="76" x2="687.7" y2="210"/>
+<text class="axis" x="687.7" y="238" text-anchor="middle">v0.2.0</text>
+<polyline class="line" points="500.0,110.8 504.5,110.8 508.9,110.8 513.4,110.8 517.9,110.8 522.3,110.8 526.8,110.8 531.3,110.8 535.7,110.8 540.2,110.8 544.7,110.8 549.1,110.8 553.6,110.8 558.1,110.8 562.6,110.8 567.0,108.2 571.5,108.2 576.0,108.2 580.4,108.2 584.9,108.2 589.4,108.2 593.8,108.2 598.3,108.2 602.8,108.2 607.2,108.2 611.7,108.2 616.2,108.2 620.6,108.2 625.1,108.2 629.6,108.2 634.0,108.2 638.5,108.2 643.0,108.2 647.4,108.2 651.9,108.2 656.4,108.2 660.9,108.2 665.3,108.2 669.8,108.2 674.3,108.2 678.7,108.2 683.2,108.2 687.7,108.2 692.1,108.2 696.6,108.2 701.1,108.2 705.5,108.2 710.0,108.2"/>
+<circle class="dot" cx="710.0" cy="108.2" r="3"/>
+<text class="label" x="750" y="16">CODE LINES</text>
+<text class="value" x="750" y="54">32,425</text>
+<line class="grid" x1="750" y1="76" x2="960" y2="76"/>
+<line class="grid" x1="750" y1="210" x2="960" y2="210"/>
+<text class="axis" x="960" y="71" text-anchor="end">50,000</text>
+<text class="axis" x="960" y="223" text-anchor="end">0</text>
+<line class="marker" x1="750.0" y1="76" x2="750.0" y2="210"/>
+<text class="axis" x="750.0" y="238" text-anchor="start">upstream</text>
+<line class="marker" x1="781.3" y1="76" x2="781.3" y2="210"/>
+<text class="axis" x="781.3" y="251" text-anchor="middle">v0.1.0</text>
+<line class="marker" x1="937.7" y1="76" x2="937.7" y2="210"/>
+<text class="axis" x="937.7" y="238" text-anchor="middle">v0.2.0</text>
+<polyline class="line" points="750.0,130.8 754.5,130.8 758.9,130.8 763.4,130.8 767.9,130.8 772.3,130.8 776.8,130.8 781.3,130.8 785.7,130.8 790.2,130.8 794.7,130.8 799.1,130.8 803.6,130.8 808.1,130.8 812.6,130.8 817.0,130.7 821.5,130.7 826.0,130.7 830.4,130.7 834.9,130.7 839.4,130.7 843.8,130.7 848.3,130.7 852.8,130.7 857.2,130.7 861.7,124.1 866.2,124.1 870.6,124.1 875.1,124.1 879.6,124.1 884.0,124.1 888.5,123.9 893.0,123.9 897.4,123.8 901.9,123.8 906.4,123.7 910.9,123.6 915.3,123.6 919.8,123.6 924.3,123.6 928.7,123.5 933.2,123.5 937.7,123.5 942.1,123.5 946.6,123.5 951.1,123.4 955.5,123.1 960.0,123.1"/>
+<circle class="dot" cx="960.0" cy="123.1" r="3"/>
+</svg>
