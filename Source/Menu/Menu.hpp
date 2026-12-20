@@ -46,6 +46,14 @@ struct MenuItem
     float linestartsize;
     float lineendsize;
 
+    // Text size as passed to Text::glPrint
+    float size = 1;
+    // Items made by Menu::addItem show an Ember bar at barY while in focus
+    bool focusBar = false;
+    int barY = 0;
+    // How far the hit box reaches below y, so that an item and its hint are one target
+    int hitBelow = 0;
+
     MenuItem(MenuItemType _type,
              int _id,
              const string& _text,
@@ -65,6 +73,15 @@ class Menu
 {
 public:
     static void clearMenu();
+    // Heading image, 560x84 spec px, in the left column
+    static void addHeading(const Texture& texture, float specY);
+    // Item in Bone with an optional hint in Ash below it; specCapTop is the top of the capitals
+    static void addItem(int id,
+                        const string& text,
+                        float specX,
+                        float specCapTop,
+                        float specPx,
+                        const string& hint = "");
     static void addLabel(int id, const string& text, int x, int y, float r = 1, float g = 0, float b = 0);
     static void addButton(int id, const string& text, int x, int y, float r = 1, float g = 0, float b = 0);
     static void addImage(int id, Texture texture, int x, int y, int w, int h, float r = 1, float g = 1, float b = 1);
@@ -79,6 +96,7 @@ public:
     static constexpr float gridHeight = 480;
     static float gridWidth();
     static int fromSpec(float px);
+    static float textSizeFromSpec(float px);
     static int fromSpecTop(float y, float h);
     static void drawItems();
 

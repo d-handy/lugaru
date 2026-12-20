@@ -40,6 +40,8 @@ public:
     void LoadFontTexture(const std::string& fileName);
     void LoadGlyphAdvances(const std::string& fileName);
     void BuildFont();
+    // Width of the printed string in the units glPrint draws in, at the given size
+    [[nodiscard]] float width(const std::string& string, float size) const;
     void glPrint(float x,
                  float y,
                  const std::string& string,
