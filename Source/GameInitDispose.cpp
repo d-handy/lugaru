@@ -571,6 +571,7 @@ void Game::InitGame()
     cursortexture.load("Textures/Cursor.png", 0);
 
     Mapcircletexture.load("Textures/MapCircle.png", 0);
+    Menu::loadTextures();
     Mapboxtexture.load("Textures/MapBox.png", 0);
     Maparrowtexture.load("Textures/MapArrow.png", 0);
 

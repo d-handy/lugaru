@@ -83,6 +83,7 @@ public:
     static void drawItems();
 
     static void Load();
+    static void loadTextures();
     static void Tick();
     static void updateSettingsMenu();
     static void updateStereoConfigMenu();
