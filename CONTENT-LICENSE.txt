@@ -29,6 +29,7 @@ the original Wolfire texture.
 
 Data/Textures/Cursor.png
 Data/Textures/EndGame.png
+Data/Textures/HeadingDifficulty.png
 Data/Textures/Eyelid.png
 Data/Textures/Lugaru.png
 Data/Textures/MapMarker.png

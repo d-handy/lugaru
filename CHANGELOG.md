@@ -12,6 +12,11 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ### Changed
 
+- The difficulty menu has a heading image, the three choices in Fira Sans
+  with the game speed of each below, and an Ember bar under the choice in
+  focus (#103).
+- Menu text buttons get their hit box from the width of the text in the
+  menu font instead of 10 units per character (#103).
 - The campaign map marks playable levels with an Ember disc and finished
   levels with a dark disc, both with a light ring, instead of red circles.
   The line to a playable level is Ember, lines between finished levels are
@@ -19,6 +24,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ### Fixed
 
+- `Menu::setText` keeps an explicit width and height instead of ignoring
+  them (#103).
 - Removing an expired decal no longer reads past the end of the decal list.
   A debug build could abort during a level with a `std::vector` assertion
   (#99).

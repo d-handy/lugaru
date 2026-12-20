@@ -41,7 +41,7 @@ Sizes are pixels on the 1920x1080 spec (see [Layout](#layout)).
 
 | Role           | Font                                  | Size | Colour            |
 |----------------|---------------------------------------|------|-------------------|
-| Heading        | serif caps, image 560x84              | –    | Bone              |
+| Heading        | serif caps, image 560x84, no bar      | –    | Bone              |
 | Action         | serif caps, image                     | –    | Bone, Rust if destructive |
 | Item, text     | Fira Sans SemiBold                    | 32   | Bone              |
 | Large value    | Fira Sans SemiBold                    | 40   | Bone              |
@@ -72,12 +72,15 @@ buttons at y 520, 616 and 712, actions such as Back at y 940.
 | Action        | serif image, Ember bar 48x2 below     | glow                                          |
 | Setting row   | label left, value in `#B4ADA2`        | glow, value in Ember, Ember bar below         |
 | List item     | Fira Sans 32                          | glow, Ember bar below                         |
+| Item with hint | Fira Sans 40, hint in Ash 24 below   | glow, Ember bar below the hint                |
 | Locked item   | `#5A5650`, not clickable              | –                                             |
 | Text field    | Bone text on an Ash line, Ember caret | –                                             |
 | Cursor        | `Cursor.png`                          | –                                             |
 | Map marker    | playable: Ember disc, Bone ring; finished: Ground disc, Bone ring | glow |
 
-The glow is the existing hover effect of the menus (`effectfade`).
+The glow is the existing hover effect of the menus (`effectfade`). Headings
+have no bar. `Menu::addHeading` and `Menu::addItem` build headings and
+items; their positions are the top of the capitals in spec pixels.
 
 On the campaign map the line to a playable level is Ember and the lines
 between finished levels are Ground, so only the next goal carries the

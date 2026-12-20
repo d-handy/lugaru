@@ -31,6 +31,7 @@ along with Lugaru.  If not, see <http://www.gnu.org/licenses/>.
 // Should not be needed, Menu should call methods from other classes to launch maps and challenges and so on
 #include "Level/Awards.hpp"
 
+#include <algorithm>
 #include <set>
 #include <string>
 #include <vector>
@@ -71,7 +72,67 @@ struct Colour
 };
 
 constexpr Colour kGround{ .r = 4 / 255.f, .g = 4 / 255.f, .b = 4 / 255.f };
+constexpr Colour kBone{ .r = 232 / 255.f, .g = 224 / 255.f, .b = 212 / 255.f };
+constexpr Colour kAsh{ .r = 140 / 255.f, .g = 136 / 255.f, .b = 128 / 255.f };
 constexpr Colour kEmber{ .r = 252 / 255.f, .g = 104 / 255.f, .b = 60 / 255.f };
+
+Texture headingDifficultyTexture;
+
+// Glyph layout of the Fira Sans atlas, see Textures/FontFiraSans.json
+constexpr float kCellPx = 64;
+constexpr float kGlyphPx = 46;
+constexpr float kBaselineInCellPx = 50;
+constexpr float kCapHeightEm = 0.7f;
+// Text::BuildFont draws a cell as 16 units at size 1
+constexpr float kCellUnits = 16;
+
+// Spacing below an item, in spec px
+constexpr float kHintPx = 24;
+constexpr float kHintGapPx = 24;
+constexpr float kBarGapPx = 14;
+constexpr float kBarWidthPx = 48;
+constexpr float kBarHeightPx = 2;
+
+float specToGrid(float px)
+{
+    return px * Menu::gridHeight / 1080;
+}
+
+// The one rule for the hit box of a text item
+int textBoxWidth(const string& text, float size)
+{
+    // Without a loaded font, as in the tests, fall back to the fixed advance of the old font
+    const float width = Game::menutext != nullptr ? Game::menutext->width(text, size) : 10 * size * text.size();
+    return static_cast<int>(std::lround(width));
+}
+
+int textBoxHeight(float size)
+{
+    return static_cast<int>(std::lround(20 * size));
+}
+
+// glPrint places the bottom of the glyph cell at y; this returns that y for a given top of the capitals
+int textBottom(float specCapTop, float specPx)
+{
+    const float baseline = specCapTop + kCapHeightEm * specPx;
+    const float baselineAboveCellBottom =
+        (kCellPx - kBaselineInCellPx) / kCellPx * kCellUnits * Menu::textSizeFromSpec(specPx);
+    return static_cast<int>(std::lround(Menu::gridHeight - specToGrid(baseline) - baselineAboveCellBottom));
+}
+
+// Mouseover glow, shared by images and text; draw(i) draws step i a little larger
+template<typename Draw>
+void drawGlow(const MenuItem& item, Draw draw)
+{
+    constexpr int kSteps = 10;
+    for (int i = 0; i < kSteps; i++) {
+        const float alpha = (1 - static_cast<float>(i) / kSteps - (1 - item.effectfade)) * .25f;
+        if (alpha > 0) {
+            glColor4f(item.r, item.g, item.b, alpha);
+            draw(static_cast<float>(i));
+        }
+    }
+}
 
 } // namespace
 
@@ -80,6 +141,7 @@ void Menu::loadTextures()
     // Mipmapped because the markers are drawn at a fraction of their size
     mapMarkerTexture.load("Textures/MapMarker.png", true);
     mapMarkerDoneTexture.load("Textures/MapMarkerDone.png", true);
+    headingDifficultyTexture.load("Textures/HeadingDifficulty.png", false);
 }
 
 MenuItem::MenuItem(MenuItemType _type,
@@ -112,10 +174,10 @@ MenuItem::MenuItem(MenuItemType _type,
 {
     if (type == MenuItem::BUTTON) {
         if (w == -1) {
-            w = text.length() * 10;
+            w = textBoxWidth(text, size);
         }
         if (h == -1) {
-            h = 20;
+            h = textBoxHeight(size);
         }
     }
 }
@@ -123,6 +185,48 @@ MenuItem::MenuItem(MenuItemType _type,
 void Menu::clearMenu()
 {
     items.clear();
+}
+
+void Menu::addHeading(const Texture& texture, float specY)
+{
+    addImage(-1, texture, fromSpec(144), fromSpecTop(specY, 84), fromSpec(560), fromSpec(84));
+}
+
+void Menu::addItem(int id, const string& text, float specX, float specCapTop, float specPx, const string& hint)
+{
+    const float size = textSizeFromSpec(specPx);
+    const int x = fromSpec(specX);
+    items.emplace_back(MenuItem::BUTTON,
+                       id,
+                       text,
+                       Texture(),
+                       x,
+                       textBottom(specCapTop, specPx),
+                       textBoxWidth(text, size),
+                       textBoxHeight(size),
+                       kBone.r,
+                       kBone.g,
+                       kBone.b);
+    MenuItem& item = items.back();
+    item.size = size;
+    item.focusBar = true;
+
+    float lastBaseline = specCapTop + kCapHeightEm * specPx;
+    const float hintCapTop = lastBaseline + kHintGapPx;
+    const float hintSize = textSizeFromSpec(kHintPx);
+    const int hintY = textBottom(hintCapTop, kHintPx);
+    if (!hint.empty()) {
+        lastBaseline = hintCapTop + kCapHeightEm * kHintPx;
+        item.hitBelow = item.y - hintY;
+        item.w = std::max(item.w, textBoxWidth(hint, hintSize));
+    }
+    item.barY = static_cast<int>(std::lround(gridHeight - specToGrid(lastBaseline + kBarGapPx + kBarHeightPx)));
+
+    // Added last: emplace_back may move the items, so item must not be used after it
+    if (!hint.empty()) {
+        items.emplace_back(MenuItem::LABEL, -1, hint, Texture(), x, hintY, -1, -1, kAsh.r, kAsh.g, kAsh.b);
+        items.back().size = hintSize;
+    }
 }
 
 void Menu::addLabel(int id, const string& text, int x, int y, float r, float g, float b)
@@ -159,7 +263,7 @@ void Menu::setText(int id, const string& text)
     for (vector<MenuItem>::iterator it = items.begin(); it != items.end(); it++) {
         if (it->id == id) {
             it->text = text;
-            it->w = it->text.length() * 10;
+            it->w = textBoxWidth(it->text, it->size);
             break;
         }
     }
@@ -172,12 +276,8 @@ void Menu::setText(int id, const string& text, int x, int y, int w, int h)
             it->text = text;
             it->x = x;
             it->y = y;
-            if (w == -1) {
-                it->w = it->text.length() * 10;
-            }
-            if (h == -1) {
-                it->h = 20;
-            }
+            it->w = w == -1 ? textBoxWidth(it->text, it->size) : w;
+            it->h = h == -1 ? textBoxHeight(it->size) : h;
             break;
         }
     }
@@ -195,6 +295,12 @@ int Menu::fromSpec(float px)
     return static_cast<int>(std::lround(px * gridHeight / 1080));
 }
 
+float Menu::textSizeFromSpec(float px)
+{
+    // At size 1 the em of the atlas glyphs is 11.5 units high
+    return specToGrid(px) / (kGlyphPx / kCellPx * kCellUnits);
+}
+
 int Menu::fromSpecTop(float y, float h)
 {
     return static_cast<int>(gridHeight) - fromSpec(y + h);
@@ -210,7 +316,7 @@ int Menu::getSelected(int mousex, int mousey)
                 mx -= 1;
                 my += 2;
             }
-            if (mx >= it->x && mx < it->x + it->w && my >= it->y && my < it->y + it->h) {
+            if (mx >= it->x && mx < it->x + it->w && my >= it->y - it->hitBelow && my < it->y + it->h) {
                 return it->id;
             }
         }
@@ -268,22 +374,18 @@ void Menu::drawItems()
                 glVertex3f(it->x, it->y + it->h, 0);
                 glEnd();
                 if (it->type != MenuItem::IMAGE) {
-                    // mouseover highlight
-                    for (int i = 0; i < 10; i++) {
-                        if (1 - ((float)i) / 10 - (1 - it->effectfade) > 0) {
-                            glColor4f(it->r, it->g, it->b, (1 - ((float)i) / 10 - (1 - it->effectfade)) * .25);
-                            glBegin(GL_QUADS);
-                            glTexCoord2f(0, 0);
-                            glVertex3f(it->x - ((float)i) * 1 / 2, it->y - ((float)i) * 1 / 2, 0);
-                            glTexCoord2f(1, 0);
-                            glVertex3f(it->x + it->w + ((float)i) * 1 / 2, it->y - ((float)i) * 1 / 2, 0);
-                            glTexCoord2f(1, 1);
-                            glVertex3f(it->x + it->w + ((float)i) * 1 / 2, it->y + it->h + ((float)i) * 1 / 2, 0);
-                            glTexCoord2f(0, 1);
-                            glVertex3f(it->x - ((float)i) * 1 / 2, it->y + it->h + ((float)i) * 1 / 2, 0);
-                            glEnd();
-                        }
-                    }
+                    drawGlow(*it, [&](float i) {
+                        glBegin(GL_QUADS);
+                        glTexCoord2f(0, 0);
+                        glVertex3f(it->x - i / 2, it->y - i / 2, 0);
+                        glTexCoord2f(1, 0);
+                        glVertex3f(it->x + it->w + i / 2, it->y - i / 2, 0);
+                        glTexCoord2f(1, 1);
+                        glVertex3f(it->x + it->w + i / 2, it->y + it->h + i / 2, 0);
+                        glTexCoord2f(0, 1);
+                        glVertex3f(it->x - i / 2, it->y + it->h + i / 2, 0);
+                        glEnd();
+                    });
                 }
                 glPopMatrix();
                 break;
@@ -291,22 +393,26 @@ void Menu::drawItems()
             case MenuItem::BUTTON:
                 glColor4f(it->r, it->g, it->b, 1);
                 glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-                Game::menutext->glPrint(it->x, it->y, it->text.c_str(), 0, 1, gridWidth(), gridHeight);
+                Game::menutext->glPrint(it->x, it->y, it->text.c_str(), 0, it->size, gridWidth(), gridHeight);
                 if (it->type != MenuItem::LABEL) {
                     // mouseover highlight
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-                    for (int i = 0; i < 15; i++) {
-                        if (1 - ((float)i) / 15 - (1 - it->effectfade) > 0) {
-                            glColor4f(it->r, it->g, it->b, (1 - ((float)i) / 10 - (1 - it->effectfade)) * .25);
-                            Game::menutext->glPrint(it->x - ((float)i),
-                                                    it->y,
-                                                    it->text.c_str(),
-                                                    0,
-                                                    1 + ((float)i) / 70,
-                                                    gridWidth(),
-                                                    gridHeight);
-                        }
-                    }
+                    drawGlow(*it, [&](float i) {
+                        Game::menutext->glPrint(
+                            it->x - i, it->y, it->text.c_str(), 0, it->size * (1 + i / 70), gridWidth(), gridHeight);
+                    });
+                }
+                if (it->focusBar && it->effectfade > 0) {
+                    glDisable(GL_TEXTURE_2D);
+                    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                    glColor4f(kEmber.r, kEmber.g, kEmber.b, it->effectfade);
+                    glBegin(GL_QUADS);
+                    glVertex3f(it->x, it->barY, 0);
+                    glVertex3f(it->x + specToGrid(kBarWidthPx), it->barY, 0);
+                    glVertex3f(it->x + specToGrid(kBarWidthPx), it->barY + specToGrid(kBarHeightPx), 0);
+                    glVertex3f(it->x, it->barY + specToGrid(kBarHeightPx), 0);
+                    glEnd();
+                    glEnable(GL_TEXTURE_2D);
                 }
                 break;
             case MenuItem::MAPLABEL:
@@ -370,8 +476,7 @@ static std::string displayLabel(bool withName)
 static std::string displayLabelFitting(float availableWidth)
 {
     std::string label = displayLabel(true);
-    // Menu text is 10 units wide per character
-    if (label.length() * 10 > availableWidth) {
+    if (textBoxWidth(label, 1) > availableWidth) {
         label = displayLabel(false);
     }
     return label;
@@ -590,9 +695,11 @@ void Menu::Load()
             }
             break;
         case 8:
-            addButton(0, "Easier", 10, 400);
-            addButton(1, "Difficult", 10, 360);
-            addButton(2, "Insane", 10, 320);
+            // No BACK: a new player has to choose
+            addHeading(headingDifficultyTexture, 120);
+            addItem(0, "Easier", 144, 310, 40, "Game speed 80 %");
+            addItem(1, "Difficult", 144, 431, 40, "Game speed 90 %");
+            addItem(2, "Insane", 144, 551, 40, "Game speed 100 %");
             break;
         case 9:
             for (int i = 0; i < numchallengelevels; i++) {

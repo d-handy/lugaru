@@ -204,6 +204,20 @@ void Text::glPrintOutlined(float r,
     glPrint(x, y, string, set, size, width, height, start, end);
 }
 
+float Text::width(const std::string& string, float size) const
+{
+    if (!isProportional) {
+        // BuildFont advances old fonts by 10 units per character
+        return size * 10 * string.size();
+    }
+    float advance = 0;
+    for (unsigned char c : string) {
+        advance += glyphAdvance[c];
+    }
+    // Advances are given in atlas pixels; a 64 px cell is drawn as 16 units, as in BuildFont
+    return size * advance * 16 / 64;
+}
+
 Text::Text()
 {
     base = 0;

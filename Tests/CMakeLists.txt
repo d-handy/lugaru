@@ -1,6 +1,8 @@
 add_executable(lugaru_tests
     Graphic/DecalTest.cpp
+    Graphic/TextTest.cpp
     Math/XYZTest.cpp
+    Menu/MenuTest.cpp
     User/AccountTest.cpp
     User/ScreenSizeTest.cpp
     User/SettingsTest.cpp
