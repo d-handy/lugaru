@@ -10,6 +10,13 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ## [Unreleased]
 
+### Changed
+
+- The campaign map marks playable levels with an Ember disc and finished
+  levels with a dark disc, both with a light ring, instead of red circles.
+  The line to a playable level is Ember, lines between finished levels are
+  dark (#101).
+
 ### Fixed
 
 - Removing an expired decal no longer reads past the end of the decal list.

@@ -75,8 +75,14 @@ buttons at y 520, 616 and 712, actions such as Back at y 940.
 | Locked item   | `#5A5650`, not clickable              | –                                             |
 | Text field    | Bone text on an Ash line, Ember caret | –                                             |
 | Cursor        | `Cursor.png`                          | –                                             |
+| Map marker    | playable: Ember disc, Bone ring; finished: Ground disc, Bone ring | glow |
 
 The glow is the existing hover effect of the menus (`effectfade`).
+
+On the campaign map the line to a playable level is Ember and the lines
+between finished levels are Ground, so only the next goal carries the
+accent. The markers are `MapMarker.png` and `MapMarkerDone.png`;
+`MapCircle.png` stays as it is for the minimap in game.
 
 ## Screens
 

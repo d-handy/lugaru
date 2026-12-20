@@ -58,6 +58,30 @@ bool newuserblink = false;
 
 std::vector<MenuItem> Menu::items;
 
+namespace
+{
+
+// Campaign map markers, see Docs/design.md
+Texture mapMarkerTexture;
+Texture mapMarkerDoneTexture;
+
+struct Colour
+{
+    float r, g, b;
+};
+
+constexpr Colour kGround{ .r = 4 / 255.f, .g = 4 / 255.f, .b = 4 / 255.f };
+constexpr Colour kEmber{ .r = 252 / 255.f, .g = 104 / 255.f, .b = 60 / 255.f };
+
+} // namespace
+
+void Menu::loadTextures()
+{
+    // Mipmapped because the markers are drawn at a fraction of their size
+    mapMarkerTexture.load("Textures/MapMarker.png", true);
+    mapMarkerDoneTexture.load("Textures/MapMarkerDone.png", true);
+}
+
 MenuItem::MenuItem(MenuItemType _type,
                    int _id,
                    const string& _text,
@@ -517,25 +541,28 @@ void Menu::Load()
 
                 if (i >= 1) {
                     XYZ start = campaignlevels[i - 1].getCenter();
+                    // Only the way to a playable level carries the accent
+                    const Colour line = active ? kEmber : kGround;
                     addMapLine(start.x,
                                start.y,
                                midpoint.x - start.x,
                                midpoint.y - start.y,
                                0.5,
                                active ? 1 : 0.5,
-                               active ? 1 : 0.5,
-                               0,
-                               0);
+                               line.r,
+                               line.g,
+                               line.b);
                 }
+                // The marker textures carry their colours, so they are drawn untinted
                 addMapMarker(NB_CAMPAIGN_MENU_ITEM + i,
-                             Mapcircletexture,
+                             active ? mapMarkerTexture : mapMarkerDoneTexture,
                              midpoint.x - itemsize / 2,
                              midpoint.y - itemsize / 2,
                              itemsize,
                              itemsize,
-                             active ? 1 : 0.5,
-                             0,
-                             0);
+                             1,
+                             1,
+                             1);
 
                 if (active) {
                     addMapLabel(-2,
