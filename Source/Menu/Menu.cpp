@@ -769,6 +769,27 @@ void Menu::startChallengeLevel(int selected)
     pause_sound(stream_menutheme);
 }
 
+int Menu::escapeTarget(int menu, bool gameon, bool hasActiveAccount)
+{
+    switch (menu) {
+        case 3:
+        case 5:
+            return gameon ? 2 : 1;
+        case 4:
+        case 18:
+            return 3;
+        case 7:
+            // The campaign menu needs a player, as for the BACK button of this menu
+            return hasActiveAccount ? 5 : 1;
+        case 6:
+        case 9:
+        case 10:
+            return 5;
+        default:
+            return menu;
+    }
+}
+
 void Menu::Tick()
 {
     // escape key pressed
@@ -784,23 +805,7 @@ void Menu::Tick()
             fireSound();
             flash();
         }
-        // go back
-        switch (mainmenu) {
-            case 3:
-            case 5:
-                mainmenu = gameon ? 2 : 1;
-                break;
-            case 4:
-            case 18:
-                mainmenu = 3;
-                break;
-            case 6:
-            case 7:
-            case 9:
-            case 10:
-                mainmenu = 5;
-                break;
-        }
+        mainmenu = escapeTarget(mainmenu, gameon, Account::hasActive());
     }
 
     // menu buttons
