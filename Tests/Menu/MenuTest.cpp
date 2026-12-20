@@ -50,4 +50,27 @@ TEST(Menu, ItemAndItsHintAreOneTarget)
     Menu::clearMenu();
 }
 
+// Regression test for #104: Escape from the player menu without a player opened the campaign menu, which crashed
+TEST(Menu, EscapeFromPlayersWithoutPlayerGoesToMainMenu)
+{
+    EXPECT_EQ(Menu::escapeTarget(7, false, false), 1);
+}
+
+TEST(Menu, EscapeTargets)
+{
+    EXPECT_EQ(Menu::escapeTarget(7, false, true), 5);
+    for (int menu : { 3, 5 }) {
+        EXPECT_EQ(Menu::escapeTarget(menu, false, true), 1) << menu;
+        EXPECT_EQ(Menu::escapeTarget(menu, true, true), 2) << menu;
+    }
+    for (int menu : { 4, 18 }) {
+        EXPECT_EQ(Menu::escapeTarget(menu, false, true), 3) << menu;
+    }
+    for (int menu : { 6, 9, 10 }) {
+        EXPECT_EQ(Menu::escapeTarget(menu, false, true), 5) << menu;
+    }
+    // The difficulty menu has no Escape; Tick does not call escapeTarget for it
+    EXPECT_EQ(Menu::escapeTarget(8, false, true), 8);
+}
+
 } // namespace

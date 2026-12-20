@@ -93,6 +93,8 @@ public:
     static void setText(int id, const string& text);
     static void setText(int id, const string& text, int x, int y, int w, int h);
     static int getSelected(int mousex, int mousey);
+    // The menu Escape leads to from menu; menus without a target are returned unchanged
+    static int escapeTarget(int menu, bool gameon, bool hasActiveAccount);
     static constexpr float gridHeight = 480;
     static float gridWidth();
     static int fromSpec(float px);
