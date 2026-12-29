@@ -24,6 +24,8 @@ by the OSS Lugaru project up to its version 1.2 are in
 
 ### Fixed
 
+- The Linux build instructions now explain that CMake creates the `Data/`
+  link automatically (#20).
 - Escape in the player menu goes to the main menu when there is no player,
   instead of opening the campaign menu, which aborted the game (#104).
 - `Menu::setText` keeps an explicit width and height instead of ignoring

@@ -42,9 +42,9 @@ Each preset builds into `build/<preset>`. `cmake --list-presets` lists them:
 
 Personal presets go into `CMakeUserPresets.json`, which is not tracked.
 
-The resulting `lugaru` binary will expect to find the `Data/` folder next to
-it, so either copy `build/lugaru` in the main directory, or create a symbolic
-link to run the game.
+CMake links `Data/` into the build directory when you configure a preset.
+For example, `cmake --preset debug` creates `build/debug/Data` as a symbolic
+link to the source tree's `Data/` directory.
 
 ### Warnings
 
